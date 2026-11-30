@@ -14,8 +14,9 @@ from backend.tierdb.store import TierStore
 
 EXPORT_SCHEMA_VERSION = 1
 # Bump when the ranking rules change, so the desktop rebuilds an export made by
-# older rules on its own (3: champion pool + popular floor + kit synergies, 25/11).
-BUILD_VERSION = 3
+# older rules on its own (3: champion pool + popular floor + kit synergies, 25/11;
+# 4: augments with < 100 games on the champion are borrowed, 30/11).
+BUILD_VERSION = 4
 FORBIDDEN_KEYS = frozenset({
     "wins", "games", "n", "n_eff", "win_rate", "winrate", "wr", "score",
     "score_p20", "score_p80", "lift", "delta", "components",

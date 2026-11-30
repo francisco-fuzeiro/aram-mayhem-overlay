@@ -95,6 +95,24 @@ def test_augments_without_champion_games_rank_after_those_with_games():
     assert great.tie_group != weak.tie_group
 
 
+def test_augment_with_almost_no_games_on_the_champion_is_borrowed():
+    """OP.GG review 30/11 (change 1): Enchanting Butterflies ranked #1 on
+    Karthus with 1 game, carried by its class level. Under 100 champion
+    games the augment is outside the pool: borrowed, tier E, after the rest."""
+    champions = {"karthus": (50000, 100000), "sona": (50000, 100000)}
+    roles = {"karthus": "mage", "sona": "mage"}
+    pairs = {("karthus", "butterflies"): (1, 1), ("sona", "butterflies"): (60000, 100000),
+             ("karthus", "ok"): (5200, 10000), ("sona", "ok"): (5000, 10000),
+             ("karthus", "edge"): (55, 100)}
+    rows, _ = _world(pairs, champions=champions, roles=roles)
+    rare, ok = _by(rows, "karthus", "butterflies"), _by(rows, "karthus", "ok")
+    assert rare.level == "borrowed" and rare.tier == "E"
+    assert ok.rank_all < rare.rank_all
+    assert _by(rows, "karthus", "edge").level != "borrowed"  # 100 games is enough
+    # Its games still feed the class level used by other champions.
+    assert _by(rows, "sona", "butterflies").level == "champion"
+
+
 def test_heuristic_only_without_games_is_borrowed_tier_e():
     rarity = {"curated": "gold", "other": "gold"}
     rows, _ = build_augment_tiers(

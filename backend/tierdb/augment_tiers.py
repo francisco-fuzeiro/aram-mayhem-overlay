@@ -56,6 +56,12 @@ class AugmentTierConfig:
     # Spearman 0.915 -> 0.914, top-10 ΔWR unchanged. Thresholds decided 24/11 (adjustable after the test).
     popular_floor_pp: float = 1.0
     popular_top_share: float = 0.2
+    # Owner 30/11 (OP.GG review, change 1): an augment with fewer games than
+    # this on the champion is outside the champion's real pool (Enchanting
+    # Butterflies on Karthus ranked #1 with 1 game). It is "borrowed": ranked
+    # after every augment with games, tier E. Its games still count in the
+    # class and global levels.
+    min_champion_games: int = 100
 
 
 @dataclass(frozen=True)
@@ -197,6 +203,8 @@ def build_augment_tiers(
     champ = {}
     for key in sorted(p0):
         w, g = pairs[key]
+        if g < config.min_champion_games:
+            continue
         champ[key] = (g, *_delta(w, g, p0[key], config.k_win, rng, D))
 
     # Reference distributions per (level, rarity) of posterior medians.
