@@ -44,8 +44,16 @@ class ItemTierConfig:
     tie_probability: float = 0.75
     percentiles: dict = field(default_factory=lambda: {
         "OP": 97, "S": 85, "A": 65, "B": 40, "C": 20, "D": 7})
-    # Proposal approved with the design 2026-11-23 (win rate weight 50 %).
-    weights: dict = field(default_factory=lambda: {"win": 50, "core": 30, "fit": 20})
+    # Owner 30/11 (OP.GG review, change 3): an item's win rate mostly measures
+    # the game state it is bought in (Endless Hunger wins on 92 % of champions,
+    # Thornmail loses on 95 %), so the list is ordered by how often the
+    # champion's players finish the item; win rate is a tie-breaker (<= 20 %).
+    weights: dict = field(default_factory=lambda: {"share": 60, "core": 20, "win": 20})
+    # Style builds (owner 30/11, changes 2-5).
+    style_min_share: float = 0.15   # a style gets its own build from 15 % of items
+    slot_min_share: float = 0.10    # slots 4-6: items in >= 10 % of the games
+    slot_win_weight: float = 0.20   # win rate weight when ordering slots 4-6
+    core_min_games: int = 100
 
 
 @dataclass(frozen=True)
@@ -99,14 +107,34 @@ def _tier(score: float, p20: float, thresholds: dict, level: str) -> str:
 
 def _score_one(champion: str, kind: str, base: tuple[int, int], items: dict,
                cores: list, fit: dict, config: ItemTierConfig, rng,
-               extra_ids: Iterable[str]):
+               extra_ids: Iterable[str], all_cores: list | None = None):
     """Score draws for one champion and one list (finals or boots)."""
     base_w, base_n = base
     p0 = (base_w + 1.0) / (base_n + 2.0)
+    if kind == "final" and all_cores:
+        # Owner 30/11 (change 5): AramHex's finished-item table has no
+        # Muramana / Seraph's / Fimbulwinter, so Manamune, Archangel's and
+        # Winter's Approach only count when they never transformed (short or
+        # lost games). Where the item shows up more often in the cores (first
+        # three items) than at game end, the core games measure it.
+        items = dict(items)
+        core_wg: dict[str, list[int]] = {}
+        for core_items, w, g, _p in all_cores:
+            for iid in set(core_items):
+                acc = core_wg.setdefault(iid, [0, 0])
+                acc[0] += int(w or 0)
+                acc[1] += int(g or 0)
+        for iid, (w, g) in core_wg.items():
+            if iid in items and g > items[iid][1]:
+                items[iid] = (w, g)
     measured = {iid: wg for iid, wg in items.items()
                 if wg[1] >= config.min_games and base_n and wg[1] / base_n >= config.min_share}
     presence: dict[str, float] = {}
+    core_games: dict[str, int] = {}
     if kind == "final":
+        for core_items, _w, games, _p in all_cores or cores:
+            for iid in set(core_items):
+                core_games[iid] = core_games.get(iid, 0) + int(games or 0)
         for core_items, wins, games, pick in cores:
             weight = (pick or 0.0) * _shrunk(wins, games, p0, config.k_win)
             for iid in set(core_items):
@@ -118,6 +146,8 @@ def _score_one(champion: str, kind: str, base: tuple[int, int], items: dict,
     fit_known = {i: fit.get((champion, i)) for i in ids}
     if all(v is None for v in fit_known.values()):
         weights.pop("fit", None)
+    if not base_n:
+        weights.pop("share", None)
     result = {}
     meas_ids = sorted(measured)
     if meas_ids:
@@ -134,8 +164,15 @@ def _score_one(champion: str, kind: str, base: tuple[int, int], items: dict,
         fits = np.array([fit_known.get(i) if fit_known.get(i) is not None else 0.5
                          for i in meas_ids])
         z_fit = _midrank_cdf(np.sort(fits), fits) if "fit" in weights else None
+        z_share = None
+        if "share" in weights:
+            shares = np.array([max(measured[i][1], core_games.get(i, 0)) / base_n
+                               for i in meas_ids])
+            z_share = _midrank_cdf(np.sort(shares), shares)
         total = sum(weights.values())
         score_draws = weights["win"] * z_win
+        if z_share is not None:
+            score_draws = score_draws + weights["share"] * z_share[:, None]
         if z_core is not None:
             score_draws = score_draws + weights["core"] * z_core[:, None]
         if z_fit is not None:
@@ -193,12 +230,12 @@ def build_item_tiers(
         d = data[champion]
         finals = _merge(d.get("finals", {}), canonical, eligible)
         boots = _merge(d.get("boots", {}), canonical, boots_eligible)
-        cores = [(tuple(canonical(i) for i in items), w, g, pick)
-                 for items, w, g, pick in d.get("cores", [])
-                 if (pick or 0) >= config.min_core_pick]
+        every_core = [(tuple(canonical(i) for i in items), w, g, pick)
+                      for items, w, g, pick in d.get("cores", [])]
+        cores = [c for c in every_core if (c[3] or 0) >= config.min_core_pick]
         scored[(champion, "final")] = _score_one(
             champion, "final", d.get("base", (0, 0)), finals, cores, fit, config, rng,
-            eligible or ())
+            eligible or (), all_cores=every_core)
         scored[(champion, "boots")] = _score_one(
             champion, "boots", d.get("boots_base", d.get("base", (0, 0))), boots, [], fit,
             config, rng, boots_eligible or ())
@@ -285,3 +322,187 @@ def reference_build(
             items[slot], sources[slot] = pick, "stat"
     return ReferenceBuild(champion, tuple(items), tuple(sources),
                           boots[0].item_id if boots else None)
+
+
+# --- Style builds (owner 30/11, OP.GG review changes 2, 3 and 5) -------------
+
+STYLES = ("ap", "ad", "tank")
+# Bought in answer to the enemy team, so their win rate and share describe the
+# match, not the champion: never in the measured build, only via the
+# situational rules (owner 30/11, change 3).
+REACTIVE_ITEMS = frozenset({
+    "3075",  # Thornmail
+    "3076",  # Bramble Vest
+    "3143",  # Randuin's Omen
+    "2504",  # Kaenic Rookern
+    "3139",  # Mercurial Scimitar
+    "3156",  # Maw of Malmortius
+    "3102",  # Banshee's Veil
+    "3033",  # Mortal Reminder
+    "3165",  # Morellonomicon
+    "6609",  # Chempunk Chainsword
+    "3123",  # Executioner's Calling
+    "3916",  # Oblivion Orb
+})
+# Tear items: kept in the build when the core has them (owner 30/11, change 5).
+TEAR_ITEMS = frozenset({"3004", "3003", "3119", "3042", "3040", "3121"})
+
+
+def item_style(types) -> str | None:
+    """'ap', 'ad' or 'tank' from AramHex item type tags; None for utility."""
+    t = set(types or ())
+    if "SpellDamage" in t:
+        # Hybrids (Guinsoo's, Statikk Shiv, Gunblade, Rite of Ruin) fit both.
+        return None if t & {"Damage", "CriticalStrike"} else "ap"
+    if t & {"Damage", "CriticalStrike", "AttackSpeed", "ArmorPenetration"}:
+        return "ad"
+    if t & {"Health", "Armor", "SpellBlock", "MagicResist"}:
+        return "tank"
+    return None
+
+
+@dataclass(frozen=True)
+class StyleBuild:
+    style: str
+    share: float
+    items: tuple[str, ...]
+    sources: tuple[str, ...]  # core | share | stat
+
+
+def _style_ok(style: str, item_s: str | None) -> bool:
+    if style == "tank":
+        return item_s in ("tank", None)
+    return item_s in (style, "tank", None)
+
+
+def style_builds(
+    champion: str,
+    data: dict,
+    rows: list[ItemTierRow],
+    types: dict[str, tuple],
+    *,
+    config: ItemTierConfig = ItemTierConfig(),
+    conflicts: Callable[[str, str], bool] | None = None,
+    canonical: Callable[[str], str] | None = None,
+    required: dict[str, set[str]] | None = None,
+    size: int = 6,
+) -> tuple[str | None, dict[str, StyleBuild]]:
+    """(default style, {style: build}) for one champion.
+
+    Owner 30/11: the build follows the style most played on the champion
+    (AP / AD / tank, by the share of finished items), and every style played
+    in >= 15 % of the items gets its own build so the overlay can switch when
+    the match says so (augments, quests, purchases). Slots 1-3: the most played
+    core of that style. Then items finished in >= 10 % of the games, ordered by
+    that share with win rate as a <= 20 % tie-breaker; reactive items never.
+    """
+    canonical = canonical or (lambda x: x)
+    conflicts = conflicts or (lambda a, b: False)
+    base_w, base_n = data.get("base") or (0, 0)
+    if not base_n:
+        return None, {}
+    allowed = {r.item_id for r in rows if r.champion_id == champion and r.kind == "final"}
+    finals: dict[str, list[int]] = {}
+    for raw, (w, g) in (data.get("finals") or {}).items():
+        iid = canonical(str(raw))
+        if iid in allowed:
+            acc = finals.setdefault(iid, [0, 0])
+            acc[0] += int(w)
+            acc[1] += int(g)
+    cores = [(tuple(canonical(i) for i in items), w, g, pick)
+             for items, w, g, pick in data.get("cores") or []]
+    core_wg: dict[str, list[int]] = {}
+    for items, w, g, _p in cores:
+        for iid in set(items):
+            acc = core_wg.setdefault(iid, [0, 0])
+            acc[0] += int(w or 0)
+            acc[1] += int(g or 0)
+    for iid, (w, g) in core_wg.items():  # Tear items: see _score_one
+        if iid in finals and g > finals[iid][1]:
+            finals[iid] = [w, g]
+    share = {i: g / base_n for i, (_w, g) in finals.items()}
+    p0 = (base_w + 1.0) / (base_n + 2.0)
+    dwr = {i: _shrunk(w, g, p0, config.k_win) - p0 for i, (w, g) in finals.items()}
+    styles_of = {i: item_style(types.get(i, ())) for i in finals}
+    totals = {s: sum(share[i] for i in finals if styles_of[i] == s) for s in STYLES}
+    total = sum(totals.values())
+    if not total:
+        return None, {}
+    style_share = {s: v / total for s, v in totals.items()}
+    default = max(STYLES, key=lambda s: (style_share[s], -STYLES.index(s)))
+    kept = [s for s in STYLES if style_share[s] >= config.style_min_share or s == default]
+
+    def pct(values: dict) -> dict:
+        order = sorted(values, key=lambda i: values[i])
+        n = len(order)
+        return {i: (k + 0.5) / n for k, i in enumerate(order)} if n else {}
+
+    out: dict[str, StyleBuild] = {}
+    for style in kept:
+        items: list[str] = []
+        sources: list[str] = []
+
+        def fits(iid):
+            return (iid in allowed and iid not in items
+                    and not any(conflicts(iid, o) for o in items))
+
+        mine = [c for c in cores
+                if sum(styles_of.get(i, item_style(types.get(i, ()))) == style
+                       for i in c[0]) >= 2 and (c[2] or 0) >= config.core_min_games]
+        if mine:
+            best = max(mine, key=lambda c: (c[2], c[0]))
+            for iid in best[0]:
+                if len(items) < min(3, size) and fits(iid):
+                    items.append(iid)
+                    sources.append("core")
+        cand = [i for i in finals if i not in REACTIVE_ITEMS
+                and _style_ok(style, styles_of[i]) and i not in items]
+        w = config.slot_win_weight
+        # Without a core of the style, its own items come first (an AD build
+        # must not open with three tank items because tanks buy more).
+        own = sorted((i for i in cand if styles_of[i] == style),
+                     key=lambda i: (-share[i], i))
+        for iid in own:
+            if sum(styles_of.get(i) == style for i in items) >= min(3, size):
+                break
+            if fits(iid):
+                items.append(iid)
+                sources.append("share")
+        for floor in (config.slot_min_share, 0.03, 0.0):
+            pool = [i for i in cand if share[i] >= floor]
+            ps, pw = pct({i: share[i] for i in pool}), pct({i: dwr[i] for i in pool})
+            for iid in sorted(pool, key=lambda i: (-((1 - w) * ps[i] + w * pw[i]), i)):
+                if len(items) >= size:
+                    break
+                if fits(iid):
+                    items.append(iid)
+                    sources.append("share")
+            if len(items) >= size:
+                break
+        if len(items) < size:  # thin data: the champion's tier order, same style
+            ranked = sorted((r for r in rows if r.champion_id == champion
+                             and r.kind == "final"), key=lambda r: r.rank or 10**6)
+            for r in ranked:
+                if len(items) >= size:
+                    break
+                s_ = styles_of.get(r.item_id, item_style(types.get(r.item_id, ())))
+                if (r.item_id not in REACTIVE_ITEMS and _style_ok(style, s_)
+                        and fits(r.item_id)):
+                    items.append(r.item_id)
+                    sources.append("tier")
+        for stat, givers in sorted((required or {}).items()):
+            if style != "ad" or any(i in givers for i in items) or "share" not in sources:
+                continue
+            slot = len(sources) - 1 - sources[::-1].index("share")
+            rest = items[:slot] + items[slot + 1:]
+            pick = max((i for i in cand if i in givers and i not in rest
+                        and not any(conflicts(i, o) for o in rest)),
+                       key=lambda i: (share[i], i), default=None)
+            if pick is not None:
+                items[slot], sources[slot] = pick, "stat"
+        if items:
+            out[style] = StyleBuild(style, round(style_share[style], 4),
+                                    tuple(items), tuple(sources))
+    if default not in out:
+        default = next(iter(out), None)
+    return default, out

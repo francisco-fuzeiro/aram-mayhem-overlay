@@ -38,8 +38,12 @@ def adapt_build(
     owned: set[str] | None = None,
     conflicts: Callable[[str, str], bool] | None = None,
     config: AdaptConfig = AdaptConfig(),
+    protected: set[str] | None = None,
 ) -> AdaptedBuild:
+    """``protected``: items never swapped out (owner 30/11, change 5: the
+    core's Tear item, whose stacking only pays off when bought early)."""
     owned = owned or set()
+    protected = protected or set()
     conflicts = conflicts or (lambda a, b: False)
     items = list(reference)
     cache: dict[str, tuple[float, str | None]] = {}
@@ -54,7 +58,7 @@ def adapt_build(
     while len(swaps) < config.max_swaps:
         best = None
         for slot, current in enumerate(items):
-            if slot < config.locked_slots or current in owned:
+            if slot < config.locked_slots or current in owned or current in protected:
                 continue
             if any(s["slot"] == slot for s in swaps):
                 continue
@@ -129,6 +133,7 @@ def follow_owned(
     ranked: list[str],
     conflicts: Callable[[str, str], bool] | None = None,
     size: int = 6,
+    style: str | None = None,
 ) -> tuple[list[str], str | None]:
     """Field 24/11 (AD crit Shaco shown AP items): the plan follows the
     player's purchases. Owned finals come first; if what they bought is
@@ -140,13 +145,15 @@ def follow_owned(
     items = {iid: get_item(iid) for iid in set(plan) | set(owned_order) | set(ranked)}
     owned_finals = [i for i in owned_order
                     if getattr(items.get(i), "final", False) and i not in ("",)]
-    mine = owned_archetype([items.get(i) for i in owned_order])
-    plan_kinds = [item_archetype(items.get(i)) for i in plan]
-    plan_kind = None
-    if plan_kinds.count("ap") > plan_kinds.count("ad"):
-        plan_kind = "ap"
-    elif plan_kinds.count("ad") > plan_kinds.count("ap"):
-        plan_kind = "ad"
+    # Owner 30/11 (change 4): tank is a style too, and the match (augments,
+    # quests) may set it before any purchase (``style``).
+    mine = style or owned_style([items.get(i) for i in owned_order])
+    plan_kinds = [item_style_of(items.get(i)) for i in plan
+                  if not getattr(items.get(i), "boots", False)]
+    counts = {k: plan_kinds.count(k) for k in ("ap", "ad", "tank")}
+    plan_kind = max(counts, key=lambda k: counts[k]) if any(counts.values()) else None
+    if plan_kind is not None and list(counts.values()).count(counts[plan_kind]) > 1:
+        plan_kind = None
     out: list[str] = []
 
     def add(iid: str) -> None:
@@ -167,8 +174,93 @@ def follow_owned(
         item = items.get(iid)
         if getattr(item, "boots", False):
             add(iid)
-    pool = [i for i in ranked if item_archetype(items.get(i)) == mine
+    pool = [i for i in ranked if item_style_of(items.get(i)) == mine
             and not getattr(items.get(i), "boots", False)]
     for iid in sorted(pool, key=lambda i: (i not in builds_into, ranked.index(i))):
         add(iid)
     return out, mine
+
+
+STYLES = ("ap", "ad", "tank")
+
+
+def item_style_of(item) -> str | None:
+    """'ap', 'ad' or 'tank' for a catalog item (owner 30/11: tank is a style)."""
+    if item is None:
+        return None
+    kind = item_archetype(item)
+    if kind is not None:
+        return kind
+    props = set(getattr(item, "properties", None) or ())
+    tags = set(getattr(item, "tags", None) or ())
+    stats = getattr(item, "stats", None)
+    if (props & {"armor", "magic_resist", "health"} or tags & {"Health", "Armor", "SpellBlock"}
+            or (stats is not None and float(stats.hp or 0) > 0)):
+        return "tank"
+    return None
+
+
+def owned_style(owned_items, min_gold: int = 1000) -> str | None:
+    """Style of the finished items bought, weighted by gold (incl. tank)."""
+    gold = {k: 0 for k in STYLES}
+    for item in owned_items:
+        kind = item_style_of(item)
+        if kind and not getattr(item, "boots", False):
+            gold[kind] += int(getattr(item, "cost", 0) or 0)
+    best = max(STYLES, key=lambda k: gold[k])
+    second = max(v for k, v in gold.items() if k != best)
+    if gold[best] >= min_gold and gold[best] > 1.5 * second:
+        return best
+    return None
+
+
+def augment_style(augment, item_styles: dict[str, str]) -> tuple[str | None, float]:
+    """(style, strength) an augment pulls the build towards: the style of
+    an item it names (Steel Your Heart -> Heartsteel, Wooglet's Witchcap ->
+    Rabadon's, Upgrade Infinity Edge). Field check 30/11: right 4 of 6."""
+    if augment is None:
+        return None, 0.0
+    import re
+    text = f"{getattr(augment, 'name', '')} {getattr(augment, 'description', '')}".lower()
+    named = {}
+    for name, style in item_styles.items():
+        if len(name) >= 5 and re.search(r"(?<![a-z])" + re.escape(name) + r"(?![a-z])", text):
+            named[style] = named.get(style, 0) + 1
+    if named:
+        best = max(named, key=lambda k: named[k])
+        if list(named.values()).count(named[best]) == 1:
+            return best, 2.0
+    # Stat-only augments do not move the style: in 263 EUW players (30/11)
+    # their pull disagreed with the champion's usual style 39 times and was
+    # right only 14 (Giant Slayer, Blunt Force are taken by every style).
+    return None, 0.0
+    pull = {"ap": float(c.ap or 0),
+            "ad": float(c.ad or 0) + float(c.attack_speed or 0) + float(c.crit or 0)
+            + float(c.lethality or 0),
+            "tank": float(c.hp or 0)}
+    best = max(pull, key=lambda k: pull[k])
+    second = max(v for k, v in pull.items() if k != best)
+    if pull[best] >= 0.5 and pull[best] >= 2 * second:
+        return best, 1.0
+    return None, 0.0
+
+
+def choose_style(augments, owned_items, default: str | None,
+                 item_styles: dict[str, str]) -> tuple[str | None, str | None]:
+    """(style, reason). Owner 30/11: augments and quests first, then what was
+    bought, then the style most played on the champion (reason None)."""
+    votes: dict[str, float] = {}
+    why: dict[str, str] = {}
+    for aug in augments or []:
+        style, strength = augment_style(aug, item_styles)
+        if style:
+            votes[style] = votes.get(style, 0.0) + strength
+            why.setdefault(style, getattr(aug, "name", "") or "augment")
+    if votes:
+        best = max(votes, key=lambda k: votes[k])
+        if list(votes.values()).count(votes[best]) == 1:
+            return best, f"{why[best]} → {best} build"
+    bought = owned_style(owned_items)
+    if bought:
+        return bought, f"your items → {bought} build"
+    return default, None

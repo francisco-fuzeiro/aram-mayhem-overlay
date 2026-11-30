@@ -30,7 +30,8 @@ def _rows(data=None, **kw):
 
 
 def test_weights_are_the_decided_ones():
-    assert CFG.weights == {"win": 50, "core": 30, "fit": 20}
+    # Owner 30/11 (OP.GG review, change 3): share first, win rate <= 20 %.
+    assert CFG.weights == {"share": 60, "core": 20, "win": 20}
     assert AdaptConfig().max_swaps == 3 and AdaptConfig().threshold == 0.5
 
 

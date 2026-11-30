@@ -1012,7 +1012,9 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
     """Reference build (measured), adapted build (max 3 swaps, >= 0.5) and
     heuristic Stat Anvil priorities for the overlay. No win rates."""
     from backend.tierdb.anvil_stats import ANVIL_STATS, rank_anvil_options
-    from backend.tierdb.build_adapt import adapt_build, follow_owned, strength_from_rank
+    from backend.tierdb.build_adapt import (adapt_build, choose_style, follow_owned,
+                                            item_style_of, strength_from_rank)
+    from backend.tierdb.item_tiers import TEAR_ITEMS
 
     record = feature_diagnostics.record
     if not tier_service.enabled():
@@ -1063,9 +1065,23 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
 
     canonical = getattr(sd, "canonical_item_id", lambda x: str(x))
     owned = {canonical(i) for i in (owned_ids or [])}
-    reference = list(data["reference"])
+    # Owner 30/11 (changes 2 and 4): the build style follows the match.
+    # Augments and quests first (Malphite + Steel Your Heart -> tank), then
+    # the items bought, then the style most played on the champion.
+    styles = data.get("styles") or {}
+    item_styles = {}
+    for it in (sd.recommendable_items() if hasattr(sd, "recommendable_items") else []):
+        kind = item_style_of(it)
+        if kind and getattr(it, "name", None) and not getattr(it, "boots", False):
+            item_styles[it.name.lower()] = kind
+    style, style_reason = choose_style(
+        [sd.get_augment(a) if hasattr(sd, "get_augment") else None for a in chosen],
+        [sd.get_item(canonical(i)) for i in (owned_ids or [])],
+        data.get("default_style"), item_styles)
+    reference = list((styles.get(style) or {}).get("items") or data["reference"])
     adapted = adapt_build(reference, strength, context=context, owned=owned,
-                          conflicts=conflicts)
+                          conflicts=conflicts,
+                          protected={i for i in reference if i in TEAR_ITEMS})
     # Field 24/11: the plan follows what the player actually bought (owned
     # finals first; physical vs magic purchases switch the remaining slots).
     owned_order = []
@@ -1076,7 +1092,8 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
     ranked = sorted(finals, key=lambda i: (finals[i].get("rank") or 10**6, i))
     plan, follows = follow_owned(
         list(adapted.items), owned_order, get_item=sd.get_item, ranked=ranked,
-        conflicts=conflicts, size=len(adapted.items) or 6)
+        conflicts=conflicts, size=len(adapted.items) or 6,
+        style=style if style_reason else None)
 
     def name(iid):
         item = sd.get_item(iid)
@@ -1086,6 +1103,8 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
         "reference": [{"id": i, "name": name(i)} for i in reference],
         "adapted": [{"id": i, "name": name(i)} for i in plan],
         "follows": follows,
+        "style": {"id": style, "reason": style_reason,
+                  "available": sorted(styles)} if style else None,
         "boots": None,
         "swaps": [] if follows else [
             {"slot": s["slot"], "out": s["out"], "in": s["in"],

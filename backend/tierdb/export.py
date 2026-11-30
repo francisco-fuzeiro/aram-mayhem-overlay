@@ -15,8 +15,9 @@ from backend.tierdb.store import TierStore
 EXPORT_SCHEMA_VERSION = 1
 # Bump when the ranking rules change, so the desktop rebuilds an export made by
 # older rules on its own (3: champion pool + popular floor + kit synergies, 25/11;
-# 4: augments with < 100 games on the champion are borrowed, 30/11).
-BUILD_VERSION = 4
+# 4: augments with < 100 games on the champion are borrowed, 30/11;
+# 5: style builds by share, quest cap, Tear measured by the cores, 30/11).
+BUILD_VERSION = 5
 FORBIDDEN_KEYS = frozenset({
     "wins", "games", "n", "n_eff", "win_rate", "winrate", "wr", "score",
     "score_p20", "score_p80", "lift", "delta", "components",
@@ -71,6 +72,16 @@ def export_run(store: TierStore, run_id: int, path: Path | str) -> dict:
             items[champion]["boots_reference"] = iid
         else:
             items[champion]["reference"].append(iid)
+    for champion, style, is_default, share, iid in con.execute(
+            "SELECT champion_id, style, is_default, share, item_id FROM style_build "
+            "WHERE run_id=? ORDER BY champion_id, style, slot", (run_id,)):
+        if champion not in items:
+            continue
+        st = items[champion].setdefault("styles", {}).setdefault(
+            style, {"share": round(share, 4), "items": []})
+        st["items"].append(iid)
+        if is_default:
+            items[champion]["default_style"] = style
     for champion, stat, weight in con.execute(
             "SELECT champion_id, stat, weight FROM champion_stat_demand WHERE run_id=?",
             (run_id,)):

@@ -116,6 +116,20 @@ CREATE TABLE IF NOT EXISTS reference_build (
     PRIMARY KEY (run_id, champion_id, slot)
 );
 
+-- Owner 30/11: one build per style played on the champion (ap / ad / tank),
+-- so the overlay can switch with augments, quests and purchases.
+CREATE TABLE IF NOT EXISTS style_build (
+    run_id      INTEGER NOT NULL REFERENCES tier_run(id) ON DELETE CASCADE,
+    champion_id TEXT NOT NULL,
+    style       TEXT NOT NULL CHECK (style IN ('ap', 'ad', 'tank')),
+    is_default  INTEGER NOT NULL CHECK (is_default IN (0, 1)),
+    share       REAL NOT NULL,
+    slot        INTEGER NOT NULL,
+    item_id     TEXT NOT NULL,
+    source      TEXT NOT NULL,
+    PRIMARY KEY (run_id, champion_id, style, slot)
+);
+
 CREATE TABLE IF NOT EXISTS champion_stat_demand (
     run_id      INTEGER NOT NULL REFERENCES tier_run(id) ON DELETE CASCADE,
     champion_id TEXT NOT NULL,

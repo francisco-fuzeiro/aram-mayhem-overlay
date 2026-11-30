@@ -178,6 +178,9 @@ class TierListProvider:
                     "boots_reference": entry.get("boots_reference"),
                     "stat_demand": dict(entry.get("stat_demand") or {}),
                     "fate": {k: list(v) for k, v in (entry.get("fate") or {}).items()},
+                    "styles": {k: {"share": v.get("share"), "items": list(v.get("items") or [])}
+                               for k, v in (entry.get("styles") or {}).items()},
+                    "default_style": entry.get("default_style"),
                 }
         except (OSError, ValueError, KeyError, TypeError) as exc:
             logger.warning("Invalid tier list export %s: %s", self.export_path, exc)

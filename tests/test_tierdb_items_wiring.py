@@ -62,7 +62,7 @@ def test_pipeline_writes_item_tiers_reference_and_demand(built):
     assert max(demand, key=demand.get) == "ap"
     cfg = json.loads(con.execute("SELECT thresholds_json FROM tier_run WHERE id=?",
                                  (run_id,)).fetchone()[0])
-    assert cfg["item_config"]["weights"] == {"win": 50, "core": 30, "fit": 20}
+    assert cfg["item_config"]["weights"] == {"share": 60, "core": 20, "win": 20}
 
 
 def test_pipeline_without_item_inputs_skips_items(tmp_path):
