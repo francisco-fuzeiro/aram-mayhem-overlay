@@ -42,6 +42,13 @@ class _Pending:
     count: int
 
 
+def _hidden(card_hidden, crop) -> bool:
+    try:
+        return bool(card_hidden(crop))
+    except Exception:  # a failed cue is not occlusion evidence
+        return False
+
+
 class SlotTemporalTracker:
     """Record a validated title/hash independently for each physical card."""
 
@@ -100,8 +107,15 @@ class SlotTemporalTracker:
         read_slot: Callable[[str, Image.Image, dict[str, str]], Match],
         hash_image: Callable[[Image.Image], str],
         hash_distance: Callable[[str, str], int],
+        card_hidden: Callable[[Image.Image], bool] | None = None,
     ) -> SlotMatches | None:
         """Read only changed slots, publishing only fully verified differences.
+
+        ``card_hidden(crop)`` (optional) says the card background is not
+        visible behind the title (shop, scoreboard or another window over
+        it). Such an unreadable crop is not a reroll: it stays pending but
+        never downgrades an accepted title to unknown (field 30/11: the shop over the cards wiped
+        a verified offer and its pick had to be chosen by hand).
 
         None means no publishable change (not an offer disappearance). A
         SlotMatches result includes explicit unknowns and unchanged positions.
@@ -140,6 +154,13 @@ class SlotTemporalTracker:
         reads = _read_concurrently(plan, augment_names, read_slot)
         for (slot, crop, image_hash), match in zip(plan, reads):
             previous = self._pending.get(slot)
+            if (match is None and self._accepted.get(slot) is not None
+                    and card_hidden is not None and _hidden(card_hidden, crop)):
+                # Covered card: it stays pending (advice withheld as in any
+                # transition) but can never verify as unknown; the next
+                # visible read decides (same card or a reroll).
+                self._pending[slot] = _Pending(image_hash, None, 1)
+                continue
             signature = match[0] if match is not None else None
             previous_signature = (
                 previous.match[0] if previous is not None and previous.match is not None
