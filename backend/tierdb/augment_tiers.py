@@ -69,6 +69,13 @@ class AugmentTierConfig:
     # of 10; holdout 16.23 -> 16.24 top-10 dWR +4.88 -> +4.05 pp.
     popularity_pp: float = 1.0
     rare_penalty_pp: float = 3.0
+    # Owner 30/11 (change 6): quests count as "held at game end" only when the
+    # match lasted until they paid off, so their measured effect is mostly the
+    # match going well (AramHex itself drops one quest for this bias). DOOM
+    # and Hand of Baron rank no higher than the first A position (top 15 %
+    # of the list is OP/S) until the per-round test of 16.24.
+    capped_augments: tuple[str, ...] = ("3173", "1389")  # DOOM, Hand of Baron
+    capped_top_share: float = 0.15
 
 
 @dataclass(frozen=True)
@@ -342,6 +349,20 @@ def build_augment_tiers(
                                 rarity, config)
         idxs.sort(key=lambda i_: (rows[i_].level == "borrowed",
                                   -ranked[rows[i_].augment_id], rows[i_].augment_id))
+        capped = set(config.capped_augments)
+        if capped:
+            # Same rounding as the overlay's rank bands (runtime.rank_tier).
+            with_games = sum(rows[i_].level != "borrowed" for i_ in idxs)
+            first_a = max(1, round(config.capped_top_share * with_games)) + 1
+            head = [i_ for i_ in idxs[:first_a - 1] if rows[i_].augment_id in capped
+                    and rows[i_].level != "borrowed"]
+            if head and len(idxs) >= first_a:
+                rest = [i_ for i_ in idxs if i_ not in head]
+                ceiling = ranked[rows[rest[first_a - 2]].augment_id] if first_a >= 2 else None
+                idxs = rest[:first_a - 1] + head + rest[first_a - 1:]
+                for i_ in head:  # the situational score must not lift it back
+                    if ceiling is not None:
+                        ranked[rows[i_].augment_id] = min(ranked[rows[i_].augment_id], ceiling)
         for pos, idx in enumerate(idxs, start=1):
             # effect_pp is the ranking effect, so the in-match situational
             # score places augments on the same scale as the list.

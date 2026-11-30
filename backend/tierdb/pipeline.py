@@ -19,7 +19,13 @@ from backend.tierdb.champion_tiers import (
     build_champion_tiers,
 )
 from backend.tierdb.anvil_stats import stat_demand
-from backend.tierdb.item_tiers import ItemTierConfig, build_item_tiers, reference_build
+from backend.tierdb.item_tiers import (
+    ItemTierConfig,
+    ReferenceBuild,
+    build_item_tiers,
+    reference_build,
+    style_builds,
+)
 from backend.tierdb.store import TierStore
 
 
@@ -116,8 +122,8 @@ def run_build(
     champ_rows, champ_thresholds = build_champion_tiers(
         pooled, pair_deltas, champ_config, relative_gain=relative_gain)
 
-    item_rows, references, demands = _build_items(
-        store, patch, snap_id, roles, items, item_config) if items else ([], {}, {})
+    item_rows, references, demands, styles = _build_items(
+        store, patch, snap_id, roles, items, item_config) if items else ([], {}, {}, {})
 
     empirical = [{"source": source_name, "snapshot_sha256": snap.sha256, "region": snap.region}]
     curated = [{"source": "curated_heuristic"}]
@@ -180,6 +186,13 @@ def run_build(
         con.executemany(
             "INSERT INTO reference_build (run_id, champion_id, slot, item_id, source) "
             "VALUES (?,?,?,?,?)", rows)
+        con.executemany(
+            "INSERT INTO style_build (run_id, champion_id, style, is_default, share, slot, "
+            "item_id, source) VALUES (?,?,?,?,?,?,?,?)",
+            [(run_id, champion, sb.style, int(sb.style == default), sb.share, slot, iid, src)
+             for champion, (default, by_style) in styles.items()
+             for sb in by_style.values()
+             for slot, (iid, src) in enumerate(zip(sb.items, sb.sources), start=1)])
         con.executemany(
             "INSERT INTO champion_stat_demand (run_id, champion_id, stat, weight, source) "
             "VALUES (?,?,?,?,?)",
@@ -260,7 +273,7 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
     """Item tiers, reference builds and Anvil stat demand for one snapshot."""
     obs = [o for o in store.item_observations(patch) if o.snapshot_id == snap_id]
     if not obs:
-        return [], {}, {}
+        return [], {}, {}, {}
     data: dict[str, dict] = {}
     for o in obs:
         d = data.setdefault(o.champion_id, {"finals": {}, "boots": {}, "cores": []})
@@ -291,7 +304,7 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
     types = inputs.item_types
     if types is None:
         types = {iid: tags for iid, (_, tags) in store.item_info(patch).items()}
-    references, demands = {}, {}
+    references, demands, styles = {}, {}, {}
     from backend.tierdb.item_tiers import damage_kind_from_tags
 
     def kind(iid):
@@ -312,6 +325,17 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
             ref = reference_build(champion, d["cores"], rows, config=config,
                                   conflicts=inputs.conflicts, canonical=inputs.canonical,
                                   required=required, damage_kind=style)
+        default, by_style = style_builds(
+            champion, d, rows, types, config=config, conflicts=inputs.conflicts,
+            canonical=inputs.canonical, required=required)
+        if default is not None:
+            # Owner 30/11 (changes 2-3): the reference is the most played
+            # style's build; the old best-win-rate core is only a fallback.
+            sb = by_style[default]
+            ref = ReferenceBuild(champion, sb.items,
+                                 tuple("tier" if s_ == "share" else s_ for s_ in sb.sources),
+                                 ref.boots)
+            styles[champion] = (default, by_style)
         boots_played = {inputs.canonical(i): n for i, (_w, n) in (d.get("boots") or {}).items()
                         if not inputs.boots_eligible
                         or inputs.canonical(i) in set(inputs.boots_eligible)}
@@ -329,7 +353,7 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
                    if not inputs.eligible or inputs.canonical(iid) in set(inputs.eligible)}
         weights = stat_demand(roles.get(champion, ""), top, types, popular=popular)
         demands[champion] = (weights, "builds" if any(types.get(i) for i in top[:8]) else "role")
-    return rows, references, demands
+    return rows, references, demands, styles
 
 
 def _champion_key(name) -> str:
