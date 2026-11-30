@@ -148,8 +148,16 @@ def _load_items(directory: Path, listed: dict, champion_alias: dict[str, str],
         if alias is None:
             continue
         for aid, ref in sorted((by_aug or {}).items()):
-            g = _count(ref, "eligible_total")
-            w = _count(ref, "eligible_wins")
+            if not isinstance(ref, dict):
+                raise AramhexFormatError(f"invalid equipment entry {ref!r}")
+            # data-v20 had eligible_total/eligible_wins per augment; data-v22
+            # (30/11) dropped them for a per-item "control" and a "total"
+            # without wins. The base row is only stored, so skip it when absent.
+            if "eligible_total" in ref or "eligible_wins" in ref:
+                g = _count(ref, "eligible_total")
+                w = _count(ref, "eligible_wins")
+            else:
+                g = w = 0
             if g:
                 obs.append(ItemObservation(scope="champ_aug_item_base", champion_id=alias,
                                            augment_id=str(aid), wins=w, n=g))
