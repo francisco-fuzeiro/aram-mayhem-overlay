@@ -2903,16 +2903,21 @@ async def _anvil_popup_tick(state: GameState, deps: SimpleNamespace, now: float)
             else:
                 state.anvil_offer = None
                 feature_diagnostics.record("anvil.offer_detected", res.status, res.reason)
-        elif action in ("no_augments", "disappeared", "unavailable"):
-            if state.anvil_offer is not None:
-                state.anvil_absent_ticks += 1
-                if state.anvil_absent_ticks >= anvil_popup.ABSENT_TICKS_TO_CLOSE:
-                    # Popup gone (choice made or closed): end this window.
-                    state.anvil_offer = None
-                    state.anvil_window_until = None
-                    state.anvil_followup_until = now + ANVIL_FOLLOWUP_S
-                    state.anvil_voucher_tier = None
-                    state.anvil_absent_ticks = 0
+        elif state.anvil_offer is not None:
+            # Field 30/11 (Xin Zhao): a false match 1 s into the match stayed
+            # the "current Anvil" for 5 min because the watcher then only
+            # returned partial titles or transitions, which never counted as
+            # absence. It hijacked the card guard from the augment offers
+            # (Lv3 pick never inferred). Any tick without the full offer now
+            # counts; a real popup is re-detected on its next full read.
+            state.anvil_absent_ticks += 1
+            if state.anvil_absent_ticks >= anvil_popup.ABSENT_TICKS_TO_CLOSE:
+                # Popup gone (choice made or closed): end this window.
+                state.anvil_offer = None
+                state.anvil_window_until = None
+                state.anvil_followup_until = now + ANVIL_FOLLOWUP_S
+                state.anvil_voucher_tier = None
+                state.anvil_absent_ticks = 0
 
 
 OCR_ABSENT_TICKS_TO_CLOSE = 3

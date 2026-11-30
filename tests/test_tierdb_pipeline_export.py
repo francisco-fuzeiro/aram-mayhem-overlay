@@ -107,11 +107,18 @@ def test_provider_kill_switch_is_live(store, tmp_path):
     assert set(row) == {"rank", "tie_group", "tier", "level", "confidence", "rarity",
                         "rank_total", "tie_end", "score_tier", "rank_scope", "effect_pp"}
     assert row["rank_scope"] == "all"   # owner 24/11: one list across rarities
-    totals = {provider.augment_tier("ahri", a)["rank_total"]
-              for (c, a) in provider._augments if c == "ahri"
-              and provider._augments[(c, a)]["rank"] is not None}
+    rows = [provider.augment_tier("ahri", a)
+            for (c, a) in provider._augments if c == "ahri"
+            and provider._augments[(c, a)]["rank"] is not None]
     rarities = {provider._augments[k]["rarity"] for k in provider._augments if k[0] == "ahri"}
-    assert len(totals) == 1 and len(rarities) >= 2
+    # Field 30/11: rows with champion games share one denominator (the tier
+    # base); borrowed rows rank after them, out of the whole list.
+    played = {r["rank_total"] for r in rows if r["level"] != "borrowed"}
+    borrowed = {r["rank_total"] for r in rows if r["level"] == "borrowed"}
+    assert len(played) == 1 and len(borrowed) <= 1 and len(rarities) >= 2
+    assert all(r["rank"] <= r["rank_total"] for r in rows)
+    if borrowed:
+        assert max(played) < min(borrowed)
     assert provider.champion_tier("ahri")["tier"] in {"OP", "S", "A", "B", "C", "D", "E"}
     enabled["value"] = False  # no reload, no restart
     assert provider.augment_tier("ahri", "1002") is None

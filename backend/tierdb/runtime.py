@@ -90,6 +90,12 @@ def _apply_rank_tiers(entries: list[dict], by_share: bool = True) -> None:
         e["score_tier"] = e.get("tier")
         e["tier"] = rank_tier(e.get("rank"), e.get("level"), e.get("tier"),
                               total if by_share else None)
+        if (by_share and total and e.get("level") != "borrowed"
+                and isinstance(e.get("rank"), int) and e["rank"] <= total):
+            # Field 30/11 (Xin Zhao): "#57/237" next to tier B looked wrong;
+            # the bands are shares of the rows WITH champion games, so the
+            # shown position uses that same list ("#57/180" is B).
+            e["rank_total"] = total
 
 
 class TierListProvider:
