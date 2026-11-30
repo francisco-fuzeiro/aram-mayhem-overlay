@@ -151,6 +151,8 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     )),
     "augment.pick_inferred": frozenset((
         ("ok", "cursor_slot"), ("skipped", "cursor_ambiguous"),
+        ("ok", "swap_cursor_slot"), ("skipped", "swap_no_cursor"),
+        ("skipped", "swap_unknown_card"),
     )),
     "anvil.pick_inferred": frozenset((
         ("ok", "cursor_slot"), ("skipped", "cursor_ambiguous"),

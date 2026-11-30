@@ -105,16 +105,39 @@ def test_old_offer_confirmation_does_not_modify_new_offer(ledger):
     assert ledger.active_augment_ids() == ["101"]
 
 
-def test_hotkey_targets_oldest_awaiting_offer(ledger):
+def test_hotkey_targets_the_offer_whose_cards_are_shown(ledger):
+    # Field 30/11: the second offer's cards replaced the first's, so the
+    # first was picked (pick unknown, superseded) and Alt+N names a card of
+    # the offer on screen. The post-game reconcile still resolves the first.
     first = ledger.on_level(3)
     ledger.on_verified_titles({"left": "101", "centre": "102", "right": "103"}, first.epoch)
     ledger.on_titles_unverified()
     second = ledger.on_level(7)
     ledger.on_verified_titles({"left": "201", "centre": "202", "right": "203"}, second.epoch)
+    assert first.superseded and first.slots["left"].augment_id == "101"
     result = ledger.confirm_slot("centre")
-    assert result.offer_id == 1
-    assert first.picked_id == "102"
-    assert second.picked_id is None
+    assert result.offer_id == 2
+    assert second.picked_id == "202"
+    assert first.picked_id is None
+
+
+def test_stacked_offers_route_cards_to_their_own_offer(ledger):
+    first = ledger.on_level(3)
+    second = ledger.on_level(7)  # level 7 reached before the level-3 pick
+    ledger.on_verified_titles({"left": "101", "centre": "102", "right": "103"}, second.epoch)
+    # Cards of the first offer: they go to the OLDEST open offer.
+    assert first.slots["centre"].augment_id == "102"
+    assert all(i.augment_id is None for i in second.slots.values())
+    # A reroll changes one card: still the first offer.
+    ledger.on_verified_titles({"left": "101", "centre": "109", "right": "103"}, second.epoch)
+    assert first.slots["centre"].augment_id == "109" and not first.superseded
+    # The next offer's cards replace them: first superseded, second named.
+    ledger.on_verified_titles({"left": "201", "centre": "202", "right": "203"}, second.epoch)
+    assert first.superseded and second.slots["left"].augment_id == "201"
+    picked = ledger.confirm_superseded("right")
+    assert picked is first and first.picked_id == "103"
+    assert first.pick_source == "cursor_inferred"
+    assert ledger.confirm_slot("left").offer_id == 2
 
 
 def test_candidate_does_not_affect_active_augments(ledger):

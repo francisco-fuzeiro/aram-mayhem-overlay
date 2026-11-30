@@ -47,6 +47,10 @@ class Offer:
     candidate_source: Literal["click_hint"] | None = None
     picked_id: str | None = None
     pick_source: PickSource | None = None
+    # Field 30/11: its cards were replaced by the next stacked offer's cards
+    # with no known pick. Still open for Alt+N/post-game; never the target
+    # of later titles or cursor picks unless its own titles show again.
+    superseded: bool = False
 
 
 class OfferLedger:
@@ -126,6 +130,7 @@ class OfferLedger:
             raise LedgerError("not_in_offer")
         if len(nonnull) != len(set(nonnull)):
             raise LedgerError("identity_conflict")
+        offer = self._title_target(set(nonnull), offer)
         # A complete fresh OCR observation may move an identity to a new
         # position while removing it from the old one. Only the post-update
         # identities may be required unique; never mutate on conflict.
@@ -144,6 +149,57 @@ class OfferLedger:
                 continue
             offer.slots[slot] = SlotIdentity(augment_id, "ocr", epoch)
         offer.state = "visible"
+
+    @staticmethod
+    def _named(offer: Offer) -> set[str]:
+        return {i.augment_id for i in offer.slots.values() if i.augment_id}
+
+    def _title_target(self, named: set[str], latest: Offer) -> Offer:
+        """Which open offer the cards on screen belong to (field 30/11).
+
+        Two offers can be pending at once (a level reached before the
+        previous pick). League shows them in order, so the cards belong to
+        the OLDEST open offer whose titles they share (a reroll changes one
+        card at a time); fresh titles go to the oldest offer with none yet,
+        and the offer whose cards they replaced is superseded (picked, pick
+        unknown). Otherwise the newest offer, as before.
+        """
+        open_offers = [o for o in self.offers
+                       if o.state in ("due", "visible", "awaiting_confirm")]
+        if len(open_offers) < 2:
+            return latest
+        need = 1 if len(named) == 1 else 2
+        for offer in open_offers:
+            if len(self._named(offer) & named) >= need:
+                offer.superseded = False
+                return offer
+        empty = next((o for o in open_offers if not self._named(o)), None)
+        if empty is None:
+            return latest
+        for offer in open_offers:
+            if offer is not empty and self._named(offer) and not offer.superseded:
+                offer.superseded = True
+                if offer.state == "visible":
+                    offer.state = "awaiting_confirm"
+        empty.epoch = latest.epoch
+        return empty
+
+    def superseded_target(self) -> Offer | None:
+        """Newest offer superseded by the cards now on screen, if open."""
+        return next((o for o in reversed(self.offers) if o.superseded
+                     and o.state in ("visible", "awaiting_confirm")), None)
+
+    def confirm_superseded(self, slot: str) -> Offer:
+        """The cursor was on ``slot`` when its cards were replaced."""
+        self._slot(slot)
+        target = self.superseded_target()
+        if target is None or target.slots[slot].augment_id is None:
+            raise LedgerError("bad_slot")
+        offer = self.confirm(target.offer_id, target.epoch,
+                             target.slots[slot].augment_id)
+        offer.pick_source = "cursor_inferred"
+        offer.superseded = False
+        return offer
 
     def on_titles_unverified(self) -> None:
         if self.offers and self.offers[-1].state == "visible":
@@ -276,7 +332,8 @@ class OfferLedger:
 
     def _slot_target(self) -> Offer | None:
         target = next(
-            (offer for offer in self.offers if offer.state == "awaiting_confirm"),
+            (offer for offer in self.offers
+             if offer.state == "awaiting_confirm" and not offer.superseded),
             None,
         )
         if target is None:
