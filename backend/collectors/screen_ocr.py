@@ -153,6 +153,26 @@ def _hamming_distance(hash1: str, hash2: str) -> int:
     return bin(xor).count("1")
 
 
+def _card_hidden(crop) -> bool:
+    """The title crop does not show the card background (covered by UI)."""
+    from backend.collectors.offer_visibility import (
+        CARD_BG_PRESENT_MIN, card_teal_fraction,
+    )
+    return card_teal_fraction(crop) < CARD_BG_PRESENT_MIN
+
+
+def _hidden_cue_for(crops):
+    """Per-frame cue: while ANY card background is covered (shop over part
+    of the row), no unreadable title in that frame counts as a reroll."""
+    try:
+        whole_row = card_background_cue(crops) == "present"
+    except Exception:
+        whole_row = False
+    if not whole_row:
+        return lambda _crop: True
+    return _card_hidden
+
+
 class ScreenWatcher:
     """Verified League-window title watcher with three independent temporal slots.
 
@@ -475,6 +495,11 @@ class ScreenWatcher:
             "four_titles_detected" if self._four_offer is not None
             and key(self._four_offer) == key(reads) else "four_titles_verifying"))
 
+    def _has_three_titles(self) -> bool:
+        current = self._temporal.snapshot()
+        return current is not None and any(
+            value is not None for value in current.slots.values())
+
     @property
     def four_offer(self) -> list[tuple[str, str, int] | None] | None:
         """Verified four-card offer (slot order c1..c4), or None."""
@@ -580,7 +605,12 @@ class ScreenWatcher:
                 self._set_scan_stage("geometry_unsupported")
                 return ("unavailable", None)
 
-            if self._emit_diagnostics and self._four_cards(img, game.rect, width, height):
+            # Field 30/11: the shop opened over a verified three-card offer
+            # matched the four-card gap pattern; the four-card branch reset
+            # the three verified titles and the pick was lost. While this
+            # offer holds verified three-card titles, it is not four cards.
+            if (self._emit_diagnostics and not self._has_three_titles()
+                    and self._four_cards(img, game.rect, width, height)):
                 # Field 24/11: a four-card offer read through three-card bands
                 # mixes two titles per crop. Its own four bands are read here.
                 return self._check_four(img, capture, game, monitor_index,
@@ -632,6 +662,7 @@ class ScreenWatcher:
             result = self._temporal.observe(
                 crops, augment_names, recognize_title_slot,
                 _perceptual_hash, _hamming_distance,
+                card_hidden=_hidden_cue_for(crops),
             )
             if result is None and self._temporal.has_pending:
                 # Reverting to a historical baseline within this burst must
@@ -689,6 +720,7 @@ class ScreenWatcher:
                 result = self._temporal.observe(
                     second_crops, augment_names, recognize_title_slot,
                     _perceptual_hash, _hamming_distance,
+                    card_hidden=_hidden_cue_for(second_crops),
                 )
             pending = self._temporal.has_unverified_changes
             current = self._temporal.snapshot()

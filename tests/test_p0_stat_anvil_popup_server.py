@@ -360,3 +360,20 @@ def test_three_ocr_ticks_without_cards_close_a_read_offer(monkeypatch):
     assert state.scan_window_open is True
     asyncio.run(server._ocr_absence_close(state, deps))
     assert state.scan_window_open is False and sent
+
+
+def test_field_3011_partial_reads_and_transitions_end_a_stale_offer(got):
+    # Xin Zhao 30/11: one full match 1 s into the match, then only partial
+    # titles alternating with transitions for 5 min; the phantom offer held
+    # the card guard and the Lv3 augment pick was never inferred.
+    ids = _ids("Omnivamp Shard", "Tenacity Shard", "Move Speed Shard")
+    deps, _ = _deps([("detected", ids), ("detected", [ids[0], None, None]),
+                     ("transition", None)])
+    state = _state()
+    _tick(state, deps)
+    assert state.anvil_offer is not None
+    _tick(state, deps)
+    assert state.anvil_offer is not None  # one miss is tolerated
+    _tick(state, deps)
+    assert state.anvil_offer is None
+    assert server._presence_armed(state) is None

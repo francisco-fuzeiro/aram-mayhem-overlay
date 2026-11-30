@@ -342,16 +342,17 @@ class GameState:
         three identities (including permutations) and incomplete transitions.
         Distinct titles still need native offer-boundary validation.
         """
-        # A level threshold is eligibility, never proof that an earlier
-        # augment selection ended. A late reroll may change *all* three
-        # visible titles, so an identity difference alone cannot open the
-        # next offer. Until an approved boundary/auto-pick provider exists,
-        # only resolved earlier offers authorize this later generation.
+        # Field 30/11 ("2 augments at the same level are not recognised"):
+        # with an earlier offer still open, every read was suppressed until
+        # the player confirmed by hand. The ledger now routes the cards to
+        # the open offer whose titles they are (stacked offers show in
+        # order), so they are shown and guarded like any other offer.
         if len(self.offer_ledger.offers) > 1 and any(
             offer.state not in ("confirmed", "reconciled")
             for offer in self.offer_ledger.offers[:-1]
         ):
-            return False
+            current = tuple(slots.get(slot) for slot in SLOTS)
+            return any(isinstance(item, str) and item for item in current)
         previous = self._prior_due_triple
         if previous is None:
             return True
@@ -1868,6 +1869,35 @@ def _confirmed_anvil_ids(state: GameState) -> list[str]:
     ]
 
 
+SWAP_PICK_WINDOW_S = 6.0
+
+
+def _infer_superseded_pick(state: GameState, before) -> None:
+    """Field 30/11: the next stacked offer's cards replaced the previous
+    ones without a disappearance, so the presence guard never saw the pick.
+    The card under the cursor last (within a few seconds) is the inferred,
+    correctable pick (Alt+N and post-game reconcile still win)."""
+    target = state.offer_ledger.superseded_target()
+    if target is None or target is before:
+        return
+    trail = list(state.presence_trail)
+    slot = None
+    if trail:
+        last = trail[-1].t
+        slot = next((p.slot for p in reversed(trail)
+                     if p.slot in SLOTS and last - p.t <= SWAP_PICK_WINDOW_S), None)
+    if slot is None:
+        feature_diagnostics.record("augment.pick_inferred", "skipped", "swap_no_cursor")
+        return
+    try:
+        offer = state.offer_ledger.confirm_superseded(slot)
+    except LedgerError:
+        feature_diagnostics.record("augment.pick_inferred", "skipped", "swap_unknown_card")
+        return
+    feature_diagnostics.record("augment.pick_inferred", "ok", "swap_cursor_slot")
+    _sync_confirmed_augments(state, offer, method="cursor")
+
+
 def _sync_confirmed_augments(
     state: GameState, confirmed_offer, *, method: str = "manual",
 ) -> None:
@@ -2903,16 +2933,21 @@ async def _anvil_popup_tick(state: GameState, deps: SimpleNamespace, now: float)
             else:
                 state.anvil_offer = None
                 feature_diagnostics.record("anvil.offer_detected", res.status, res.reason)
-        elif action in ("no_augments", "disappeared", "unavailable"):
-            if state.anvil_offer is not None:
-                state.anvil_absent_ticks += 1
-                if state.anvil_absent_ticks >= anvil_popup.ABSENT_TICKS_TO_CLOSE:
-                    # Popup gone (choice made or closed): end this window.
-                    state.anvil_offer = None
-                    state.anvil_window_until = None
-                    state.anvil_followup_until = now + ANVIL_FOLLOWUP_S
-                    state.anvil_voucher_tier = None
-                    state.anvil_absent_ticks = 0
+        elif state.anvil_offer is not None:
+            # Field 30/11 (Xin Zhao): a false match 1 s into the match stayed
+            # the "current Anvil" for 5 min because the watcher then only
+            # returned partial titles or transitions, which never counted as
+            # absence. It hijacked the card guard from the augment offers
+            # (Lv3 pick never inferred). Any tick without the full offer now
+            # counts; a real popup is re-detected on its next full read.
+            state.anvil_absent_ticks += 1
+            if state.anvil_absent_ticks >= anvil_popup.ABSENT_TICKS_TO_CLOSE:
+                # Popup gone (choice made or closed): end this window.
+                state.anvil_offer = None
+                state.anvil_window_until = None
+                state.anvil_followup_until = now + ANVIL_FOLLOWUP_S
+                state.anvil_voucher_tier = None
+                state.anvil_absent_ticks = 0
 
 
 OCR_ABSENT_TICKS_TO_CLOSE = 3
@@ -3504,9 +3539,11 @@ async def _poll_tick_once(state: GameState, deps: SimpleNamespace, now: float) -
                                     and any(verified_slots.values())):
                                 try:
                                     newest = state.offer_ledger.offers[-1]
+                                    before = state.offer_ledger.superseded_target()
                                     _ledger_verified_titles(
                                         state.offer_ledger, verified_slots, newest.epoch,
                                     )
+                                    _infer_superseded_pick(state, before)
                                 except LedgerError:
                                     pass  # no inferred/unsafe confirmation
                             state.offer_lifecycle.observe(

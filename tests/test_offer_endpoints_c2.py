@@ -82,7 +82,9 @@ def test_old_offer_confirm_preserves_current_offer_identity(monkeypatch):
             state.scan_window_open, state.ocr_slot_choices) == current
 
 
-def test_confirm_slot_targets_oldest_unconfirmed_offer(monkeypatch):
+def test_confirm_slot_targets_the_offer_on_screen(monkeypatch):
+    # Field 30/11: the newer offer's cards replaced the older ones; Alt+N
+    # confirms a card on screen. The older offer stays open (superseded).
     state, older = _setup(monkeypatch)
     state.offer_ledger.on_titles_unverified()
     newer = state.offer_ledger.on_level(7)
@@ -93,9 +95,9 @@ def test_confirm_slot_targets_oldest_unconfirmed_offer(monkeypatch):
         "/api/offers/confirm-slot", json={"slot": "centre"},
     )
     assert response.status_code == 200
-    assert response.json()["offer_id"] == older.offer_id
-    assert state.chosen_augments == ["102"]
-    assert newer.picked_id is None
+    assert response.json()["offer_id"] == newer.offer_id
+    assert state.chosen_augments == ["202"]
+    assert older.picked_id is None and older.superseded
 
 
 def test_recovery_invalidates_old_offer_epoch(monkeypatch):

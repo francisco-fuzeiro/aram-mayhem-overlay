@@ -115,7 +115,7 @@ def test_c1_five_absent_ticks_cannot_close_offer_or_change_actions(monkeypatch):
     class StableTracker:
         has_pending = False
         has_unverified_changes = False
-        def observe(self, *args):
+        def observe(self, *args, **kwargs):
             return None
         def snapshot(self):
             return recognised

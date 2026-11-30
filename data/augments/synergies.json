@@ -2921,6 +2921,22 @@
       "when": {
         "champ": "@STEALTH"
       }
+    },
+    {
+      "id": "S71",
+      "augments": [
+        "Ice Cold"
+      ],
+      "effect": 1,
+      "reason": "stronger slows from your items",
+      "confidence": "certo",
+      "when": {
+        "build_any": [
+          "3116",
+          "6662",
+          "3143"
+        ]
+      }
     }
   ]
 }
