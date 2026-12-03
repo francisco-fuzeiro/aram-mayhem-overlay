@@ -55,3 +55,13 @@ test("tags speak the player's language, not the system's", () => {
     assert.match(html, /\/api\/icons\/augment\/wh/);
     assert.doesNotMatch(html, /OCR|unverified|No model/);
 });
+
+test("synergy arrows show even when the tier did not move, with the ability icon", () => {
+    assert.deepEqual(plain(hud.synergyLine({adjust: 0, signal: 1, signal_reason: "your damage comes from Q"})),
+        {dir: "up", text: "your damage comes from Q"});
+    assert.deepEqual(plain(hud.synergyLine({adjust: -1, reason: "needs mana"})), {dir: "down", text: "needs mana"});
+    assert.equal(hud.synergyLine({adjust: 0, signal: 0}), null);
+    const model = {champion: {id: "Sett"}, build: [], alternatives: []};
+    assert.deepEqual(plain(hud.reasonIcon("your W is the core of your kit", model)), {kind: "ability", key: "Sett_W"});
+    assert.equal(hud.reasonIcon("needs mana", model), null);
+});

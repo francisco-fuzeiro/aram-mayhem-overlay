@@ -59,9 +59,22 @@
             if (item && item.id && item.name && text.includes(String(item.name).toLowerCase()))
                 return {kind: "item", key: item.id};
         }
+        const champ = model.champion && model.champion.id;
+        const ability = /(?:^|[^A-Za-z])([QWER])(?=$|[^A-Za-z])/.exec(reason);
+        if (champ && ability && /^[A-Za-z0-9]+$/.test(String(champ)))
+            return {kind: "ability", key: champ + "_" + ability[1].toUpperCase()};
         const stats = [["haste", "ah"], ["armor", "armor"], ["magic resist", "mr"],
             ["attack speed", "as"], ["health", "hp"], ["move speed", "ms"], ["tenacity", "tenacity"]];
         for (const [word, stat] of stats) if (text.includes(word)) return {kind: "stat", key: stat};
+        return null;
+    }
+
+    // Up = synergy/compatibility, down = conflict; shown even when the tier
+    // stayed put (e.g. already OP), as in the approved prototype (03/12).
+    function synergyLine(slot) {
+        if (slot.adjust && slot.reason) return {dir: slot.adjust > 0 ? "up" : "down", text: slot.reason};
+        if ((slot.signal === 1 || slot.signal === -1) && slot.signal_reason)
+            return {dir: slot.signal > 0 ? "up" : "down", text: slot.signal_reason};
         return null;
     }
 
@@ -130,11 +143,11 @@
         } else {
             rows.push('<div class="rs base"><span>No tier data on ' + esc(champion || "this champion") + "</span></div>");
         }
-        if (slot.adjust && slot.reason) {
-            const dir = slot.adjust > 0 ? "up" : "down";
-            const ri = reasonIcon(slot.reason, model);
-            rows.push('<div class="rs ' + dir + '">' + ARROW[dir] +
-                (ri ? icon(ri.kind, ri.key, "rs-ic", "") : "") + "<span>" + esc(slot.reason) + "</span></div>");
+        const why = synergyLine(slot);
+        if (why) {
+            const ri = reasonIcon(why.text, model);
+            rows.push('<div class="rs ' + why.dir + '">' + ARROW[why.dir] +
+                (ri ? icon(ri.kind, ri.key, "rs-ic", "") : "") + "<span>" + esc(why.text) + "</span></div>");
         }
         const moved = slot.adjust && slot.base && slot.base !== slot.tier;
         const tierBlock = slot.tier
@@ -272,7 +285,7 @@
     }
 
     if (typeof module !== "undefined" && module.exports) {
-        module.exports = Object.freeze({cardCentres, tagRects, drawerPosition, reasonIcon, baseLine, tagHtml, drawerHtml});
+        module.exports = Object.freeze({cardCentres, tagRects, drawerPosition, reasonIcon, synergyLine, baseLine, tagHtml, drawerHtml});
     } else {
         start();
     }

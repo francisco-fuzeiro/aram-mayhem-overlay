@@ -20,7 +20,8 @@ from backend.static_data.loader import CACHE_DIR, CD_AUGMENTS_URL, DD_BASE_URL
 ICON_DIR = CACHE_DIR / "icons"
 CD_GAME_DATA = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/"
 KEY_RE = re.compile(r"^[A-Za-z0-9_]{1,64}$")
-KINDS = ("item", "champion", "spell", "stat", "augment")
+KINDS = ("item", "champion", "spell", "stat", "augment", "ability")
+ABILITY_SLOTS = "QWER"
 
 # Stat Anvil / shard stats that have an official stat-mod icon.
 STAT_ICONS = {
@@ -39,6 +40,7 @@ _lock = threading.Lock()
 _version: str | None = None
 _champion_ids: dict[str, str] | None = None
 _augment_paths: dict[str, str] | None = None
+_ability_images: dict[str, list[str]] = {}
 
 
 def _norm(value: str) -> str:
@@ -81,6 +83,20 @@ def champion_id_index(champion_json: dict) -> dict[str, str]:
     return out
 
 
+def ability_images(champion_detail: dict) -> list[str]:
+    """Q, W, E, R icon names (without .png) from a champion/<id>.json body."""
+    data = champion_detail.get("data") if isinstance(champion_detail, dict) else None
+    row = next(iter(data.values()), None) if isinstance(data, dict) and data else None
+    out = []
+    for spell in (row or {}).get("spells") or []:
+        full = (spell.get("image") or {}).get("full") if isinstance(spell, dict) else None
+        name = full[:-4] if isinstance(full, str) and full.endswith(".png") else ""
+        if not KEY_RE.match(name):
+            return []
+        out.append(name)
+    return out if len(out) == 4 else []
+
+
 def _dd_version() -> str:
     global _version
     if _version is None:
@@ -113,6 +129,21 @@ def source_url(kind: str, key: str) -> str | None:
         r = requests.get(f"{DD_BASE_URL}/cdn/{version}/data/en_US/champion.json", timeout=15)
         r.raise_for_status()
         _champion_ids = champion_id_index(r.json())
+    if kind == "ability":
+        champ, _, slot = key.rpartition("_")
+        if len(slot) != 1 or slot.upper() not in ABILITY_SLOTS:
+            return None
+        dd_id = _champion_ids.get(_norm(champ))
+        if not dd_id:
+            return None
+        if dd_id not in _ability_images:
+            r = requests.get(f"{DD_BASE_URL}/cdn/{version}/data/en_US/champion/{dd_id}.json", timeout=15)
+            r.raise_for_status()
+            _ability_images[dd_id] = ability_images(r.json())
+        names = _ability_images[dd_id]
+        if not names:
+            return None
+        return f"{DD_BASE_URL}/cdn/{version}/img/spell/{names[ABILITY_SLOTS.index(slot.upper())]}.png"
     dd_id = _champion_ids.get(_norm(key))
     return f"{DD_BASE_URL}/cdn/{version}/img/champion/{dd_id}.png" if dd_id else None
 

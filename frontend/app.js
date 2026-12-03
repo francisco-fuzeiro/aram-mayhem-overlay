@@ -1100,6 +1100,11 @@
             slot, id: id || null, name: id ? name : null,
             tier: shown, base: tier ? tier.tier : null, adjust,
             reason: tier && adjust && typeof tier.adjust_reason === "string" ? tier.adjust_reason : null,
+            // Synergy/conflict arrow, also when the tier itself did not move.
+            signal: tier && (tier.signal === 1 || tier.signal === -1) &&
+                typeof tier.signal_reason === "string" ? tier.signal : 0,
+            signal_reason: tier && (tier.signal === 1 || tier.signal === -1) &&
+                typeof tier.signal_reason === "string" ? tier.signal_reason : null,
             rank: tier && Number.isInteger(tier.rank) ? tier.rank : null,
             rank_total: tier && Number.isInteger(tier.rank_total) ? tier.rank_total : null,
             level: tier ? tier.level || null : null,

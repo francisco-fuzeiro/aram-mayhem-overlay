@@ -44,3 +44,16 @@ def test_cached_icon_is_served_without_network(tmp_path, monkeypatch):
     path.write_bytes(b"\x89PNG fake")
     monkeypatch.setattr(icons, "source_url", lambda *a: (_ for _ in ()).throw(AssertionError))
     assert icons.get_icon("item", "3065") == path
+
+
+def test_ability_icons_come_from_the_champion_spells_in_qwer_order(monkeypatch):
+    detail = {"data": {"Sett": {"spells": [{"image": {"full": n + ".png"}}
+                                           for n in ("SettQ", "SettW", "SettE", "SettR")]}}}
+    assert icons.ability_images(detail) == ["SettQ", "SettW", "SettE", "SettR"]
+    assert icons.ability_images({"data": {"X": {"spells": [{"image": {"full": "../a.png"}}] * 4}}}) == []
+    monkeypatch.setattr(icons, "_dd_version", lambda: "16.23.1")
+    monkeypatch.setattr(icons, "_champion_ids", {"sett": "Sett"})
+    monkeypatch.setattr(icons, "_ability_images", {"Sett": ["SettQ", "SettW", "SettE", "SettR"]})
+    assert icons.source_url("ability", "Sett_W").endswith("/cdn/16.23.1/img/spell/SettW.png")
+    assert icons.source_url("ability", "Sett_X") is None
+    assert icons.source_url("ability", "Nobody_Q") is None

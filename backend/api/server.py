@@ -775,6 +775,10 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
     return adjust
 
 
+# Smallest situational shift (pp) that earns a synergy/conflict arrow.
+SIGNAL_MIN_PP = 0.5
+
+
 def _situational_entry(out: dict, entry: dict, champion_id, result: dict) -> bool:
     """Continuous situational score (owner 24/11) into ``out``; False = not applied."""
     from backend.tierdb.runtime import rank_tier
@@ -785,6 +789,7 @@ def _situational_entry(out: dict, entry: dict, champion_id, result: dict) -> boo
         out["adjust"] = -1 if entry.get("tier") != "E" else 0
         out["adjust_reason"] = result["block"] if out["adjust"] else None
         out["adjusted_rank"] = None
+        out["signal"], out["signal_reason"] = (-1, result["block"])
         return True
     effects = tier_service.provider.augment_effects(champion_id)
     if not effects:
@@ -799,6 +804,10 @@ def _situational_entry(out: dict, entry: dict, champion_id, result: dict) -> boo
     moved = adjusted != entry.get("tier")
     out["adjust"] = (0 if not moved else 1 if isinstance(rank, int) and position < rank else -1)
     out["adjust_reason"] = reason if moved else None
+    # Synergy/conflict arrow even when the tier does not move (owner 03/12).
+    strong = reason and abs(delta) >= SIGNAL_MIN_PP
+    out["signal"] = (1 if delta > 0 else -1) if strong else 0
+    out["signal_reason"] = reason if strong else None
     return True
 
 
@@ -837,12 +846,15 @@ def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
                 tiers[aid]["adjusted_tier"] = "E"
                 tiers[aid]["adjust"] = -1 if entry.get("tier") != "E" else 0
                 tiers[aid]["adjust_reason"] = reason if tiers[aid]["adjust"] else None
+                tiers[aid]["signal"], tiers[aid]["signal_reason"] = (-1, reason)
                 continue
             adjusted = shift_tier(entry.get("tier"), step, entry.get("level")) \
                 if entry.get("tier") else None
             tiers[aid]["adjusted_tier"] = adjusted
             tiers[aid]["adjust"] = 0 if adjusted == entry.get("tier") else step
             tiers[aid]["adjust_reason"] = reason if tiers[aid]["adjust"] else None
+            sign = (1 if step > 0 else -1) if step and reason else 0
+            tiers[aid]["signal"], tiers[aid]["signal_reason"] = (sign, reason if sign else None)
     if tiers:
         if adjust is None:
             record("tierdb.context_adjust", "skipped", "no_context")
