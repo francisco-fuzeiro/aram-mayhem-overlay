@@ -1672,3 +1672,44 @@ test("FIELD 23/11: full Mayhem build only with the shop reachable, else next ite
         mayhem_build: mb});
     assert.equal(h.element("mayhem-build").classList.contains("hidden"), false);
 });
+
+test("Redesign 03/12: HUD model mirrors the verified offer, tiers, arrows and credit", () => {
+    const h = harness();
+    h.api.handleMessage({...gameUpdate("Sett"), ...d2VerifiedFields({
+        left: "ew", centre: "wh", right: "sh",
+    }),
+        tiers_enabled: true,
+        augment_tiers: {
+            ew: {tier: "OP", rank: 5, rank_total: 237, level: "champion", rarity: "kPrismatic", adjust: 0},
+            wh: {tier: "C", adjusted_tier: "D", adjust: -1, adjust_reason: "Your build has little haste",
+                rank: 106, rank_total: 237, level: "champion", rarity: "kPrismatic"},
+            sh: {tier: "C", adjusted_tier: "B", adjust: 1, adjust_reason: "Spirit Visage boosts its lifesteal",
+                rank: 57, rank_total: 237, level: "champion", rarity: "kGold"},
+        },
+        recommendations: [],
+    });
+    const model = h.api.buildHudModel();
+    assert.equal(model.active, true);
+    assert.equal(model.offer.count, 3);
+    const [l, c, r] = model.offer.slots;
+    assert.deepEqual(JSON.parse(JSON.stringify([l.tier, c.tier, r.tier])), ["OP", "D", "B"]);
+    assert.equal(l.best, true);
+    assert.equal(c.best || r.best, false);
+    assert.deepEqual(JSON.parse(JSON.stringify([c.adjust, c.base, c.reason])), [-1, "C", "Your build has little haste"]);
+    assert.deepEqual(JSON.parse(JSON.stringify([r.adjust, r.base, r.rarity])), [1, "C", "gold"]);
+    assert.equal(model.tiers_shown, true);
+    assert.equal(model.attribution.url, "https://arammeta.com/en/champions/sett/?ref=mayhem-overlay");
+});
+
+test("Redesign 03/12: HUD model follows the dragged shop and drops a stale match", () => {
+    const h = harness();
+    h.api.handleMessage({...gameUpdate("Sett"), shop_open: false});
+    assert.equal(h.api.buildHudModel().shop.open, false);
+    h.api.handleMessage({type: "shop_state", open: true, rect: [0.2, 0.1, 0.5, 0.6]});
+    assert.deepEqual(JSON.parse(JSON.stringify(h.api.buildHudModel().shop)), {open: true, rect: [0.2, 0.1, 0.5, 0.6]});
+    h.api.handleMessage({type: "shop_state", open: true, rect: [2, 0, 0, 0]});
+    assert.equal(h.api.buildHudModel().shop.rect, null);
+    assert.equal(h.api.buildHudModel().offer, null);
+    h.api.handleMessage({type: "game_ended"});
+    assert.equal(h.api.buildHudModel().active, false);
+});

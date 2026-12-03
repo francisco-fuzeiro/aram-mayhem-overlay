@@ -135,3 +135,17 @@ def test_corrections_from_aramhex_are_applied():
     assert "Goredrink" not in rules["S23"]["augments"]
     assert rules["S43"]["confidence"] == "por_confirmar"
     assert "gwen" not in table.lists["SPIN"]
+
+
+def test_synergy_arrow_survives_when_the_tier_cannot_move(monkeypatch):
+    """Owner 03/12: an OP augment with a kit synergy still shows the up arrow."""
+    from backend.api import server
+    monkeypatch.setattr(server.tier_service, "enabled", lambda: True)
+    monkeypatch.setattr(server.tier_service.provider, "augment_tier",
+                        lambda c, a: {"tier": "OP", "rank": 2, "level": "champion"})
+    out = server._augment_tier_payload("sett", ["1"], adjust=lambda a: (1, "your damage comes from Q"))
+    t = out["augment_tiers"]["1"]
+    assert t["adjust"] == 0 and t["adjust_reason"] is None
+    assert t["signal"] == 1 and t["signal_reason"] == "your damage comes from Q"
+    out = server._augment_tier_payload("sett", ["1"], adjust=lambda a: (0, None))
+    assert out["augment_tiers"]["1"]["signal"] == 0

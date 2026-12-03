@@ -178,6 +178,8 @@ class GameState:
         # Field 24/11: full build only while the shop is open (OCR-free probe).
         self.shop_open: bool = False
         self.shop_misses: int = 0
+        # Redesign 03/12: where the (draggable) shop frame is, client fractions.
+        self.shop_rect: tuple | None = None
         # Complete prior offer identity, never proof that a NEW offer is visible.
         self._prior_due_triple: tuple[str, str, str] | None = None
         self.ocr_stale: bool = False
@@ -261,6 +263,7 @@ class GameState:
         self.four_offer = None
         self.shop_open = False
         self.shop_misses = 0
+        self.shop_rect = None
         self._prior_due_triple = None
         self.ocr_stale = False
         self.ocr_stale_since_epoch = None
@@ -772,6 +775,10 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
     return adjust
 
 
+# Smallest situational shift (pp) that earns a synergy/conflict arrow.
+SIGNAL_MIN_PP = 0.5
+
+
 def _situational_entry(out: dict, entry: dict, champion_id, result: dict) -> bool:
     """Continuous situational score (owner 24/11) into ``out``; False = not applied."""
     from backend.tierdb.runtime import rank_tier
@@ -782,6 +789,7 @@ def _situational_entry(out: dict, entry: dict, champion_id, result: dict) -> boo
         out["adjust"] = -1 if entry.get("tier") != "E" else 0
         out["adjust_reason"] = result["block"] if out["adjust"] else None
         out["adjusted_rank"] = None
+        out["signal"], out["signal_reason"] = (-1, result["block"])
         return True
     effects = tier_service.provider.augment_effects(champion_id)
     if not effects:
@@ -796,6 +804,10 @@ def _situational_entry(out: dict, entry: dict, champion_id, result: dict) -> boo
     moved = adjusted != entry.get("tier")
     out["adjust"] = (0 if not moved else 1 if isinstance(rank, int) and position < rank else -1)
     out["adjust_reason"] = reason if moved else None
+    # Synergy/conflict arrow even when the tier does not move (owner 03/12).
+    strong = reason and abs(delta) >= SIGNAL_MIN_PP
+    out["signal"] = (1 if delta > 0 else -1) if strong else 0
+    out["signal_reason"] = reason if strong else None
     return True
 
 
@@ -834,12 +846,15 @@ def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
                 tiers[aid]["adjusted_tier"] = "E"
                 tiers[aid]["adjust"] = -1 if entry.get("tier") != "E" else 0
                 tiers[aid]["adjust_reason"] = reason if tiers[aid]["adjust"] else None
+                tiers[aid]["signal"], tiers[aid]["signal_reason"] = (-1, reason)
                 continue
             adjusted = shift_tier(entry.get("tier"), step, entry.get("level")) \
                 if entry.get("tier") else None
             tiers[aid]["adjusted_tier"] = adjusted
             tiers[aid]["adjust"] = 0 if adjusted == entry.get("tier") else step
             tiers[aid]["adjust_reason"] = reason if tiers[aid]["adjust"] else None
+            sign = (1 if step > 0 else -1) if step and reason else 0
+            tiers[aid]["signal"], tiers[aid]["signal_reason"] = (sign, reason if sign else None)
     if tiers:
         if adjust is None:
             record("tierdb.context_adjust", "skipped", "no_context")
@@ -1404,6 +1419,28 @@ def serve_overlay():
     if index.exists():
         return FileResponse(index)
     return {"error": "frontend/index.html not found"}
+
+
+@app.get("/hud")
+def serve_hud():
+    """Redesign 03/12: client-sized, click-through layer (card tags, Buy next
+    capsule, shop drawer). It only mirrors what the overlay page decided."""
+    page = FRONTEND_DIR / "hud.html"
+    if page.exists():
+        return FileResponse(page)
+    return {"error": "frontend/hud.html not found"}
+
+
+@app.get("/api/icons/{kind}/{key}")
+def get_icon(kind: str, key: str):
+    """Official game icon (Data Dragon / CommunityDragon), cached locally."""
+    from fastapi import HTTPException
+    from backend.overlay import icons
+    path = icons.get_icon(kind, key)
+    if path is None:
+        raise HTTPException(status_code=404, detail="icon unavailable")
+    return FileResponse(path, media_type="image/png",
+                        headers={"Cache-Control": "max-age=604800"})
 
 
 @app.get("/settings")
@@ -3106,32 +3143,45 @@ SHOP_PROBE_INTERVAL_S = 1.0
 SHOP_MISSES_TO_CLOSE = 2
 
 
-async def _shop_step(state: GameState, seen: bool | None) -> bool:
-    """Debounced shop state; returns True when it changed. Lock inside."""
+SHOP_RECT_MOVE = 0.01  # fraction of the client: smaller moves are not news
+
+
+def _rect_moved(old, new) -> bool:
+    if old is None or new is None:
+        return old != new
+    return any(abs(a - b) > SHOP_RECT_MOVE for a, b in zip(old, new))
+
+
+async def _shop_step(state: GameState, seen: bool | None, rect=None) -> bool:
+    """Debounced shop state and frame position; True when either changed."""
     async with state.lock:
-        before = state.shop_open
+        before, before_rect = state.shop_open, state.shop_rect
         if seen is True:
             state.shop_open, state.shop_misses = True, 0
+            if rect is not None:
+                state.shop_rect = tuple(round(float(v), 4) for v in rect)
         elif seen is False:
             state.shop_misses += 1
             if state.shop_misses >= SHOP_MISSES_TO_CLOSE:
                 state.shop_open = False
+                state.shop_rect = None
         if state.shop_open != before:
             feature_diagnostics.record("build.shop_open", "ok",
                                        "opened" if state.shop_open else "closed")
-        return state.shop_open != before
+        return state.shop_open != before or _rect_moved(before_rect, state.shop_rect)
 
 
 async def _shop_loop() -> None:
     """Field 24/11: is the (draggable) shop open? Position-independent look."""
-    from backend.collectors.shop_detect import probe_shop
+    from backend.collectors.shop_detect import probe_shop_rect
     while True:
         try:
             if game_state.match_id and game_state.ocr_enabled:
-                seen = await asyncio.to_thread(probe_shop)
-                if await _shop_step(game_state, seen):
+                seen, rect = await asyncio.to_thread(probe_shop_rect)
+                if await _shop_step(game_state, seen, rect):
                     await _broadcast(json.dumps(
-                        {"type": "shop_state", "open": game_state.shop_open}))
+                        {"type": "shop_state", "open": game_state.shop_open,
+                         "rect": list(game_state.shop_rect) if game_state.shop_rect else None}))
         except Exception as exc:  # never kill the loop
             logger.warning("Shop probe failed: %s", type(exc).__name__)
         await asyncio.sleep(SHOP_PROBE_INTERVAL_S)
@@ -4121,6 +4171,7 @@ def _serialize_result(
         out["level"] = snapshot.level
         out["scan_window_open"] = game_state.scan_window_open
         out["shop_open"] = game_state.shop_open
+        out["shop_rect"] = list(game_state.shop_rect) if game_state.shop_rect else None
         out["augment_state"] = game_state.get_augment_state()
         out["offers"] = game_state.offer_ledger.payload()
         out["enemies"] = [
