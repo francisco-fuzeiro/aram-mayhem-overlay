@@ -137,3 +137,38 @@ def test_shop_state_is_debounced():
     assert asyncio.run(_shop_step(state, False)) is False and state.shop_open
     assert asyncio.run(_shop_step(state, None)) is False and state.shop_open
     assert asyncio.run(_shop_step(state, False)) is True and not state.shop_open
+
+
+def test_shop_frame_rect_follows_the_dragged_shop():
+    """Redesign 03/12: the drawer docks to the shop, so its position matters."""
+    from backend.collectors.shop_detect import shop_frame_rect
+    gold = (200, 160, 90)
+
+    def frame(x0, y0, w, h, size=(1280, 680)):
+        img = Image.new("RGB", size, (10, 20, 30))
+        px = img.load()
+        for x in range(x0, x0 + w):
+            px[x, y0] = gold
+        for y in range(y0, y0 + h):
+            px[x0, y] = px[x0 + w - 1, y] = gold
+        return img
+
+    for x0, y0 in ((300, 60), (600, 200)):
+        rect = shop_frame_rect(frame(x0, y0, 650, 440))
+        assert rect is not None
+        x, y, w, h = rect
+        assert abs(x - x0 / 1280) < 0.01 and abs(y - y0 / 680) < 0.01
+        assert abs(w - 650 / 1280) < 0.01 and abs(h - 440 / 680) < 0.02
+    assert shop_frame_rect(frame(500, 130, 200, 330)) is None
+
+
+def test_shop_step_reports_a_moved_shop_and_clears_it_on_close():
+    from backend.api.server import GameState, _shop_step
+    state = GameState()
+    assert asyncio.run(_shop_step(state, True, (0.2, 0.1, 0.5, 0.6))) is True
+    assert state.shop_rect == (0.2, 0.1, 0.5, 0.6)
+    assert asyncio.run(_shop_step(state, True, (0.2, 0.1, 0.5, 0.6))) is False
+    assert asyncio.run(_shop_step(state, True, (0.4, 0.2, 0.5, 0.6))) is True  # dragged
+    asyncio.run(_shop_step(state, False))
+    assert asyncio.run(_shop_step(state, False)) is True
+    assert state.shop_open is False and state.shop_rect is None

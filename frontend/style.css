@@ -1153,3 +1153,12 @@ body.overlay-mode:not(.interactive-mode)::after {
 .mayhem-main { display: flex; align-items: center; gap: 2px; margin: 3px 0; }
 .mayhem-main .tier-pill { margin-left: 0; }
 .mayhem-sub { margin-left: 8px; font-size: 11px; font-weight: 400; opacity: 0.8; }
+
+/* Redesign 03/12: while the client-sized HUD layer is alive, the offer, the
+   build and the enemies live there (on the cards, the Buy next capsule and the
+   shop drawer). Alt+O brings the offer back here for manual fixes. */
+body.hud-active:not(.interactive-mode) #section-augments,
+body.hud-active #section-build,
+body.hud-active #section-enemies {
+    display: none;
+}

@@ -178,6 +178,8 @@ class GameState:
         # Field 24/11: full build only while the shop is open (OCR-free probe).
         self.shop_open: bool = False
         self.shop_misses: int = 0
+        # Redesign 03/12: where the (draggable) shop frame is, client fractions.
+        self.shop_rect: tuple | None = None
         # Complete prior offer identity, never proof that a NEW offer is visible.
         self._prior_due_triple: tuple[str, str, str] | None = None
         self.ocr_stale: bool = False
@@ -261,6 +263,7 @@ class GameState:
         self.four_offer = None
         self.shop_open = False
         self.shop_misses = 0
+        self.shop_rect = None
         self._prior_due_triple = None
         self.ocr_stale = False
         self.ocr_stale_since_epoch = None
@@ -1404,6 +1407,28 @@ def serve_overlay():
     if index.exists():
         return FileResponse(index)
     return {"error": "frontend/index.html not found"}
+
+
+@app.get("/hud")
+def serve_hud():
+    """Redesign 03/12: client-sized, click-through layer (card tags, Buy next
+    capsule, shop drawer). It only mirrors what the overlay page decided."""
+    page = FRONTEND_DIR / "hud.html"
+    if page.exists():
+        return FileResponse(page)
+    return {"error": "frontend/hud.html not found"}
+
+
+@app.get("/api/icons/{kind}/{key}")
+def get_icon(kind: str, key: str):
+    """Official game icon (Data Dragon / CommunityDragon), cached locally."""
+    from fastapi import HTTPException
+    from backend.overlay import icons
+    path = icons.get_icon(kind, key)
+    if path is None:
+        raise HTTPException(status_code=404, detail="icon unavailable")
+    return FileResponse(path, media_type="image/png",
+                        headers={"Cache-Control": "max-age=604800"})
 
 
 @app.get("/settings")
@@ -3106,32 +3131,45 @@ SHOP_PROBE_INTERVAL_S = 1.0
 SHOP_MISSES_TO_CLOSE = 2
 
 
-async def _shop_step(state: GameState, seen: bool | None) -> bool:
-    """Debounced shop state; returns True when it changed. Lock inside."""
+SHOP_RECT_MOVE = 0.01  # fraction of the client: smaller moves are not news
+
+
+def _rect_moved(old, new) -> bool:
+    if old is None or new is None:
+        return old != new
+    return any(abs(a - b) > SHOP_RECT_MOVE for a, b in zip(old, new))
+
+
+async def _shop_step(state: GameState, seen: bool | None, rect=None) -> bool:
+    """Debounced shop state and frame position; True when either changed."""
     async with state.lock:
-        before = state.shop_open
+        before, before_rect = state.shop_open, state.shop_rect
         if seen is True:
             state.shop_open, state.shop_misses = True, 0
+            if rect is not None:
+                state.shop_rect = tuple(round(float(v), 4) for v in rect)
         elif seen is False:
             state.shop_misses += 1
             if state.shop_misses >= SHOP_MISSES_TO_CLOSE:
                 state.shop_open = False
+                state.shop_rect = None
         if state.shop_open != before:
             feature_diagnostics.record("build.shop_open", "ok",
                                        "opened" if state.shop_open else "closed")
-        return state.shop_open != before
+        return state.shop_open != before or _rect_moved(before_rect, state.shop_rect)
 
 
 async def _shop_loop() -> None:
     """Field 24/11: is the (draggable) shop open? Position-independent look."""
-    from backend.collectors.shop_detect import probe_shop
+    from backend.collectors.shop_detect import probe_shop_rect
     while True:
         try:
             if game_state.match_id and game_state.ocr_enabled:
-                seen = await asyncio.to_thread(probe_shop)
-                if await _shop_step(game_state, seen):
+                seen, rect = await asyncio.to_thread(probe_shop_rect)
+                if await _shop_step(game_state, seen, rect):
                     await _broadcast(json.dumps(
-                        {"type": "shop_state", "open": game_state.shop_open}))
+                        {"type": "shop_state", "open": game_state.shop_open,
+                         "rect": list(game_state.shop_rect) if game_state.shop_rect else None}))
         except Exception as exc:  # never kill the loop
             logger.warning("Shop probe failed: %s", type(exc).__name__)
         await asyncio.sleep(SHOP_PROBE_INTERVAL_S)
@@ -4121,6 +4159,7 @@ def _serialize_result(
         out["level"] = snapshot.level
         out["scan_window_open"] = game_state.scan_window_open
         out["shop_open"] = game_state.shop_open
+        out["shop_rect"] = list(game_state.shop_rect) if game_state.shop_rect else None
         out["augment_state"] = game_state.get_augment_state()
         out["offers"] = game_state.offer_ledger.payload()
         out["enemies"] = [

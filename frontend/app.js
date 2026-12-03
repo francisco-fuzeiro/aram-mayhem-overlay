@@ -26,6 +26,9 @@
     let buildPinnedByHotkey = false;
     let recoveredOffer = null;
     let enemyManuallyOpen = false;
+    // Redesign 03/12: what the client-sized HUD layer shows for the live offer.
+    let hudOffer = null;
+    let hudChannel = null;
     const buildStyles = ["Balanced", "Damage", "Survival", "Utility"];
 
     // -- DOM refs --
@@ -72,6 +75,7 @@
         bindKeyboard();
         bindHistorySync();
         bindNativeWindowControls();
+        watchHud();
     }
 
     async function fetchStaticNames() {
@@ -147,6 +151,7 @@
         ws.onmessage = (event) => {
             const msg = JSON.parse(event.data);
             handleMessage(msg);
+            publishHud();
         };
 
         ws.onclose = () => {
@@ -225,6 +230,7 @@
         buildPinnedByHotkey = false;
         recoveredOffer = null;
         enemyManuallyOpen = false;
+        hudOffer = null;
         scanning = false;
         stale = false;
         ocrPhase = "no_offer";
@@ -494,6 +500,7 @@
         if (msg.type === "shop_state") {
             if (lastResult && !stale) {
                 lastResult.shop_open = msg.open === true;
+                lastResult.shop_rect = validShopRect(msg.rect);
                 autoExpandSections(lastResult);
             }
             return;
@@ -1076,6 +1083,116 @@
     }
 
     // Field 24/11: Mayhem matches with FOUR-card offers (whole match).
+    // -- HUD layer (redesign 03/12) --
+    // The HUD window never decides anything: it mirrors this page's verified
+    // offer, build and shop state through a same-origin BroadcastChannel.
+
+    function validShopRect(rect) {
+        return Array.isArray(rect) && rect.length === 4 &&
+            rect.every((v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1)
+            ? rect : null;
+    }
+
+    function hudSlot(slot, id, name, tier, best, rec) {
+        const shown = tier ? (TIER_ORDER.includes(tier.adjusted_tier) ? tier.adjusted_tier : tier.tier) : null;
+        const adjust = tier && typeof tier.adjust === "number" ? Math.sign(tier.adjust) : 0;
+        return {
+            slot, id: id || null, name: id ? name : null,
+            tier: shown, base: tier ? tier.tier : null, adjust,
+            reason: tier && adjust && typeof tier.adjust_reason === "string" ? tier.adjust_reason : null,
+            rank: tier && Number.isInteger(tier.rank) ? tier.rank : null,
+            rank_total: tier && Number.isInteger(tier.rank_total) ? tier.rank_total : null,
+            level: tier ? tier.level || null : null,
+            rarity: tier ? rarityLabel(tier.rarity).toLowerCase() || null : null,
+            best: Boolean(best),
+            fit: rec && typeof rec.score === "number" && Number.isFinite(rec.score) &&
+                rec.modelled !== false ? Math.round(rec.score * 10) / 10 : null,
+        };
+    }
+
+    function arammetaUrl(championId) {
+        const slug = String(championId || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        return slug ? "https://arammeta.com/en/champions/" + slug + "/?ref=mayhem-overlay"
+            : "https://arammeta.com/?ref=mayhem-overlay";
+    }
+
+    function buildHudModel() {
+        const data = lastResult;
+        if (!data || stale || !data.build_state) return {v: 1, active: false};
+        const bs = data.build_state || {};
+        const mb = data.mayhem_build || {};
+        const purchased = new Set([...(bs.purchased_items || []), ...(bs.owned_build_ids || [])]);
+        const build = Array.isArray(bs.full_build) ? bs.full_build.map((itemId, i) => ({
+            id: String(itemId),
+            name: (purchased.has(itemId) && bs.owned_build_names && bs.owned_build_names[itemId])
+                || (bs.full_build_names && bs.full_build_names[i]) || staticNames.items[itemId] || String(itemId),
+            state: purchased.has(itemId) ? "own" : itemId === bs.next_item_id ? "next" : "plan",
+        })) : [];
+        const nextName = bs.next_item_name || null;
+        const offer = hudOffer && activeOffer() ? hudOffer : null;
+        const tiersShown = Boolean(offer && offer.slots.some((s) => s.tier));
+        return {
+            v: 1, active: true,
+            champion: {id: bs.champion_id || null, name: bs.champion_name || bs.champion_id || null},
+            offer,
+            next: bs.slot_blocked ? {blocked: true} : nextName ? {
+                id: bs.next_item_id ? String(bs.next_item_id) : null, name: nextName,
+                gold: Number.isFinite(Number(bs.gold_to_next)) ? Math.max(0, Number(bs.gold_to_next)) : null,
+                reason: bs.next_reason || null,
+            } : null,
+            shop: {open: data.shop_open === true, rect: validShopRect(data.shop_rect)},
+            build,
+            alternatives: (Array.isArray(mb.alternatives) ? mb.alternatives : []).slice(0, 3)
+                .filter((a) => a && (a.id || a.name))
+                .map((a) => ({id: a.id ? String(a.id) : null, name: a.name || String(a.id), reason: a.reason || null})),
+            anvils: (Array.isArray(mb.anvil_stats) ? mb.anvil_stats : []).slice(0, 3)
+                .filter((a) => a && typeof a.stat === "string")
+                .map((a) => ({stat: a.stat, label: ANVIL_STAT_TEXT[a.stat] || a.stat})),
+            enemies: (Array.isArray(data.enemies) ? data.enemies : []).slice(0, 5)
+                .map((e) => ({id: e.id || null, name: e.name || e.id || "?"})),
+            threats: data.enemy_analysis && Array.isArray(data.enemy_analysis.notes)
+                ? data.enemy_analysis.notes.slice(0, 3) : [],
+            // Tiers and the reference build are AramMeta-backed: the owner's
+            // permission (25/11) asks for a clickable credit wherever they show.
+            attribution: {label: "AramMeta", url: arammetaUrl(bs.champion_id)},
+            tiers_shown: tiersShown,
+        };
+    }
+
+    let lastHudJson = "";
+    let hudSeenAt = 0;
+    const HUD_ALIVE_MS = 5000;
+    function watchHud() {
+        publishHud(true);
+        if (typeof setInterval !== "function") return;
+        setInterval(() => {
+            if (Date.now() - hudSeenAt > HUD_ALIVE_MS) document.body.classList.remove("hud-active");
+        }, 1000);
+    }
+    function publishHud(force = false) {
+        if (typeof BroadcastChannel === "undefined") return;
+        try {
+            if (!hudChannel) {
+                hudChannel = new BroadcastChannel("aram-hud");
+                hudChannel.onmessage = (event) => {
+                    const kind = event && event.data && event.data.type;
+                    if (kind !== "hello" && kind !== "alive") return;
+                    // Only a live HUD may take the offer and build off this panel.
+                    hudSeenAt = Date.now();
+                    document.body.classList.add("hud-active");
+                    if (kind === "hello") publishHud(true);
+                };
+            }
+            const model = buildHudModel();
+            const json = JSON.stringify(model);
+            if (!force && json === lastHudJson) return;
+            lastHudJson = json;
+            hudChannel.postMessage({type: "model", model});
+        } catch (_err) {
+            // The HUD is optional; the overlay page keeps working without it.
+        }
+    }
+
     function fourOffer(data) {
         const four = data && data.four_offer;
         return Array.isArray(four) && four.length === 4 &&
@@ -1098,6 +1215,7 @@
                 best = t;
         }
         let tierLines = 0;
+        const hudSlots = [];
         four.forEach((card, index) => {
             const id = card && typeof card.id === "string" ? card.id : null;
             const name = id ? (card.name || (staticNames.augments[id] &&
@@ -1106,6 +1224,7 @@
             const arrow = t && t.adjust > 0 ? " ↑" : t && t.adjust < 0 ? " ↓" : "";
             const row = document.createElement("div");
             row.className = "augment-card" + (t && t === best ? " top-pick" : "");
+            hudSlots.push(hudSlot(String(index + 1), id, name, t, Boolean(t && t === best), null));
             const right = t ? tierPill(shown(t), arrow) + rankPill(t.rank, t.rank_total, t.rank_scope === "all" ? null : t.rarity)
                 : '<span class="aug-score muted">' + esc(id ? "No tier data" : "Title unverified") + "</span>";
             row.innerHTML = '<div class="aug-row"><span class="aug-rank">' + (index + 1) +
@@ -1125,6 +1244,7 @@
             }
             augmentList.appendChild(row);
         });
+        hudOffer = {count: 4, slots: hudSlots, awaiting_confirm: false};
         reportRender("tierdb.offer_render", tierLines,
             data.tiers_enabled === true ? "no_tier_data" : "tiers_off");
         const hint = document.createElement("div");
@@ -1134,6 +1254,7 @@
     }
 
     function renderRecommendations(data) {
+        hudOffer = null;
         augmentList.replaceChildren();
         rerollBadge.classList.add("hidden");
         rerollBanner.classList.add("hidden");
@@ -1196,6 +1317,7 @@
                 bestTier = t;
         }
         let tierLines = 0;
+        const hudSlots = [];
         for (const [index, slot] of OFFER_SLOTS.entries()) {
             const identity = offer.slots[slot] || {};
             const id = typeof identity.augment_id === "string" ? identity.augment_id : null;
@@ -1212,6 +1334,8 @@
             row.className = "augment-card" +
                 (verifiedAnvilOffer ? " stat-anvil-card" : "") +
                 ((bestTier ? tier === bestTier : rated && rec.score === best) ? " top-pick" : "");
+            hudSlots.push(hudSlot(slot, id, name, tier,
+                row.className.includes("top-pick"), recs === anvilRows ? null : rec));
             const origin = identity.source === "user_identify" ? " (manual)"
                 : identity.source === "ocr" ? " (OCR)" : "";
             // A visible but unrated card is not necessarily a missing model:
@@ -1278,6 +1402,8 @@
             augmentList.appendChild(row);
         }
         if (!verifiedAnvilOffer) {
+            hudOffer = {count: 3, slots: hudSlots,
+                awaiting_confirm: offer.state === "awaiting_confirm"};
             reportRender("tierdb.offer_render", tierLines,
                 data.tiers_enabled === true ? "no_tier_data" : "tiers_off");
         }
@@ -1637,6 +1763,7 @@
             renderEnemies,
             renderChampSelect,
             renderOcrResult,
+            buildHudModel,
             connectWebSocket,
             setConnected,
             getState: () => ({
