@@ -148,9 +148,11 @@ def _load_items(directory: Path, listed: dict, champion_alias: dict[str, str],
         if alias is None:
             continue
         for aid, ref in sorted((by_aug or {}).items()):
-            g = _count(ref, "eligible_total")
-            w = _count(ref, "eligible_wins")
-            if g:
+            # AramHex dropped eligible_total/eligible_wins (null since the
+            # 25/11 data); without them there is no base, never a guessed one.
+            g = _optional_count(ref, "eligible_total")
+            w = _optional_count(ref, "eligible_wins")
+            if g and w is not None:
                 obs.append(ItemObservation(scope="champ_aug_item_base", champion_id=alias,
                                            augment_id=str(aid), wins=w, n=g))
             for entry in ref.get("items") or []:
@@ -192,6 +194,13 @@ def _count(entry: dict, key: str) -> int:
     if not isinstance(value, int) or isinstance(value, bool) or value < 0:
         raise AramhexFormatError(f"invalid {key!r}: {value!r}")
     return value
+
+
+def _optional_count(entry: dict, key: str) -> int | None:
+    """Like ``_count`` but a missing or null value means "not published"."""
+    if entry.get(key) is None:
+        return None
+    return _count(entry, key)
 
 
 def load_aramhex_dataset(
