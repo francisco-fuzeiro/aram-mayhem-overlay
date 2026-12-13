@@ -114,6 +114,21 @@ class OfferLedger:
             ))
         return self.offers[-1] if self.offers else None
 
+    def open_extra(self, level: int) -> Offer | None:
+        """Field 13/12: cards on screen with every offer already closed.
+
+        Mayhem can show an offer before (or beyond) the level schedule. With
+        no open offer its verified titles had nowhere to go and the overlay
+        showed nothing. The extra offer takes the next scheduled slot.
+        """
+        if type(level) is not int or level < 0 or not self.offers:
+            return None
+        if any(o.state in ("due", "visible", "awaiting_confirm") for o in self.offers):
+            return None
+        offer = Offer(offer_id=len(self.offers) + 1, level=level, epoch=self._next_epoch())
+        self.offers.append(offer)
+        return offer
+
     def on_verified_titles(self, slots: dict[str, str | None], epoch: int) -> None:
         if not self.offers:
             raise LedgerError("unknown_offer")

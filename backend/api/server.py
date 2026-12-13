@@ -3223,7 +3223,18 @@ def _open_augment_scan(state: GameState, deps, snapshot, now: float, level: int,
     state.scan_open_reason = reason
     # An unconfirmed earlier offer must never block the next one (field 24/11).
     state.confirmation_pending = False
-    if len(state.offer_ledger.offers) == prior_count:
+    extra = (state.offer_ledger.open_extra(level) if reason == "cards_seen"
+             else None)
+    if extra is not None:
+        # Field 13/12: off-schedule cards get their own open offer, so the
+        # verified titles are shown instead of dropped as "offer_closed".
+        state.offer_epoch = max(state.offer_epoch + 1, extra.epoch + 1)
+        state.offer_ledger.set_current_epoch(state.offer_epoch)
+        state.ocr_slot_choices = None
+        state.four_offer = None
+        state._prior_due_triple = None
+        feature_diagnostics.record("augment.extra_offer", "ok", "cards_seen")
+    elif len(state.offer_ledger.offers) == prior_count:
         state.offer_epoch += 1
         if state.offer_ledger.offers:
             state.offer_ledger.set_current_epoch(state.offer_epoch)

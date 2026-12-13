@@ -1726,6 +1726,39 @@ test("Field 13/12: a four-card offer reaches the HUD with its tiers (no three-sl
     assert.equal(h.api.buildHudModel().offer, null);
 });
 
+test("Field 13/12: the HUD shows the second three-card offer after a cursor pick", () => {
+    const h = harness();
+    const slots = (p) => Object.fromEntries(["left", "centre", "right"].map((s) =>
+        [s, {augment_id: p ? p + "-" + s : null, source: p ? "ocr" : null}]));
+    const ids = (p) => Object.fromEntries(["left", "centre", "right"].map((s) => [s, p + "-" + s]));
+    const one = (state) => ({offer_id: 1, level: 3, epoch: 2, state, slots: slots("one"),
+        candidate_id: null, picked_id: state === "confirmed" ? "one-left" : null,
+        pick_source: state === "confirmed" ? "cursor_inferred" : null});
+    const two = (state, named) => ({offer_id: 2, level: 7, epoch: 4, state,
+        slots: slots(named ? "two" : null), candidate_id: null, picked_id: null, pick_source: null});
+    const upd = (extra) => ({...gameUpdate("Fiora"), match_id: "m1", ...extra});
+    h.api.handleMessage(upd({offer_epoch: 2, ocr_phase: "detected", ocr_stale: false,
+        offer_state: "present", ocr_slots: ids("one"), offers: [one("visible")]}));
+    assert.equal(h.api.buildHudModel().offer.slots[0].id, "one-left");
+    h.api.handleMessage({type: "ocr_result", status: "disappeared", offer_state: "pending",
+        stale: false, phase: "no_offer", picked_id: "one-left", pick_source: "cursor_inferred",
+        offer_epoch: 3, match_id: "m1", offers: [one("confirmed")]});
+    h.api.handleMessage(upd({offer_epoch: 3, ocr_phase: "no_offer", ocr_stale: false,
+        offer_state: "pending", ocr_slots: null, offers: [one("confirmed")]}));
+    assert.equal(h.api.buildHudModel().offer, null);
+    h.api.handleMessage(upd({offer_epoch: 4, ocr_phase: "verifying", ocr_stale: false,
+        offer_state: "pending", ocr_slots: null, offers: [one("confirmed"), two("due", false)]}));
+    h.api.handleMessage({type: "ocr_result", status: "detected", stale: false, phase: "detected",
+        reverified: true, offer_state: "present", offer_epoch: 4, match_id: "m1",
+        detected: ["left", "centre", "right"].map((s) => ({slot: s, id: "two-" + s, name: s})),
+        augment_choices: ["two-left", "two-centre", "two-right"]});
+    h.api.handleMessage(upd({offer_epoch: 4, ocr_phase: "detected", ocr_stale: false,
+        offer_state: "present", ocr_slots: ids("two"), offers: [one("confirmed"), two("visible", true)]}));
+    const model = h.api.buildHudModel();
+    assert.ok(model.offer, "second offer must reach the HUD");
+    assert.equal(model.offer.slots[0].id, "two-left");
+});
+
 test("Redesign 03/12: HUD model follows the dragged shop and drops a stale match", () => {
     const h = harness();
     h.api.handleMessage({...gameUpdate("Sett"), shop_open: false});

@@ -17,6 +17,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "anvil.offer_render": (False, "Overlay rendered verified Stat Anvil cards"),
     "enemy.detection": (True, "Enemy champions listed by live data and analysed"),
     "augment.window_open": (False, "Augment window opened because the cards were seen on screen"),
+    "augment.extra_offer": (False, "Off-schedule cards opened their own offer"),
     "build.shop_open": (False, "Shop frame seen on screen (full build shown)"),
     "augment.four_cards": (False, "Four-card augment offer read"),
     "augment.read_latency": (False, "Seconds from augment window opening to first verified read"),
@@ -85,6 +86,7 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
         ("skipped", "no_players_listed"),
     )),
     "augment.window_open": frozenset((("ok", "cards_seen"),)),
+    "augment.extra_offer": frozenset((("ok", "cards_seen"),)),
     "build.shop_open": frozenset((("ok", "opened"), ("ok", "closed"))),
     "augment.four_cards": frozenset((("ok", "verified"),)),
     "augment.read_latency": frozenset((

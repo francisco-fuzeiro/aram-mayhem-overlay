@@ -1474,3 +1474,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Logs: four-card offers WERE read (`four_titles_detected`, `augment.four_cards ok/verified count=4`, `tierdb.offer_tiers` count 4) but the HUD got `offer: null`: `buildHudModel` required a three-slot ledger entry (`activeOffer()`), which a four-card offer never has, and the panel hides its own augment list while the HUD is alive, so nothing showed anywhere. Fix: a four-card `hudOffer` is gated by `fourOffer(data)` instead.
 - Build drawer: beside the shop it still covered the shop; it now sits in the top-right corner (`drawerPosition` ignores the shop rect).
 - Tests: new JS test (RED without the fix, GREEN with it); JS 110/110, HUD Python 1166 passed. Native: NOT TESTED.
+
+## 2026-12-13 — Field: only the first offer showed (match on bea82d1, PR #110)
+
+- Logs: offers 1 and 2 were read and picked by the cursor probe. At 20:52:59 cards appeared at level 10 (`ocr_window opened cards_seen`) with both ledger offers confirmed: the verified titles raised `offer_closed` inside `_ledger_verified_titles` (swallowed), so the page and HUD had no offer to show for the rest of that window. Fix: `OfferLedger.open_extra` gives off-schedule cards their own offer when no offer is open (takes the next scheduled slot); `_open_augment_scan` fences it to a new epoch and records `augment.extra_offer ok/cards_seen`.
+- Offer 2 (level 7): a poll_tick + JS replay of detect, cursor pick, next-level detect shows it on its epoch and in the HUD model; its short visibility (3 s detected, then hover/verifying until the pick at 20:50:17) is NOT explained by the logs. NOT reproduced.
+- Tests: 2 new Python (extra offer RED without the fix), 1 new JS; JS 111/111; Python 2487 passed, 7 failed that also fail without this change (boot/build/item pool/slot OCR, local environment).
