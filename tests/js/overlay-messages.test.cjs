@@ -1701,6 +1701,31 @@ test("Redesign 03/12: HUD model mirrors the verified offer, tiers, arrows and cr
     assert.equal(model.attribution.url, "https://arammeta.com/en/champions/sett/?ref=mayhem-overlay");
 });
 
+test("Field 13/12: a four-card offer reaches the HUD with its tiers (no three-slot ledger)", () => {
+    const h = harness();
+    h.api.handleMessage({...gameUpdate("Fiora"), scan_window_open: true,
+        four_offer: [
+            {slot: "c1", id: "a1", name: "Alpha"}, {slot: "c2", id: "a2", name: "Beta"},
+            {slot: "c3", id: null, name: null}, {slot: "c4", id: "a4", name: "Delta"},
+        ],
+        tiers_enabled: true,
+        augment_tiers: {
+            a1: {tier: "S", rank: 3, rank_total: 200, level: "champion", rarity: "kGold", adjust: 0},
+            a4: {tier: "B", rank: 80, rank_total: 200, level: "champion", rarity: "kSilver", adjust: 0},
+        },
+    });
+    const model = h.api.buildHudModel();
+    assert.equal(model.active, true);
+    assert.ok(model.offer, "four-card offer must not be dropped for lack of a ledger entry");
+    assert.equal(model.offer.count, 4);
+    assert.deepEqual(JSON.parse(JSON.stringify(model.offer.slots.map((s) => [s.id, s.tier, s.best]))),
+        [["a1", "S", true], ["a2", null, false], [null, null, false], ["a4", "B", false]]);
+    assert.equal(model.tiers_shown, true);
+    // The offer leaves the HUD as soon as the server drops it.
+    h.api.handleMessage({...gameUpdate("Fiora"), scan_window_open: false, four_offer: null});
+    assert.equal(h.api.buildHudModel().offer, null);
+});
+
 test("Redesign 03/12: HUD model follows the dragged shop and drops a stale match", () => {
     const h = harness();
     h.api.handleMessage({...gameUpdate("Sett"), shop_open: false});

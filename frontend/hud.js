@@ -30,26 +30,13 @@
         }));
     }
 
-    // Shop rect = client fractions [x, y, w, h] from the gold-frame probe.
-    function drawerPosition(width, height, shopRect) {
+    // Field 13/12: placed beside the shop it still covered the shop in a
+    // real match; the owner wants it in the corner. Top-right corner,
+    // whatever the shop rect says.
+    function drawerPosition(width, height) {
         const u = height / 1080;
-        const dw = DRAWER_WIDTH * u;
         const gap = GAP * u;
-        if (!Array.isArray(shopRect) || shopRect.length !== 4) {
-            return {left: width - dw - gap, top: 0.14 * height, side: "fallback"};
-        }
-        const [fx, fy, fw] = shopRect;
-        const sx = fx * width, sy = fy * height, sw = fw * width;
-        let left, side;
-        if (width - (sx + sw) >= dw + 2 * gap) {
-            left = sx + sw + gap; side = "right";
-        } else if (sx >= dw + 2 * gap) {
-            left = sx - dw - gap; side = "left";
-        } else {
-            left = width - dw - gap; side = "over";
-        }
-        const top = Math.min(Math.max(sy, gap), Math.max(gap, height * 0.5));
-        return {left, top, side};
+        return {left: width - DRAWER_WIDTH * u - gap, top: gap, side: "corner"};
     }
 
     function reasonIcon(reason, model) {
@@ -205,7 +192,7 @@
         }
 
         if (shopOpen) {
-            const pos = drawerPosition(width, height, model.shop.rect);
+            const pos = drawerPosition(width, height);
             drawer.innerHTML = drawerHtml(model);
             drawer.style.left = pos.left + "px";
             drawer.style.top = pos.top + "px";

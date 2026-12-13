@@ -25,14 +25,12 @@ test("card tags sit on the 3- and 4-card pitches, centred, scaled by height", ()
         assert.ok(tags[i].left > tags[i - 1].left + tags[i - 1].width, "tags never overlap");
 });
 
-test("the build drawer docks to whichever side of the shop has room", () => {
-    assert.equal(hud.drawerPosition(1920, 1080, [0.1, 0.1, 0.5, 0.7]).side, "right");
-    const left = hud.drawerPosition(1920, 1080, [0.5, 0.2, 0.45, 0.7]);
-    assert.equal(left.side, "left");
-    assert.ok(left.left + 340 <= 0.5 * 1920);
-    assert.ok(Math.abs(left.top - 0.2 * 1080) < 1e-9);
-    assert.equal(hud.drawerPosition(1920, 1080, [0.02, 0.1, 0.96, 0.7]).side, "over");
-    assert.equal(hud.drawerPosition(1920, 1080, null).side, "fallback");
+test("the build drawer sits in the top-right corner, off the shop", () => {
+    // Field 13/12: always the top-right corner, never beside or over the shop.
+    assert.deepEqual(plain(hud.drawerPosition(1920, 1080)), {left: 1920 - 340 - 12, top: 12, side: "corner"});
+    const qhd = hud.drawerPosition(2560, 1440);
+    assert.ok(Math.abs(qhd.left + 340 * 1440 / 1080 + 12 * 1440 / 1080 - 2560) < 1e-9);
+    assert.ok(Math.abs(qhd.top - 16) < 1e-9);
 });
 
 test("a reason gets the icon of the item or stat it names", () => {

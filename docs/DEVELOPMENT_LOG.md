@@ -1468,3 +1468,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 
 - `data/augments/mayhem_catalog_wiki.json`: 244 names + rarities from wiki.leagueoflegends.com (CC BY-SA 3.0, confirmed via the wiki's siteinfo API), attribution in THIRD_PARTY_NOTICES. Validation reference only.
 - Cross-check: AramHex 16.23 lists 237 augments; 4 rarity disagreements (Terror, BONK!, Pin Cushion, Flow of Spirit). 10 entries of `curated_effects.json` are not Mayhem augments on the wiki (Arena-only or removed): Fallen Aegis, Grievous Venom, Holy Fire, Lightning Strikes, Quantum Computing, Slow Cooker, Tormentor, Twice Thrice, Warmup Routine, Vampirism.
+
+## 2026-12-13 — Field fixes after the owner match on a23ac74 (PR #110)
+
+- Logs: four-card offers WERE read (`four_titles_detected`, `augment.four_cards ok/verified count=4`, `tierdb.offer_tiers` count 4) but the HUD got `offer: null`: `buildHudModel` required a three-slot ledger entry (`activeOffer()`), which a four-card offer never has, and the panel hides its own augment list while the HUD is alive, so nothing showed anywhere. Fix: a four-card `hudOffer` is gated by `fourOffer(data)` instead.
+- Build drawer: beside the shop it still covered the shop; it now sits in the top-right corner (`drawerPosition` ignores the shop rect).
+- Tests: new JS test (RED without the fix, GREEN with it); JS 110/110, HUD Python 1166 passed. Native: NOT TESTED.

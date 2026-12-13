@@ -1134,7 +1134,10 @@
             state: purchased.has(itemId) ? "own" : itemId === bs.next_item_id ? "next" : "plan",
         })) : [];
         const nextName = bs.next_item_name || null;
-        const offer = hudOffer && activeOffer() ? hudOffer : null;
+        // Field 13/12: a four-card offer has no three-slot ledger entry, so
+        // activeOffer() is null for it; its own verified read is the proof.
+        const offer = hudOffer && (hudOffer.count === 4 ? fourOffer(data) : activeOffer())
+            ? hudOffer : null;
         const tiersShown = Boolean(offer && offer.slots.some((s) => s.tier));
         return {
             v: 1, active: true,
