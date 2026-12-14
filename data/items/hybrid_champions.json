@@ -1,0 +1,5 @@
+{
+ "version": "hybrid_champions_2026-12-14",
+ "source": "Champion stats catalogue 14/12, axis HYBRID_AD_AP final >= 2 (kit and data). Owner 14/12: 'Ezreal can mix: AP on abilities, AD on autos and Q'. Their reference builds may mix AP and AD items.",
+ "champions": ["corki", "ezreal", "jax", "kaisa", "katarina", "kayle", "kogmaw", "shyvana", "udyr", "varus", "volibear", "warwick", "yone"]
+}

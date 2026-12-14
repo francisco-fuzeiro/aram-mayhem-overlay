@@ -1534,3 +1534,7 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Owner report "Rite of Ruin on Yasuo is an AP item": not a bug. It is the most bought Yasuo item in the AramHex data (16.24: 850,747 games, 63.7% held-item WR; Infinity Edge 566,459 games, 58.2%) and sits in the measured core. Augment rules did not add it.
 - The check found a real mix-up elsewhere: slots 4-6 come from the overall item ranks, which blend build styles (Nasus: Blackfire/Liandry/Rylai core, then Shojin/Endless Hunger/Trinity). `reference_build(damage_kind=...)` + `damage_kind_from_tags` (SpellDamage vs Damage tags): with 2+ core items of one kind, tier and stat slots skip items of the other kind; core items are kept. Local run 11: 10 references changed (akali, ashe, ezreal, nasus, sylas, trundle, udyr, vladimir, volibear, warwick); gold agreement unchanged at 158/179. Previous export kept as tierlist.before-style.json.
 - Tests: Python 2516 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — AD+AP hybrids may mix item kinds (PR #110)
+
+- Owner: "Ezreal can mix, AP on abilities and AD on autos and Q". `data/items/hybrid_champions.json` (catalogue axis HYBRID_AD_AP final >= 2: corki, ezreal, jax, kaisa, katarina, kayle, kogmaw, shyvana, udyr, varus, volibear, warwick, yone) skips the damage-kind filter. Local run 12: ezreal, udyr, volibear, warwick back to their earlier references; akali, ashe, nasus, sylas, trundle, vladimir keep the filter.

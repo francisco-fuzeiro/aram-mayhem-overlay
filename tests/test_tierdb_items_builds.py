@@ -304,3 +304,10 @@ def test_tier_slots_follow_the_core_damage_kind():
                           size=5, damage_kind=kind)
     assert ref.items == ("rite", "shojin", "hunger", "tank")
     assert "rabadon" not in ref.items
+
+
+def test_hybrid_champions_list_holds_the_owner_case():
+    # Owner 14/12: "Ezreal can mix, AP on abilities and AD on autos and Q".
+    from backend.tierdb.pipeline import _hybrid_champions
+    hybrid = _hybrid_champions()
+    assert {"ezreal", "kaisa", "katarina"} <= hybrid and "nasus" not in hybrid

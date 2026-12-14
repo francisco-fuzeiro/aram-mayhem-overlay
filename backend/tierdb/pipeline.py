@@ -285,10 +285,13 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
 
     def kind(iid):
         return damage_kind_from_tags(types.get(iid, ()))
+    hybrid = _hybrid_champions()
     for champion, d in data.items():
+        # Owner 14/12: true AD+AP hybrids (Ezreal) may mix both kinds.
+        style = None if _champion_key(champion) in hybrid else kind
         ref = reference_build(champion, d["cores"], rows, config=config,
                               conflicts=inputs.conflicts, canonical=inputs.canonical,
-                              damage_kind=kind)
+                              damage_kind=style)
         core = [i for i, src in zip(ref.items, ref.sources) if src == "core"]
         ap_core = sum("SpellDamage" in types.get(i, ()) for i in core) >= 2
         required = {} if ap_core else required_stats(
@@ -297,7 +300,7 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
         if required:  # AP cores (e.g. AP Trundle) never get a forced AS item
             ref = reference_build(champion, d["cores"], rows, config=config,
                                   conflicts=inputs.conflicts, canonical=inputs.canonical,
-                                  required=required, damage_kind=kind)
+                                  required=required, damage_kind=style)
         boots_played = {inputs.canonical(i): n for i, (_w, n) in (d.get("boots") or {}).items()
                         if not inputs.boots_eligible
                         or inputs.canonical(i) in set(inputs.boots_eligible)}
@@ -316,3 +319,18 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
         weights = stat_demand(roles.get(champion, ""), top, types, popular=popular)
         demands[champion] = (weights, "builds" if any(types.get(i) for i in top[:8]) else "role")
     return rows, references, demands
+
+
+def _champion_key(name) -> str:
+    return "".join(ch for ch in str(name).lower() if ch.isalnum())
+
+
+def _hybrid_champions() -> frozenset:
+    """Champions whose reference build may mix AP and AD (data/items/hybrid_champions.json)."""
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / "data" / "items" / "hybrid_champions.json"
+    try:
+        names = json.loads(path.read_text(encoding="utf-8")).get("champions") or []
+    except (OSError, ValueError):
+        return frozenset()
+    return frozenset(_champion_key(n) for n in names)
