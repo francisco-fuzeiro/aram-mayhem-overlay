@@ -29,6 +29,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "tierdb.offer_tiers": (True, "Server attached tiers to the visible augment offer"),
     "tierdb.offer_render": (True, "Overlay drew tier lines on the offer cards"),
     "tierdb.offer_shown": (False, "Why the page drew or hid the open augment offer"),
+    "tierdb.affinity": (False, "Champion x stat affinity raised an offered augment"),
     "tierdb.champselect_tiers": (True, "Server attached strength/potential in champ select"),
     "tierdb.champselect_render": (True, "Overlay drew strength/potential in champ select"),
     "items.reference_build": (True, "Server attached reference + adapted build"),
@@ -124,6 +125,8 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
         ("skipped", "epoch_mismatch"), ("skipped", "stale"), ("skipped", "not_detected"),
         ("skipped", "no_named_slot"),
     )),
+    # Owner 14/12 (proposal 2): champion x stat affinity table.
+    "tierdb.affinity": frozenset((("ok", "raised"), ("ok", "signal_only"))),
     "tierdb.champselect_tiers": frozenset((
         ("ok", "annotated"), ("skipped", "tiers_off"), ("skipped", "no_candidates"),
         ("failed", "export_missing"), ("failed", "no_candidate_in_tierlist"),

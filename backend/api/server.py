@@ -771,7 +771,15 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
             total = max(-1, min(1, step + s_step))
             return total, (s_reason if total == s_step else reason) if total else None
         return step, reason
+    from backend.engine.augment_affinity import load_affinities
+    affinities = load_affinities()
+
+    def affinity(aid):
+        """Owner 14/12 (proposal 2): champion x stat affinity, +1 tier at most."""
+        name = getattr(get_aug(str(aid)), "name", None)
+        return affinities.evaluate(name, champion_id) if name else (0, None)
     adjust.situational = situational
+    adjust.affinity = affinity
     return adjust
 
 
@@ -811,6 +819,30 @@ def _situational_entry(out: dict, entry: dict, champion_id, result: dict) -> boo
     return True
 
 
+def _apply_affinity(out: dict, entry: dict, adjust, aid) -> None:
+    """Owner 14/12 (proposal 2): a champion x stat affinity raises the shown
+    tier to at least one step above the list tier (within the level cap).
+    Never lowers what the situational score already gave; blocks skip this."""
+    from backend.tierdb.augment_tiers import TIER_ORDER
+    from backend.tierdb.context_adjust import shift_tier
+
+    affinity = getattr(adjust, "affinity", None)
+    base = entry.get("tier")
+    if affinity is None or base not in TIER_ORDER:
+        return
+    step, reason = affinity(aid)
+    if not step or not reason:
+        return
+    target = shift_tier(base, step, entry.get("level"))
+    current = out.get("adjusted_tier") or base
+    if current in TIER_ORDER and TIER_ORDER.index(target) < TIER_ORDER.index(current):
+        out["adjusted_tier"], out["adjust"], out["adjust_reason"] = target, 1, reason
+    if not out.get("signal"):
+        out["signal"], out["signal_reason"] = 1, reason
+    feature_diagnostics.record("tierdb.affinity", "ok", "raised"
+                               if out.get("adjust_reason") == reason else "signal_only")
+
+
 def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
     """Tiers of the visible augments. ``adjust(aid) -> (step, reason)`` adds the
     in-match context adjustment (±1 tier, owner decision 23/11); ranks stay."""
@@ -837,7 +869,10 @@ def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
                     and getattr(adjust, "situational", None) is not None
                     and isinstance(entry.get("effect_pp"), (int, float))
                     and entry.get("level") != "borrowed"):
-                if _situational_entry(tiers[aid], entry, champion_id, adjust.situational(aid)):
+                result = adjust.situational(aid)
+                if _situational_entry(tiers[aid], entry, champion_id, result):
+                    if not result.get("block"):
+                        _apply_affinity(tiers[aid], entry, adjust, aid)
                     continue
             step, reason = (0, None)
             if adjust is not None and entry.get("tier"):
@@ -855,6 +890,7 @@ def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
             tiers[aid]["adjust_reason"] = reason if tiers[aid]["adjust"] else None
             sign = (1 if step > 0 else -1) if step and reason else 0
             tiers[aid]["signal"], tiers[aid]["signal_reason"] = (sign, reason if sign else None)
+            _apply_affinity(tiers[aid], entry, adjust, aid)
     if tiers:
         if adjust is None:
             record("tierdb.context_adjust", "skipped", "no_context")

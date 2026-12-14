@@ -118,3 +118,25 @@ def test_borrowed_is_capped_at_a_and_block_is_e(tiers):
     out = server._augment_tier_payload("ahri", ["101"], adjust=_adjuster({}, block="needs mana"))
     t = out["augment_tiers"]["101"]
     assert t["adjusted_tier"] == "E" and t["adjust_reason"] == "needs mana"
+
+
+def test_affinity_raises_one_tier_and_never_beats_a_block(tiers):
+    # Owner 14/12 (proposal 2): Thread the Needle on Katarina-like champions.
+    adjust = _adjuster({})
+    adjust.affinity = lambda aid: (1, "uses both AD and AP") if aid == "130" else (0, None)
+    t = server._augment_tier_payload("ahri", ["130"], adjust=adjust)["augment_tiers"]["130"]
+    assert t["tier"] == "D" and t["adjusted_tier"] == "C"
+    assert t["adjust"] == 1 and t["adjust_reason"] == "uses both AD and AP"
+    blocked = _adjuster({}, block="needs mana")
+    blocked.affinity = adjust.affinity
+    t = server._augment_tier_payload("ahri", ["130"], adjust=blocked)["augment_tiers"]["130"]
+    assert t["adjusted_tier"] == "E"
+
+
+def test_affinity_table_reads_lists_and_names():
+    from backend.engine.augment_affinity import load_affinities
+    table = load_affinities()
+    assert table.evaluate("Thread the Needle", "katarina")[0] == 1
+    assert table.evaluate("Master of Duality", "ezreal")[0] == 1
+    assert table.evaluate("Overflow", "ryze")[0] == 1
+    assert table.evaluate("Thread the Needle", "garen") == (0, None)

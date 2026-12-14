@@ -1,0 +1,52 @@
+{
+  "version": "champion_stat_affinity_2026-12-14",
+  "status": "Approved 14/12 (owner, proposal 2): a champion whose kit uses a stat raises the augments built on that stat by at most one tier, at any data level; win rate stays the base and blocks still win. Starting set from the owner's examples; the champion x stat catalogue from the research thread replaces these lists.",
+  "source": "Owner examples 14/12 (Thread the Needle on Katarina, Master of Duality on Ezreal, Overflow and mana on Ryze, heal power, AP stackers, haste on Ryze, move speed on Hecarim, Salvation on all-in champions).",
+  "settings": {
+    "enabled": true,
+    "max_step": 1
+  },
+  "stats": {
+    "hybrid_ad_ap": {
+      "reason": "uses both AD and AP",
+      "champions": ["Katarina", "Ezreal", "Kai'Sa", "Varus", "Kayle", "Jax", "Corki", "Gwen", "Akali", "Shyvana"]
+    },
+    "mana": {
+      "reason": "scales with mana",
+      "champions": "@MANA_SCALERS"
+    },
+    "heal_shield_power": {
+      "reason": "heals or shields with its kit",
+      "champions": "@ENCHANTERS"
+    },
+    "ap_stacker": {
+      "reason": "stacks ability power",
+      "champions": ["Veigar", "Ryze", "Kassadin", "Aurelion Sol", "Anivia", "Swain", "Vladimir", "Mordekaiser"]
+    },
+    "ability_haste": {
+      "reason": "damage scales with spell casts",
+      "champions": ["Ryze", "Kassadin", "Cassiopeia", "Ezreal", "Karthus", "Lux"]
+    },
+    "move_speed": {
+      "reason": "damage scales with move speed",
+      "champions": ["Hecarim", "Rammus", "Singed", "Udyr", "Kled"]
+    },
+    "all_in": {
+      "reason": "dives in all-in",
+      "champions": ["Katarina", "Akali", "Diana", "Kha'Zix", "Rengar", "Hecarim", "Vi", "Irelia", "Yasuo", "Yone", "Lee Sin", "Fizz", "Kassadin", "Master Yi", "Briar", "Wukong"]
+    }
+  },
+  "augments": {
+    "Thread the Needle": ["hybrid_ad_ap"],
+    "Master of Duality": ["hybrid_ad_ap"],
+    "Overflow": ["mana"],
+    "Mind to Matter": ["mana"],
+    "First-Aid Kit": ["heal_shield_power"],
+    "Eureka": ["ap_stacker"],
+    "Recursion": ["ability_haste"],
+    "Leg Day": ["move_speed"],
+    "With Haste": ["move_speed"],
+    "Don't Blink": ["move_speed"],
+    "Salvation": ["all_in"]
+  }
+}
