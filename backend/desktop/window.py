@@ -10,6 +10,8 @@ logger = logging.getLogger("aram-oracle.desktop")
 
 try:
     from PyQt6.QtCore import QUrl, QTimer
+    from PyQt6.QtGui import QDesktopServices
+    from PyQt6.QtWebEngineCore import QWebEnginePage
     from PyQt6.QtWidgets import (
         QApplication, QMainWindow, QMessageBox, QMenu, QSystemTrayIcon, QStyle,
     )
@@ -20,7 +22,36 @@ except ImportError:
     PYQT_AVAILABLE = False
 
 
+def is_external_url(url: str) -> bool:
+    """Links that leave the local app (data credits) open in the system browser."""
+    from urllib.parse import urlsplit
+    parts = urlsplit(str(url or ""))
+    return parts.scheme in ("http", "https") and parts.hostname not in (
+        None, "localhost", "127.0.0.1", "::1")
+
+
 if PYQT_AVAILABLE:
+
+    class _ExternalLinkPage(QWebEnginePage):
+        """Target for ``target=_blank`` links: hands the URL to the browser."""
+
+        def acceptNavigationRequest(self, url, nav_type, is_main_frame):
+            if is_external_url(url.toString()):
+                QDesktopServices.openUrl(url)
+            self.deleteLater()
+            return False
+
+    class SettingsPage(QWebEnginePage):
+        """Keep Settings on the local page; credits open in the system browser."""
+
+        def acceptNavigationRequest(self, url, nav_type, is_main_frame):
+            if is_main_frame and is_external_url(url.toString()):
+                QDesktopServices.openUrl(url)
+                return False
+            return super().acceptNavigationRequest(url, nav_type, is_main_frame)
+
+        def createWindow(self, _type):
+            return _ExternalLinkPage(self.profile(), self)
 
     class SettingsWindow(QMainWindow):
         """A standard taskbar window; no overlay flags or Win32 mouse hooks."""
@@ -34,6 +65,7 @@ if PYQT_AVAILABLE:
             self.setMinimumSize(600, 460)
 
             self._view = QWebEngineView(self)
+            self._view.setPage(SettingsPage(self._view))
             self.setCentralWidget(self._view)
             self._view.loadFinished.connect(self._on_page_loaded)
             self._view.setUrl(QUrl(url))

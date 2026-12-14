@@ -1646,6 +1646,76 @@ def start_tierlist_update():
     return {"started": tier_service.start_update(static_data)}
 
 
+ARAMMETA_REF = "?ref=mayhem-overlay"
+
+
+def _browse_sources(champion_id: str | None = None) -> list[dict]:
+    """Clickable credits for the Tier list tab: the export's own sources plus
+    AramMeta (permission 25/11 asks for "Data: AramMeta" with a link wherever
+    tiers show; champion page link carries ?ref=mayhem-overlay)."""
+    out = []
+    for src in tier_service.provider.sources or []:
+        name = str(src.get("name") or "")
+        label = "AramHex" if name == "aramhex" else name
+        if name == "arammeta" or not label:
+            continue
+        out.append({"label": label, "url": src.get("url")})
+    slug = "".join(ch for ch in str(champion_id or "").lower() if ch.isalnum())
+    out.append({"label": "AramMeta", "url": (
+        f"https://arammeta.com/en/champions/{slug}/{ARAMMETA_REF}" if slug
+        else f"https://arammeta.com/{ARAMMETA_REF}")})
+    return out
+
+
+def _champion_name(cid: str) -> str:
+    meta = static_data.get_champion(cid)
+    return meta.name if meta else cid
+
+
+@app.get("/api/tierlist/browse")
+async def tierlist_browse():
+    """Champion tier list for the desktop Tier list tab (owner 14/12).
+
+    Tiers, order and marks only: never win rates or game counts (23/11), and
+    no export of the tables (AramMeta terms)."""
+    enabled = tier_service.enabled()
+    rows = tier_service.provider.champion_list() if enabled else []
+    return {
+        "enabled": enabled,
+        "available": bool(rows),
+        "patch": tier_service.provider.patch if rows else None,
+        "sources": _browse_sources() if rows else [],
+        "champions": [{"id": r["champion_id"], "name": _champion_name(r["champion_id"]),
+                       "tier": r["tier"], "potential": r["potential"]} for r in rows],
+    }
+
+
+@app.get("/api/tierlist/browse/{champion_id}")
+async def tierlist_browse_champion(champion_id: str):
+    """One champion's augment list across rarities, best tier first."""
+    cid = str(champion_id).lower()
+    if not tier_service.enabled():
+        return {"enabled": False, "champion": None, "augments": [], "sources": []}
+    entry = tier_service.provider.champion_tier(cid)
+    rows = tier_service.provider.augment_list(cid)
+    if entry is None and not rows:
+        raise HTTPException(status_code=404, detail="champion not in tier list")
+    augments = []
+    for r in rows:
+        aug = static_data.get_augment(r["augment_id"])
+        augments.append({"id": r["augment_id"], "name": aug.name if aug else r["augment_id"],
+                         "rarity": r["rarity"], "tier": r["tier"],
+                         "owner_pick": r["owner_pick"], "few_data": r["few_data"]})
+    return {
+        "enabled": True,
+        "champion": {"id": cid, "name": _champion_name(cid),
+                     "tier": (entry or {}).get("tier"),
+                     "potential": (entry or {}).get("potential")},
+        "augments": augments,
+        "sources": _browse_sources(cid),
+    }
+
+
 @app.get("/health")
 def health():
     return {

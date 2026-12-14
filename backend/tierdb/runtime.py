@@ -276,3 +276,44 @@ class TierListProvider:
         self._load()
         entry = self._champions.get(champion_id)
         return dict(entry) if entry else None
+
+    # -- Read-only browse view for the desktop "Tier list" tab (owner 14/12) --
+    # Only tiers, order and marks: never win rates, effects or sample sizes
+    # (decision 23/11), and never a bulk export (AramMeta terms, 25/11).
+
+    def champion_list(self) -> list[dict]:
+        """Champions best first: id, tier, potential (word), position."""
+        if not self._enabled():
+            return []
+        self._load()
+        rows = [{"champion_id": cid, "tier": e.get("tier"), "rank": e.get("rank"),
+                 "potential": e.get("potential")} for cid, e in self._champions.items()]
+        return sorted(rows, key=lambda r: (r["rank"] if isinstance(r["rank"], int) else 10**6,
+                                           r["champion_id"]))
+
+    def augment_list(self, champion_id: str) -> list[dict]:
+        """One list for the champion across rarities, ordered by shown tier.
+
+        Owner picks keep their tier; augments without champion games (few
+        data) come after measured ones of the same tier."""
+        if not self._enabled():
+            return []
+        self._load()
+        from backend.tierdb.augment_tiers import TIER_ORDER
+        rows = []
+        for (champ, aid), e in self._augments.items():
+            if champ != champion_id:
+                continue
+            tier = e.get("tier") if e.get("tier") in TIER_ORDER else "E"
+            few = e.get("level") == "borrowed" or (tier == "E" and not e.get("rank"))
+            rows.append({"augment_id": aid, "tier": tier, "rarity": e.get("rarity"),
+                         "owner_pick": bool(e.get("owner_pick")), "few_data": few,
+                         "_order": (TIER_ORDER.index(tier),
+                                    0 if e.get("owner_pick") else 2 if few else 1,
+                                    e.get("rank") if isinstance(e.get("rank"), int) else 10**6,
+                                    aid)})
+        rows.sort(key=lambda r: r["_order"])
+        for r in rows:
+            r.pop("_order")
+        return rows
+

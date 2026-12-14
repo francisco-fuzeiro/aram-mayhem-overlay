@@ -23,6 +23,8 @@
             <nav class="tabs" role="tablist" aria-label="Settings sections" aria-orientation="vertical">
                 <button type="button" class="tab active" id="tab-general" role="tab" aria-selected="true"
                         aria-controls="panel-general" tabindex="0" data-target="panel-general">General</button>
+                <button type="button" class="tab" id="tab-tierlist" role="tab" aria-selected="false"
+                        aria-controls="panel-tierlist" tabindex="-1" data-target="panel-tierlist">Tier list</button>
                 <button type="button" class="tab" id="tab-overlay" role="tab" aria-selected="false"
                         aria-controls="panel-overlay" tabindex="-1" data-target="panel-overlay">Overlay</button>
                 <button type="button" class="tab" id="tab-preferences" role="tab" aria-selected="false"
@@ -58,6 +60,24 @@
                            available. Open Settings again from the ARAM Oracle tray menu.
                            Use <strong>Quit ARAM Oracle</strong> to stop the desktop companion.</p>
                     </div>
+                </section>
+
+                <section id="panel-tierlist" class="tab-panel hidden" role="tabpanel"
+                         aria-labelledby="tab-tierlist" tabindex="0" aria-hidden="true" hidden>
+                    <div class="section-heading">
+                        <div class="eyebrow">MAYHEM TIER LISTS</div>
+                        <h1 id="tl-title">Tier list</h1>
+                        <p id="tl-subtitle">Pick a champion to see every augment in one list, best first.</p>
+                    </div>
+                    <div class="tl-toolbar">
+                        <button type="button" id="tl-back" class="button-secondary" hidden>&larr; Champions</button>
+                        <input type="search" id="tl-search" class="tl-search" autocomplete="off"
+                               spellcheck="false" placeholder="Search champion" aria-label="Search">
+                    </div>
+                    <p id="tl-status" class="form-status" role="status" aria-live="polite">Loading tier list…</p>
+                    <div id="tl-champions" class="tl-groups"></div>
+                    <div id="tl-augments" class="tl-groups" hidden></div>
+                    <p id="tl-credit" class="tl-credit"></p>
                 </section>
 
                 <section id="panel-overlay" class="tab-panel hidden" role="tabpanel"
@@ -356,5 +376,6 @@
     </div>
     <script src="/static/overlay-preferences.js"></script>
     <script src="/static/settings.js"></script>
+    <script src="/static/tierlist.js"></script>
 </body>
 </html>
