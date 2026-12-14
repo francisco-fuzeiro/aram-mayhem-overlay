@@ -1571,3 +1571,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Owner field report: with six slots of components the overlay said "Inventory full" although no item was finished. `slot_blocked` came from the legacy engine's next item; now `_align_next_with_mayhem_build` first looks for the first planned item (tier list build) that uses an owned component and makes it Next ("builds from your components", remaining cost after the components).
 - Late game the boots slot takes a 6th finished item: with five finished items plus boots, `mayhem_build.boots_swap` names the most bought item on the champion (AramHex + AramMeta order) of the build's damage kind, preferring move speed; Next becomes "sell <boots>: move speed and more power". Ryze: Cosmic Drive; Lucian: Navori Flickerblade.
 - Tests: tests/test_full_inventory_1412.py.
+
+## 2026-12-14 — Poke and ultimate affinities; style switch and upgrade augments checked
+
+- Owner field notes: `data/augments/affinities.json` gains `long_range_poke` (Skilled Sniper; LONG_RANGE_POKE >= 2 in research/CATALOGO_STATS_CAMPEOES_2026-12-14 plus Jayce, Ezreal: 21 champions) and `ultimate_key` (Can't Touch This, Ultimate Revolution, Ultimate Unstoppable, Fey Magic, It's Killing Time, Ultimate Recursion, Ultimate Awakening; ULT_FOCUS >= 2 or key ability R: 49 champions incl. Katarina). Runtime +1 tier (Skilled Sniper on Nidalee C -> B, Jayce D -> C).
+- Checked: buying AP or tank first switches Maokai and Malphite between their AP and tank builds (both ways).
+- Item-upgrade augments: with the item in the champion's build they sit mostly A/B (Upgrade IE A 12, B 11, C 11; Stormsurge S 7, A 15); low where the item is not built (borrowed, cap C). Time Warp: Heartsteel, Upgrade Hubris and Upgrade Thornmail have no AramHex 16.24 data, so no tier shows.

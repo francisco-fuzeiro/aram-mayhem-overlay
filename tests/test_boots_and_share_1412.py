@@ -32,3 +32,13 @@ def test_vamp_reason_only_for_items_bought_on_the_champion():
     _, reason = server._item_context(item, None, {}, {}, set(), own_sustain=1.0,
                                      common={"eh"})
     assert reason == "more vamp for your sustain"
+
+
+def test_poke_and_ultimate_affinities_from_the_owner_notes():
+    from backend.engine.augment_affinity import load_affinities
+    table = load_affinities()
+    assert table.evaluate("Skilled Sniper", "nidalee")[0] == 1
+    assert table.evaluate("Skilled Sniper", "jayce")[0] == 1
+    assert table.evaluate("Skilled Sniper", "garen")[0] == 0
+    assert table.evaluate("Can't Touch This", "katarina")[0] == 1
+    assert table.evaluate("Fey Magic", "katarina")[0] == 1
