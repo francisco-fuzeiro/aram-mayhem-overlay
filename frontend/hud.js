@@ -10,12 +10,18 @@
     // the tag band (lower, empty part of the card) is measured on the owner's
     // 30/11 photo and awaits native validation.
     const PITCH = 457 / 1353;
-    const TAG_WIDTH = 0.265;       // of the client height
+    const TAG_WIDTH = 0.235;       // of the client height (field 14/12: smaller)
     // Card body ends at title centre (0.395) + 0.26 = 0.655 of the height
     // (pick_clicks.CARD_BODY_BOTTOM_H); the tag stays just inside it.
     const TAG_BOTTOM = 0.64;       // tag bottom edge, fraction of the height
-    const PILL_TOP = 0.062;        // below the scoreboard
-    const DRAWER_WIDTH = 340;      // in 1080p pixels
+    // Field 14/12: 0.062 sat on the lower half of the top score bar
+    // (hud_zones top_center_score is 90 of 1080 tall); now clear of it.
+    const PILL_TOP = 0.095;
+    const DRAWER_WIDTH = 340;      // in 1080p pixels, before HUD_SCALE
+    // Field 14/12: the owner wants the whole overlay smaller.
+    const HUD_SCALE = 0.8;
+    // Below the top-right stats/score strip (hud_zones top_right_stats, 70 of 1080).
+    const DRAWER_TOP = 82;         // in 1080p pixels
     const GAP = 12;                // in 1080p pixels
 
     function cardCentres(width, height, count) {
@@ -36,7 +42,7 @@
     function drawerPosition(width, height) {
         const u = height / 1080;
         const gap = GAP * u;
-        return {left: width - DRAWER_WIDTH * u - gap, top: gap, side: "corner"};
+        return {left: width - DRAWER_WIDTH * HUD_SCALE * u - gap, top: DRAWER_TOP * u, side: "corner"};
     }
 
     function reasonIcon(reason, model) {
@@ -156,7 +162,7 @@
 
     function render(model, width, height) {
         const root = document.documentElement;
-        root.style.setProperty("--u", (height / 1080) + "px");
+        root.style.setProperty("--u", (HUD_SCALE * height / 1080) + "px");
         const tags = document.getElementById("hud-tags");
         const attr = document.getElementById("hud-attr");
         const pill = document.getElementById("hud-pill");

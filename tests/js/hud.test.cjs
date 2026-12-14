@@ -27,10 +27,15 @@ test("card tags sit on the 3- and 4-card pitches, centred, scaled by height", ()
 
 test("the build drawer sits in the top-right corner, off the shop", () => {
     // Field 13/12: always the top-right corner, never beside or over the shop.
-    assert.deepEqual(plain(hud.drawerPosition(1920, 1080)), {left: 1920 - 340 - 12, top: 12, side: "corner"});
+    // Field 14/12: 20 % smaller and below the top-right score strip (70 of 1080).
+    const hd = hud.drawerPosition(1920, 1080);
+    assert.ok(Math.abs(hd.left - (1920 - 340 * 0.8 - 12)) < 1e-9);
+    assert.equal(hd.top, 82);
+    assert.equal(hd.side, "corner");
     const qhd = hud.drawerPosition(2560, 1440);
-    assert.ok(Math.abs(qhd.left + 340 * 1440 / 1080 + 12 * 1440 / 1080 - 2560) < 1e-9);
-    assert.ok(Math.abs(qhd.top - 16) < 1e-9);
+    const u = 1440 / 1080;
+    assert.ok(Math.abs(qhd.left + 340 * 0.8 * u + 12 * u - 2560) < 1e-9);
+    assert.ok(qhd.top > 70 * u, "never over the score strip");
 });
 
 test("a reason gets the icon of the item or stat it names", () => {

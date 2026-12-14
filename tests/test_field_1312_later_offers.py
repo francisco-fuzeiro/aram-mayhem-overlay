@@ -96,3 +96,36 @@ async def test_off_schedule_cards_after_closed_offers_get_their_own_offer(monkey
     await poll_tick(state, deps, 305.0)
     assert len(state.offer_ledger.offers) == 3
     assert state.offer_ledger.offers[-1].slots["left"].augment_id == "three-left"
+
+
+def test_extra_offer_over_the_same_cards_is_dropped():
+    """Field 14/12 23:25: cursor pick at 23:25:15, the same cards read again
+    at 23:25:20. They are the closed offer, not an off-schedule one."""
+    from backend.workflow.offer_ledger import LedgerError, OfferLedger
+    ledger = OfferLedger((3, 7, 11, 15))
+    first = ledger.on_level(3)
+    ledger.on_verified_titles({"left": "a", "centre": "b", "right": "c"}, first.epoch)
+    ledger.confirm_inferred("left")
+    extra = ledger.open_extra(3)
+    with pytest.raises(LedgerError):
+        ledger.on_verified_titles({"left": "a", "centre": "b", "right": None}, extra.epoch)
+    assert len(ledger.offers) == 1
+    # New cards still get their own offer, and the schedule is untouched.
+    extra = ledger.open_extra(5)
+    ledger.on_verified_titles({"left": "x", "centre": "y", "right": "z"}, extra.epoch)
+    assert ledger.offers[-1].state == "visible" and ledger.offers[-1].extra
+
+
+def test_offer_shown_ack_is_accepted_with_its_closed_reasons(monkeypatch):
+    from backend import feature_diagnostics
+    seen = []
+    monkeypatch.setattr(feature_diagnostics.events, "transition",
+                        lambda name, **f: seen.append(f) or True)
+    for reason in ("ocr_mismatch", "not_visible", "epoch_mismatch", "stale", "not_detected"):
+        assert server._handle_feature_ack({"type": "feature_ack", "feature": "tierdb.offer_shown",
+                                           "status": "skipped", "reason": reason})
+    assert server._handle_feature_ack({"type": "feature_ack", "feature": "tierdb.offer_shown",
+                                       "status": "ok", "reason": "rendered", "count": 3})
+    assert not server._handle_feature_ack({"type": "feature_ack", "feature": "tierdb.offer_shown",
+                                           "status": "skipped", "reason": "free text"})
+    assert len(seen) == 6

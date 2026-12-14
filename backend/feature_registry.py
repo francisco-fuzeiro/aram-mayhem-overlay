@@ -28,6 +28,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "tierdb.switch": (True, "Tier list switch state at startup or after a change"),
     "tierdb.offer_tiers": (True, "Server attached tiers to the visible augment offer"),
     "tierdb.offer_render": (True, "Overlay drew tier lines on the offer cards"),
+    "tierdb.offer_shown": (False, "Why the page drew or hid the open augment offer"),
     "tierdb.champselect_tiers": (True, "Server attached strength/potential in champ select"),
     "tierdb.champselect_render": (True, "Overlay drew strength/potential in champ select"),
     "items.reference_build": (True, "Server attached reference + adapted build"),
@@ -46,7 +47,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
 # Only actual browser/overlay rendering may ACK these IDs.
 UI_FEATURES = frozenset(("build.next_item_render", "anvil.offer_render",
                          "tierdb.offer_render", "tierdb.champselect_render",
-                         "items.build_render"))
+                         "items.build_render", "tierdb.offer_shown"))
 STATUSES = ("ok", "failed", "skipped")
 FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "build.item_pool": frozenset((
@@ -116,6 +117,12 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     )),
     "tierdb.offer_render": frozenset((
         ("ok", "rendered"), ("skipped", "no_tier_data"), ("skipped", "tiers_off"),
+    )),
+    # Field 14/12: why an open ledger offer was (not) drawn by the page.
+    "tierdb.offer_shown": frozenset((
+        ("ok", "rendered"), ("skipped", "ocr_mismatch"), ("skipped", "not_visible"),
+        ("skipped", "epoch_mismatch"), ("skipped", "stale"), ("skipped", "not_detected"),
+        ("skipped", "no_named_slot"),
     )),
     "tierdb.champselect_tiers": frozenset((
         ("ok", "annotated"), ("skipped", "tiers_off"), ("skipped", "no_candidates"),

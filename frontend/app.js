@@ -949,6 +949,20 @@
                     (slot.source === "ocr" && ocrPhase === "detected")));
     }
 
+    // Which offerCanOpen gate closed (diagnostic only, closed vocabulary).
+    function offerHiddenReason(offer, data) {
+        if (ocrPhase === "detected" && currentOcrSlots && OFFER_SLOTS.some((slot) => {
+            const id = offer.slots?.[slot]?.augment_id;
+            return (typeof id === "string" ? id : null) !== currentOcrSlots[slot];
+        })) return "ocr_mismatch";
+        if (offer.state !== "visible") return "not_visible";
+        const epoch = Number.isSafeInteger(data.offer_epoch) ? data.offer_epoch : offer.epoch;
+        if (epoch !== offer.epoch) return "epoch_mismatch";
+        if (data.ocr_stale === true || ocrStale) return "stale";
+        if (ocrPhase !== "detected") return "not_detected";
+        return "no_named_slot";
+    }
+
     function setOfferNotice(text) {
         offerActionStatus.textContent = text;
         offerActionStatus.classList.toggle("hidden", !text);
@@ -1273,7 +1287,15 @@
             return;
         }
         const offer = activeOffer();
-        if (!offer || !offerCanOpen(offer, data)) return;
+        if (!offer) return;
+        if (!offerCanOpen(offer, data)) {
+            // Field 14/12: most offers were read but not shown; say why.
+            wsSend({type: "feature_ack", feature: "tierdb.offer_shown", status: "skipped",
+                reason: offerHiddenReason(offer, data)});
+            return;
+        }
+        wsSend({type: "feature_ack", feature: "tierdb.offer_shown", status: "ok", reason: "rendered",
+            count: OFFER_SLOTS.filter((s) => typeof offer.slots?.[s]?.augment_id === "string").length || 1});
         const interactive = Boolean(document.body && document.body.classList &&
             document.body.classList.contains("interactive-mode"));
         // The back end can rate a Stat Anvil from a known catalog vector,

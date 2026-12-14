@@ -1480,3 +1480,11 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Logs: offers 1 and 2 were read and picked by the cursor probe. At 20:52:59 cards appeared at level 10 (`ocr_window opened cards_seen`) with both ledger offers confirmed: the verified titles raised `offer_closed` inside `_ledger_verified_titles` (swallowed), so the page and HUD had no offer to show for the rest of that window. Fix: `OfferLedger.open_extra` gives off-schedule cards their own offer when no offer is open (takes the next scheduled slot); `_open_augment_scan` fences it to a new epoch and records `augment.extra_offer ok/cards_seen`.
 - Offer 2 (level 7): a poll_tick + JS replay of detect, cursor pick, next-level detect shows it on its epoch and in the HUD model; its short visibility (3 s detected, then hover/verifying until the pick at 20:50:17) is NOT explained by the logs. NOT reproduced.
 - Tests: 2 new Python (extra offer RED without the fix), 1 new JS; JS 111/111; Python 2487 passed, 7 failed that also fail without this change (boot/build/item pool/slot OCR, local environment).
+
+## 2026-12-14 — Field review of the 13/12 evening matches (PR #110)
+
+- All evening matches ran bea82d1 (one `session_start` at 21:07); e7077a5 (extra offers) never ran in a match. Scheduled offers were read (`titles_detected` / `four_titles_detected`) in almost every window; whether the page drew them is not observable (render acks are deduplicated), so `tierdb.offer_shown` now reports ok/rendered or the closed gate that hid an open offer (ocr_mismatch, not_visible, epoch_mismatch, stale, not_detected, no_named_slot).
+- 23:25:15 cursor pick, same cards read 23:25:20: an extra offer over titles sharing two with the offer just closed is dropped (`_drop_replayed_extra`).
+- HUD 20% smaller (`HUD_SCALE` 0.8, tag width 0.235 h), Buy next capsule below the top score bar (0.095 h), drawer below the top-right score strip (82 px at 1080p).
+- Tier data check (16.24 export): Ethereal Weapon is E (#53 gold) on Ryze, OP #1 gold on Teemo and Katarina; Thread the Needle is C on Katarina; 90 of 328 Mayhem augments have no tier row.
+- Tests: JS 112/112; Python 2488 passed, the same 7 local failures as before. Native: NOT TESTED.

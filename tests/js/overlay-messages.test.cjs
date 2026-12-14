@@ -1445,6 +1445,23 @@ test("TDB-UI3: champion select shows Mayhem strength and potential side by side"
     assert.equal(cards[1].children.length, 3);
 });
 
+test("Field 14/12: the page says why an open offer is drawn or hidden", () => {
+    const h = harness();
+    h.api.connectWebSocket();
+    h.sockets[0].readyState = 1;
+    const sent = [];
+    h.sockets[0].send = (m) => sent.push(JSON.parse(m));
+    const shown = () => sent.filter((m) => m.feature === "tierdb.offer_shown").at(-1);
+    h.api.handleMessage({...gameUpdate(), ...d2VerifiedFields({left: "a", centre: "b"})});
+    assert.deepEqual({...shown()}, {type: "feature_ack", feature: "tierdb.offer_shown",
+        status: "ok", reason: "rendered", count: 2});
+    h.api.handleMessage({...gameUpdate(), ...d2VerifiedFields({left: "a", centre: "b"}),
+        ocr_stale: true});
+    assert.equal(shown().reason, "stale");
+    h.api.handleMessage({...gameUpdate(), ...d2VerifiedFields({left: "a", centre: "b"})});
+    assert.equal(shown().reason, "rendered");
+});
+
 test("DIAG-UI: offer and champion select renders report a feature ack", () => {
     const h = harness();
     h.api.connectWebSocket();
