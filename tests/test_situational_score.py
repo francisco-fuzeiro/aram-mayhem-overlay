@@ -140,3 +140,27 @@ def test_affinity_table_reads_lists_and_names():
     assert table.evaluate("Master of Duality", "ezreal")[0] == 1
     assert table.evaluate("Overflow", "ryze")[0] == 1
     assert table.evaluate("Thread the Needle", "garen") == (0, None)
+
+
+def test_owner_override_sets_the_tier_and_survives_the_context(tmp_path, monkeypatch, tiers):
+    # Owner 14/12 (option 3): Miss Fortune + Vulnerability is OP whatever the data says.
+    from backend.tierdb import runtime
+    path = tmp_path / "owner.json"
+    path.write_text(json.dumps({"overrides": [
+        {"champion": "Ahri", "augment": "x", "augment_id": "130", "tier": "OP"}]}))
+    monkeypatch.setattr(runtime, "OWNER_OVERRIDES_FILE", path)
+    server.tier_service.provider._mtime = None
+    out = server._augment_tier_payload("ahri", ["130", "131"], adjust=_adjuster({}))
+    t = out["augment_tiers"]["130"]
+    assert t["tier"] == "OP" and t["adjusted_tier"] == "OP" and t["owner_pick"] is True
+    assert out["augment_tiers"]["131"]["owner_pick"] is None
+    server.tier_service.provider._mtime = None
+    out = server._augment_tier_payload("ahri", ["130"], adjust=_adjuster({}, block="needs mana"))
+    assert out["augment_tiers"]["130"]["adjusted_tier"] == "E"
+
+
+def test_shipped_owner_overrides_cover_the_owner_cases():
+    from backend.tierdb.runtime import load_owner_overrides
+    table = load_owner_overrides()
+    assert table[("missfortune", "1092")]["tier"] == "OP"
+    assert table[("nidalee", "1113")]["tier"] == "S"

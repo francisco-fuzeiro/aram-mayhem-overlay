@@ -73,6 +73,7 @@
 
     function baseLine(slot, champion) {
         const who = champion || "this champion";
+        if (slot.owner_pick) return {text: "Owner's pick on " + who, note: null};
         if (slot.level === "borrowed" || slot.tier === "E" && !slot.rank)
             return {text: "Few data on " + who, note: slot.level === "borrowed" && slot.tier !== "E"
                 ? "class/global estimate" : null};

@@ -114,6 +114,39 @@ def _place_borrowed(entries: list[dict], effects: list[float]) -> None:
         e["estimated_rank"] = position
 
 
+OWNER_OVERRIDES_FILE = (Path(__file__).resolve().parents[2] / "data" / "augments"
+                        / "owner_overrides.json")
+
+
+def _norm(text) -> str:
+    return "".join(ch for ch in str(text or "").lower() if ch.isalnum())
+
+
+def load_owner_overrides(path: Path | None = None) -> dict[tuple[str, str], dict]:
+    """(normalized champion, augment id) -> {tier, note}. The id matches the
+    export; the name in the file is for people."""
+    try:
+        doc = json.loads((path or OWNER_OVERRIDES_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    from backend.tierdb.augment_tiers import TIER_ORDER
+    out = {}
+    for row in doc.get("overrides") or []:
+        if isinstance(row, dict) and row.get("tier") in TIER_ORDER and row.get("augment_id"):
+            out[(_norm(row.get("champion")), str(row["augment_id"]))] = {
+                "tier": row["tier"], "note": str(row.get("note") or "")}
+    return out
+
+
+def _apply_owner_overrides(champion: str, entries: list[dict], overrides: dict) -> None:
+    """Owner 14/12 (option 3): the owner's tier replaces the data tier and the
+    entry is marked ``owner_pick``; the data tier stays in ``data_tier``."""
+    for e in entries:
+        o = overrides.get((_norm(champion), str(e.get("augment_id"))))
+        if o is not None:
+            e["data_tier"], e["tier"], e["owner_pick"] = e.get("tier"), o["tier"], True
+
+
 class TierListProvider:
     def __init__(self, export_path: Path | None = None, enabled=None):
         self.export_path = Path(export_path) if export_path else DEFAULT_EXPORT_FILE
@@ -141,6 +174,7 @@ class TierListProvider:
             cols = doc["augment_columns"]
             augments = {}
             effects: dict[str, list[float]] = {}
+            overrides = load_owner_overrides()
             for champ, by_rarity in doc["augments"].items():
                 every = []
                 for rarity, rows in by_rarity.items():
@@ -172,6 +206,7 @@ class TierListProvider:
                      if isinstance(e.get("effect_pp"), (int, float))
                      and e.get("level") != "borrowed"), reverse=True)
                 _place_borrowed(every, effects[champ])
+                _apply_owner_overrides(champ, every, overrides)
                 for entry in every:
                     entry.pop("rank_all", None)
                     aid = entry.pop("augment_id")

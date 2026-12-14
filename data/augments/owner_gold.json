@@ -1,0 +1,28 @@
+{
+  "version": "owner_gold_2026-12-14",
+  "status": "Approved 14/12 (owner): the owner's own good/bad labels for champion + augment pairs. The tier weighting is judged against this set (scripts/evaluate_owner_gold.py) as well as the next-patch holdout. label: good = should be A or better, bad = should be C or worse, null = waiting for the owner.",
+  "pairs": [
+    {"champion": "missfortune", "augment": "Vulnerability", "augment_id": "1092", "label": "good", "source": "owner 14/12"},
+    {"champion": "nidalee", "augment": "Skilled Sniper", "augment_id": "1113", "label": "good", "source": "owner 14/12"},
+    {"champion": "katarina", "augment": "Thread the Needle", "augment_id": "1084", "label": "good", "source": "owner 14/12"},
+    {"champion": "ezreal", "augment": "Master of Duality", "augment_id": "1054", "label": "good", "source": "owner 14/12"},
+    {"champion": "ryze", "augment": "Overflow", "augment_id": "1311", "label": "good", "source": "owner 14/12"},
+    {"champion": "ryze", "augment": "Ethereal Weapon", "augment_id": "1029", "label": "bad", "source": "owner 14/12"},
+    {"champion": "hecarim", "augment": "Leg Day", "augment_id": "1305", "label": null, "source": "catalogue list 14/12 #14"},
+    {"champion": "ashe", "augment": "Archmage", "augment_id": "2087", "label": null, "source": "catalogue list 14/12 #1"},
+    {"champion": "qiyana", "augment": "Overloaded", "augment_id": "2123", "label": null, "source": "catalogue list 14/12 #2"},
+    {"champion": "katarina", "augment": "Third Times the Harm", "augment_id": "3016", "label": null, "source": "catalogue list 14/12 #3"},
+    {"champion": "draven", "augment": "Bouncing Bees", "augment_id": "3048", "label": null, "source": "catalogue list 14/12 #4"},
+    {"champion": "fiora", "augment": "Mystic Punch", "augment_id": "1058", "label": null, "source": "catalogue list 14/12 #5"},
+    {"champion": "xinzhao", "augment": "Master of Duality", "augment_id": "1054", "label": null, "source": "catalogue list 14/12 #6"},
+    {"champion": "hecarim", "augment": "The Boom and the Bass", "augment_id": "3078", "label": null, "source": "catalogue list 14/12 #7"},
+    {"champion": "hecarim", "augment": "Take'em Down Down Down", "augment_id": "3116", "label": null, "source": "catalogue list 14/12 #7"},
+    {"champion": "smolder", "augment": "Jeweled Gauntlet", "augment_id": "1048", "label": null, "source": "catalogue list 14/12 #8"},
+    {"champion": "lucian", "augment": "Jeweled Gauntlet", "augment_id": "1048", "label": null, "source": "catalogue list 14/12 #8"},
+    {"champion": "tryndamere", "augment": "Scopiest Weapons", "augment_id": "1115", "label": null, "source": "catalogue list 14/12 #9"},
+    {"champion": "yasuo", "augment": "Tickle Monster", "augment_id": "3058", "label": null, "source": "catalogue list 14/12 #10"},
+    {"champion": "tahmkench", "augment": "Courage of the Colossus", "augment_id": "1018", "label": null, "source": "catalogue list 14/12 #11"},
+    {"champion": "ambessa", "augment": "Dashing", "augment_id": "1019", "label": null, "source": "catalogue list 14/12 #12"},
+    {"champion": "corki", "augment": "From Downtown", "augment_id": "2103", "label": null, "source": "catalogue list 14/12 #13"}
+  ]
+}

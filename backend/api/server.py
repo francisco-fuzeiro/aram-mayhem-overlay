@@ -864,7 +864,24 @@ def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
         if entry is not None:
             tiers[aid] = {k: entry.get(k) for k in (
                 "tier", "rank", "rank_total", "tie_group", "tie_end",
-                "level", "confidence", "rarity", "rank_scope")}
+                "level", "confidence", "rarity", "rank_scope", "owner_pick")}
+            if entry.get("owner_pick"):
+                # Owner 14/12 (option 3): the owner's tier stands; only a
+                # data incompatibility (block) still shows E.
+                block = None
+                if adjust is not None:
+                    result = (adjust.situational(aid)
+                              if getattr(adjust, "situational", None) is not None else {})
+                    step, reason = adjust(aid)
+                    block = result.get("block") or (reason if step == "block" else None)
+                t = tiers[aid]
+                t["adjusted_tier"] = "E" if block else entry.get("tier")
+                t["adjust"] = -1 if block else 0
+                t["adjust_reason"] = block
+                t["signal"], t["signal_reason"] = (-1, block) if block else (0, None)
+                feature_diagnostics.record("tierdb.owner_pick", "ok",
+                                           "blocked" if block else "applied")
+                continue
             if (adjust is not None and entry.get("tier")
                     and getattr(adjust, "situational", None) is not None
                     and isinstance(entry.get("effect_pp"), (int, float))

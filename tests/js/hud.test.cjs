@@ -49,6 +49,8 @@ test("tags speak the player's language, not the system's", () => {
     assert.deepEqual(plain(hud.baseLine({tier: "OP", rank: 5, rank_total: 237}, "Sett")),
         {text: "Top 2% on Sett", note: "#5 of 237"});
     assert.equal(hud.baseLine({tier: "D", rank: 200, rank_total: 237}, "Sett").text, "#200 of 237 on Sett");
+    assert.equal(hud.baseLine({tier: "OP", rank: 67, rank_total: 153, owner_pick: true}, "Miss Fortune").text,
+        "Owner's pick on Miss Fortune");
     assert.equal(hud.baseLine({tier: "E", level: "borrowed"}, "Sett").text, "Few data on Sett");
     assert.equal(hud.baseLine({tier: "A", level: "borrowed"}, "Sett").note, "class/global estimate");
     const html = hud.tagHtml({slot: "centre", id: "wh", name: "With Haste", tier: "D", base: "C",

@@ -1496,3 +1496,11 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Proposal 2 (ad0574a): `data/augments/affinities.json` (champion x stat groups, augment -> stats) and `backend/engine/augment_affinity.py`. An affinity raises the shown tier to one step above the list tier at any data level, never lowers it, never beats a block (`tierdb.affinity ok/raised|signal_only`). Starting lists are the owner's examples; the research catalogue replaces them.
 - Four cards (logs 13/12): verified counts 4, 3, 2, 3, 2 over one offer and nothing after a reroll, because the whole four-card tuple had to read identically twice. Each card is now verified on its own (`_merge_four`): two agreeing reads accept a card, an unreadable read never erases it, a rerolled card replaces the old one after two agreeing reads. At 23:51 a four-card offer missed the gap colour test and the three bands read nothing for five minutes: after 3 such ticks the four bands are read once (`_four_titles_fallback`). `augment.four_slot_unread` reports which card (1-4) is still unread.
 - Tests: JS 112/112; Python 2497 passed, the same 7 local failures. Native: NOT TESTED.
+
+## 2026-12-14 — Owner overrides, popular floor 2 pp, owner gold set (PR #110)
+
+- Miss Fortune + Vulnerability: 3rd most picked on MF (279k games), -1.2 pp in the model, outside the 24/11 popular floor (-1.0 pp). Holdout 16.23 -> 16.24 of six variants: floor 2 pp keeps next-patch top-10 ΔWR at +4.88 pp (rho 0.879 -> 0.876) and lifts it to A (#41); a pick-rate prior costs 0.7-1.8 pp of top-10 ΔWR and still leaves it at #13-#36. Owner chose option 3 (14/12).
+- `popular_floor_pp` 2.0 (rebuilt locally as run 9; MF + Vulnerability A #40).
+- `data/augments/owner_overrides.json`: owner tier per champion + augment id (MF + Vulnerability OP, Nidalee + Skilled Sniper S), applied at load (`data_tier` keeps the data), shown as "owner's pick"; only a synergy block still shows E (`tierdb.owner_pick ok/applied|blocked`).
+- `data/augments/owner_gold.json` + `scripts/evaluate_owner_gold.py`: owner good/bad labels; the data tier agrees on 3/6 labelled pairs now (2/6 before the floor change). 16 pairs from the catalogue thread wait for labels.
+- Tests: JS 112/112; Python 2501 passed, the same 7 local failures. Native: NOT TESTED.

@@ -624,6 +624,7 @@
 
     function augmentTierText(t) {
         if (!t || !t.tier || t.level === "none") return "No tier data for this champion";
+        if (t.owner_pick) return "Tier " + t.tier + " · owner's pick";
         return "Tier " + t.tier + " · " +
             tierRankText(t.rank, t.rank_total, t.tie_group, t.tie_end) +
             (t.rank_scope !== "all" && rarityLabel(t.rarity)
@@ -1122,6 +1123,7 @@
             rank: tier && Number.isInteger(tier.rank) ? tier.rank : null,
             rank_total: tier && Number.isInteger(tier.rank_total) ? tier.rank_total : null,
             level: tier ? tier.level || null : null,
+            owner_pick: Boolean(tier && tier.owner_pick),
             rarity: tier ? rarityLabel(tier.rarity).toLowerCase() || null : null,
             best: Boolean(best),
             fit: rec && typeof rec.score === "number" && Number.isFinite(rec.score) &&
