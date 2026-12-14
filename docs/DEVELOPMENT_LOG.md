@@ -1543,3 +1543,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 
 - Owner (with an OP.GG 16.24 all-regions screenshot): Rite of Ruin only fits AP Yasuo. AramHex (CN) 16.24: in 73% of Yasuo games (850,747 of 1,160,766), 52% of Yone, 16% Sylas, 4% Tryndamere, <=2% everywhere else including AP mages; the three most played Yasuo cores pair it with Yun Tal Wildarrows and Death's Dance. Not an id mapping error (item_info tags match, the pattern is champion specific). Kept as an owner exception: `data/items/owner_item_exclusions.json` removes it from Yasuo's item tiers, cores and reference build (`_owner_item_exclusions`). Yone keeps it (not asked).
 - Local run 14: Yasuo reference Phantom Dancer, Yun Tal, Death's Dance, Infinity Edge, Spirit Visage, Endless Hunger. Tests: Python 2518 passed, the same 7 local failures.
+
+## 2026-12-14 — 30/11 style builds ported to this branch (PR #110)
+
+- The coordinator's OP.GG check (14/12) found only 45% of our build items in the OP.GG top 6 (66% on 30/11). Cause confirmed: 5bb4ab2 (owner-approved changes 2-6 of 30/11: style by purchase share, slots 4-6 by share, Tear by cores, quest cap) lived only on feat/tierdb-items-builds-anvils and never reached this branch. Cherry-picked (8b6b912), conflicts resolved with the damage-kind filter, owner exclusions, popularity term and augment pulls; BUILD_VERSION 6.
+- Local run 15, measured against the OP.GG 16.24 top 6 for the 50 most played champions (measure only, no OP.GG data in the product): 141/300 (47%) -> 181/300 (60%); first-choice boots 36/50 unchanged. Endless Hunger in references 20 -> 5, Rite of Ruin 3 -> 1 (Yone). Remaining gap is mostly CN purchase majorities: AP Ashe (Malignance 71% of CN games), AP Miss Fortune (Blackfire 76%), AP Kai'Sa, AP Ezreal, AP Maokai/Trundle.
+- Tests: Python 2526 passed, the same 7 local failures; JS 112/112.
