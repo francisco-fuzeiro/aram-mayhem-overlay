@@ -231,6 +231,9 @@ class ScreenWatcher:
         self._four_last: tuple | None = None
         self._four_offer: tuple | None = None
         self._unidentified_streak = 0
+        # Field 14/12 (test match 13:27 and 13:44): once an offer is known to
+        # be four cards it stays in four-card mode until the cards go away.
+        self._four_sticky = False
 
     @property
     def last_scan_stage(self) -> str:
@@ -337,6 +340,7 @@ class ScreenWatcher:
             self._last_detected = []
             self._four_last = None
             self._four_offer = None
+            self._four_sticky = False
             self._set_scan_stage("not_scanned")
             self._last_foreground = "other"
             self._last_capture_backend = None
@@ -493,7 +497,8 @@ class ScreenWatcher:
             else:
                 second = self._capture(monitor_index, game, after=capture.proof.captured_at)
                 if (self._verified_region(second, game)
-                        and self._four_cards(second.image, game.rect, width, height)):
+                        and (self._four_sticky
+                             or self._four_cards(second.image, game.rect, width, height))):
                     reads = self._read_four_titles(
                         second.image, game.rect, width, height, augment_names)
                 else:
@@ -648,16 +653,23 @@ class ScreenWatcher:
             # matched the four-card gap pattern; the four-card branch reset
             # the three verified titles and the pick was lost. While this
             # offer holds verified three-card titles, it is not four cards.
+            if self._four_sticky:
+                from backend.collectors.card_presence import downsample
+                if card_background_cue(downsample(crops)) == "absent":
+                    # The four cards went away: the next offer starts clean.
+                    self._four_sticky = False
+                    self._four_last = None
+                    self._four_offer = None
             if (self._emit_diagnostics and not self._has_three_titles()
-                    and (self._four_cards(img, game.rect, width, height)
+                    and (self._four_sticky
+                         or self._four_cards(img, game.rect, width, height)
                          or self._four_titles_fallback(img, game.rect, width, height,
                                                        augment_names))):
                 # Field 24/11: a four-card offer read through three-card bands
                 # mixes two titles per crop. Its own four bands are read here.
+                self._four_sticky = True
                 return self._check_four(img, capture, game, monitor_index,
                                         width, height, augment_names)
-            self._four_last = None
-            self._four_offer = None
 
             if self._skip_ocr_without_cards:
                 from backend.collectors.card_presence import downsample

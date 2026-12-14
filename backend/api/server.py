@@ -3426,6 +3426,10 @@ def _open_augment_scan(state: GameState, deps, snapshot, now: float, level: int,
                   epoch=state.offer_epoch)
     state.offer_lifecycle.open()
     event_log.emit("ocr_window", state="opened", reason=reason, level=level)
+    # Field 14/12 ("only the first offer showed"): each offer logs its own
+    # read and render outcome, so a hidden later offer shows in the journal.
+    feature_diagnostics.forget("augment.four_cards", "tierdb.offer_tiers",
+                               "tierdb.offer_render", "tierdb.offer_shown")
     state.awaiting_stat_delta = False
     state.delta_wait_ticks = 0
     state.stat_snapshot_before = dict(snapshot.champion_stats)

@@ -17,7 +17,7 @@ from pathlib import Path
 from backend.diagnostic_events import default_log_dir, events
 from backend.feature_registry import FEATURES, REASONS, STATUSES, UI_FEATURES, allowed_outcome
 
-__all__ = ["FEATURES", "UI_FEATURES", "record", "session_start", "build_report",
+__all__ = ["FEATURES", "UI_FEATURES", "record", "forget", "session_start", "build_report",
            "render_markdown", "main"]
 
 
@@ -37,6 +37,16 @@ def record(feature: str, status: str, reason: str, count: int | None = None) -> 
         return bool(events.transition("feature", **fields))
     except Exception:  # diagnostics must never break the feature itself
         return False
+
+
+def forget(*features: str) -> None:
+    """Field 14/12: let the next outcome of these features be logged even when
+    it repeats the last one (one record per offer, not per match)."""
+    try:
+        for feature in features:
+            events._last.pop(f"feature:{feature}", None)
+    except Exception:
+        pass
 
 
 _CODE: list = []

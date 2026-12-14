@@ -1522,3 +1522,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Owner: with four cards the left card stayed unread. `four_title_bands` now uses the measured four-card pitch (`_FOUR_PITCH`, 461.4 px at 1353 px client height) instead of the three-card one; the left band moved ~7 px and the outer bands now sit on the measured centres.
 - Proposal 4 (owner yes): `backend/tierdb/augment_items.py` + `data/augments/augment_items.json` (catalogue rules AI1-AI20; AI3 folded into AI2, AI21 not implemented). A chosen augment pulls the best-ranked rule item to the first unbought slot (slot 2+, slot 1 for item-upgrade augments) when that item ranks in the top half of the champion's measured list; at most 2 pulls; `items.augment_pull` diagnostics; payload `augment_pulls`. Examples: Kai'Sa + Ethereal Weapon -> Nashor's Tooth 2nd; Jinx + Upgrade Infinity Edge -> IE 1st.
 - Tests: Python 2514 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Four-card mode holds for the whole offer (PR #110)
+
+- Field (test match, code d2522e3): the offers at 13:27 and 13:44 were never read. The gap colour test passed on single frames only; the next tick fell back to the three-card path, which wiped the partial four-card reads (`_four_last`/`_four_offer`), and the fallback streak restarted at 0, so two agreeing reads never happened. `ScreenWatcher._four_sticky`: once an offer is seen as four cards it is read through the four bands (both reads of a tick) until the card cue says absent. Regression test fails without the change.
+- Offers at 13:31 and 13:36 were read (four titles, tiers attached), but the journal cannot say whether the overlay drew them: render acks are de-duplicated per feature across the match. `feature_diagnostics.forget` now resets the offer read/render features each time a scan window opens.
+- Tests: Python 2514 passed, the same 7 local failures; JS 112/112.

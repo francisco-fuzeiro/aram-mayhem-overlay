@@ -207,3 +207,29 @@ def test_unidentified_three_band_ticks_fall_back_to_the_four_bands(monkeypatch):
     assert watcher._four_titles_fallback(None, RECT, 2544, 1353, {}) is False
     watcher._set_scan_stage("titles_detected")
     assert watcher._unidentified_streak == 0
+
+
+def test_four_card_mode_survives_frames_where_the_gap_test_misses(monkeypatch):
+    # Field 14/12 test match (13:27, 13:44): the gap test passed on one frame
+    # only, the next tick left four-card mode and wiped the partial reads, so
+    # the offer was never verified. Four-card mode now holds until no cards.
+    frames = [_verified(10.0 + i) for i in range(6)]
+    gap = iter([True, False, False, False, False, False])
+    reads = iter([("a", "A", 99), None, ("c", "C", 97), ("d", "D", 96)] * 6)
+    monkeypatch.setattr(screen_ocr, "is_available", lambda: True)
+    monkeypatch.setattr(screen_ocr, "find_league_window", lambda: GAME)
+    monkeypatch.setattr(screen_ocr, "capture_augment_region",
+                        lambda *_a, **_k: frames.pop(0))
+    monkeypatch.setattr(screen_ocr.ScreenWatcher, "_four_cards",
+                        staticmethod(lambda *_a: next(gap)))
+    monkeypatch.setattr(screen_ocr, "card_background_cue", lambda *_a: "present")
+    monkeypatch.setattr(slot_title_ocr, "recognize_title_crop",
+                        lambda _crop, _names, **_k: next(reads))
+    watcher = screen_ocr.ScreenWatcher(sleep_fn=lambda _s: None)
+    watcher.check({})
+    watcher.check({})
+    assert [m[0] if m else None for m in watcher.four_offer] == ["a", None, "c", "d"]
+    assert watcher.last_scan_stage == "four_titles_detected"
+    monkeypatch.setattr(screen_ocr, "card_background_cue", lambda *_a: "absent")
+    watcher.check({})
+    assert watcher.four_offer is None
