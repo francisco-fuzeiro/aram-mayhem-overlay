@@ -737,7 +737,9 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
                     demand=demand_kit if vamp_only else demand, chosen=chosen,
                     enemy=enemy or {}, personal=personal.get(str(aid)),
                     personal_base=base, own_healing=kit_healer if vamp_only else healer,
-                    impact=impact_gate.lookup(champion_id, aid), config=cfg)
+                    impact=impact_gate.lookup(champion_id, aid), config=cfg,
+                    max_hp_damage=_norm_name(getattr(get_aug(str(aid)), "name", ""))
+                    in MAX_HP_DAMAGE_AUGMENTS)
 
     def situational(aid):
         """Votes for the continuous situational score (owner 24/11)."""
@@ -1013,6 +1015,9 @@ def _item_context(item, champion, enemy: dict, allies: dict, fate: set,
                 e.get("tanks", 0) >= 2 or e.get("armor_items", 0) >= 3
                 or (ap and e.get("magic_resist_items", 0) >= 3)):
             reasons.append((1.5, "enemies stack resistances"))
+        if (item is not None and str(item.id) in MAX_HP_DAMAGE_ITEMS
+                and int(e.get("tanks") or 0) >= 2):
+            reasons.append((1.5, "max-health damage vs enemy tanks"))
         if "armor" in props and e.get("physical_pressure", 0) >= 0.6:
             reasons.append((1.5, "enemies deal mostly physical damage"))
         if "magic_resist" in props and e.get("magic_pressure", 0) >= 0.6:
@@ -1317,6 +1322,9 @@ def _situational_alternatives(champion, chosen, owned_ids, plan, enemy, enemy_st
         return []
 
 
+# Owner 14/12: damage by % of the target's health is good against tanks.
+MAX_HP_DAMAGE_ITEMS = frozenset({"3153", "6653"})  # Blade of The Ruined King, Liandry's
+MAX_HP_DAMAGE_AUGMENTS = frozenset({"magicmissile", "holyfire"})
 ANTI_TANK_ITEMS = ("Blade of The Ruined King", "Liandry's Torment", "Lord Dominik's Regards",
                    "Void Staff", "Black Cleaver", "Serylda's Grudge", "Kraken Slayer")
 

@@ -56,6 +56,7 @@ def context_votes(
     personal_base: float | None = None,
     impact: float | None = None,
     own_healing: float = 0.0,
+    max_hp_damage: bool = False,
     config: AdjustConfig = AdjustConfig(),
 ) -> dict[str, tuple[float, str | None]]:
     """Per-signal votes in -1..1 with a short reason; {} without context."""
@@ -79,7 +80,10 @@ def context_votes(
     e = enemy or {}
     if aug and e.get("enemies_analyzed", 0) > 0:
         vote = (0.0, None)
-        if aug.get("pen", 0) + aug.get("lethality", 0) >= 0.5 and e.get("tanks", 0) >= 2:
+        if max_hp_damage and e.get("tanks", 0) >= 2:
+            # Owner 14/12: max-health damage is good against tanks.
+            vote = (1.0, "max-health damage vs enemy tanks")
+        elif aug.get("pen", 0) + aug.get("lethality", 0) >= 0.5 and e.get("tanks", 0) >= 2:
             vote = (1.0, "cuts through enemy tanks")
         elif aug.get("hp", 0) + aug.get("shield", 0) >= 0.5 and e.get("burst_pressure", 0) >= 0.5:
             vote = (1.0, "survives enemy burst")

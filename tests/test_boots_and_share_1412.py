@@ -68,3 +68,17 @@ def test_item_upgrade_floor_keeps_better_tiers_and_creates_missing_entries():
     assert aug[("sett", "1336")]["tier"] == "A" and aug[("sett", "1336")]["owner_pick"]
     assert aug[("lucian", "1336")] == {"tier": "S"}
     assert aug[("sett", "7010")]["tier"] == "A" and ("ashe", "7010") not in aug
+
+
+def test_max_health_damage_rises_against_tanks():
+    from backend.tierdb.context_adjust import context_votes
+    tanks = {"enemies_analyzed": 5, "tanks": 3}
+    v = context_votes({"ap": 1.0}, demand=None, enemy=tanks, max_hp_damage=True)
+    assert v["enemy"] == (1.0, "max-health damage vs enemy tanks")
+    assert context_votes({"ap": 1.0}, demand=None, enemy=tanks)["enemy"][0] == 0.0
+    botrk = SimpleNamespace(id="3153", name="Blade of The Ruined King",
+                            properties=frozenset({"lifesteal"}), stats=None)
+    _, reason = server._item_context(botrk, None, tanks, {}, set())
+    assert reason == "max-health damage vs enemy tanks"
+    _, reason = server._item_context(botrk, None, {"enemies_analyzed": 5, "tanks": 0}, {}, set())
+    assert reason is None
