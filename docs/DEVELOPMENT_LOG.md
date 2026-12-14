@@ -1516,3 +1516,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - `LEVEL_CAP["borrowed"]` A -> C. Few-data = 0 games of the augment on the champion in ~15M AramHex matches; none of the 150 OP.GG top-3 augments of the 50 most played champions is few-data. They still rank after every measured augment; a kit affinity may lift one a single step past the cap (`_apply_affinity`). A 16.23 -> 16.24 check of the estimate found only 3 pairs that gained games, too few to calibrate.
 - Local export unchanged (the cap applies at load): few-data tiers C 15509, D 1061, E 8.
 - Tests: Python 2509 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Four-card pitch and augment-driven items (PR #110)
+
+- Owner: with four cards the left card stayed unread. `four_title_bands` now uses the measured four-card pitch (`_FOUR_PITCH`, 461.4 px at 1353 px client height) instead of the three-card one; the left band moved ~7 px and the outer bands now sit on the measured centres.
+- Proposal 4 (owner yes): `backend/tierdb/augment_items.py` + `data/augments/augment_items.json` (catalogue rules AI1-AI20; AI3 folded into AI2, AI21 not implemented). A chosen augment pulls the best-ranked rule item to the first unbought slot (slot 2+, slot 1 for item-upgrade augments) when that item ranks in the top half of the champion's measured list; at most 2 pulls; `items.augment_pull` diagnostics; payload `augment_pulls`. Examples: Kai'Sa + Ethereal Weapon -> Nashor's Tooth 2nd; Jinx + Upgrade Infinity Edge -> IE 1st.
+- Tests: Python 2514 passed, the same 7 local failures; JS 112/112.

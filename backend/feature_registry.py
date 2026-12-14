@@ -31,6 +31,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "tierdb.offer_shown": (False, "Why the page drew or hid the open augment offer"),
     "augment.four_slot_unread": (False, "Which card (1-4) of a four-card offer is still unread"),
     "tierdb.owner_pick": (False, "Owner's own tier shown for an offered augment"),
+    "items.augment_pull": (False, "Chosen augment pulls its items forward in the build"),
     "tierdb.affinity": (False, "Champion x stat affinity raised an offered augment"),
     "tierdb.champselect_tiers": (True, "Server attached strength/potential in champ select"),
     "tierdb.champselect_render": (True, "Overlay drew strength/potential in champ select"),
@@ -130,6 +131,7 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     # Owner 14/12 (proposal 2): champion x stat affinity table.
     "augment.four_slot_unread": frozenset((("skipped", "slot_unread"),)),
     "tierdb.owner_pick": frozenset((("ok", "applied"), ("ok", "blocked"))),
+    "items.augment_pull": frozenset((("ok", "pulled"), ("skipped", "no_rule_item"))),
     "tierdb.affinity": frozenset((("ok", "raised"), ("ok", "signal_only"))),
     "tierdb.champselect_tiers": frozenset((
         ("ok", "annotated"), ("skipped", "tiers_off"), ("skipped", "no_candidates"),

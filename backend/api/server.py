@@ -1147,6 +1147,7 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
     plan, follows = follow_owned(
         list(adapted.items), owned_order, get_item=sd.get_item, ranked=ranked,
         conflicts=conflicts, size=len(adapted.items) or 6)
+    plan, pulls = _augment_item_pulls(plan, owned, chosen, finals, conflicts, sd)
     plan = _defence_first(plan, owned, enemy, sd)
 
     def name(iid):
@@ -1163,6 +1164,7 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
              "out_name": name(s["out"]), "in_name": name(s["in"]),
              "reason": s["reason"]} for s in adapted.swaps if s["in"] in plan],
         "anvil_stats": [],
+        "augment_pulls": [dict(p, item_name=name(p["item"])) for p in pulls if p["item"] in plan],
     }
     situational = _situational_alternatives(
         champion, chosen, owned_ids, plan, enemy, enemy_states, follows, conflicts, sd)
@@ -1188,6 +1190,30 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
 
 
 DEFENCE_FIRST_PRESSURE = 0.75
+
+
+def _augment_item_pulls(plan, owned, chosen, finals, conflicts, sd):
+    """Owner 14/12 (proposal 4): chosen augments pull their items forward
+    (Ethereal Weapon -> on-hit, Vulnerability -> Liandry's/IE). Rules in
+    data/augments/augment_items.json."""
+    from backend.tierdb.augment_items import _norm, pull_augment_items
+    names = []
+    for aug in chosen or []:
+        meta = sd.get_augment(aug) if hasattr(sd, "get_augment") else None
+        if meta is not None and getattr(meta, "name", None):
+            names.append(meta.name)
+    if not names:
+        return plan, []
+    by_name = {}
+    for item in (sd.all_items() if hasattr(sd, "all_items") else []):
+        if item.name:
+            by_name.setdefault(_norm(item.name), str(item.id))
+    plan, pulls = pull_augment_items(plan, owned, names, finals, by_name, conflicts)
+    if pulls:
+        feature_diagnostics.record("items.augment_pull", "ok", "pulled", len(pulls))
+    else:
+        feature_diagnostics.record("items.augment_pull", "skipped", "no_rule_item")
+    return plan, pulls
 
 
 def _defence_first(plan: list, owned: set, enemy: dict | None, sd) -> list:
