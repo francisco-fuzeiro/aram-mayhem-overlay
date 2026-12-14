@@ -1204,6 +1204,8 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
     payload["alternatives"] = _next_item_alternatives(
         plan, owned, finals, strength, context, conflicts, enemy, follows, sd, name,
         situational=situational, by_share=bool(by_share))
+    payload["boots_swap"] = _boots_swap(
+        plan, owned_ids, finals, by_share, style if style in ("ap", "ad") else None, sd, name)
     boots_ids = {str(b) for b in (data.get("boots") or {})}
     boots_id, boots_reason = _context_boots(data.get("boots_reference"), boots_ids, enemy)
     if boots_id:
@@ -1425,6 +1427,106 @@ def _early_tear(plan, owned, sd) -> str | None:
     return TEAR_ID if len(finished) <= 1 else None
 
 
+def _next_payload(build_state: dict, iid: str, gold: int, current_gold, sd,
+                  reason: str | None = None) -> dict:
+    out = dict(build_state)
+    item = sd.get_item(iid)
+    out["engine_next_item_id"] = build_state.get("next_item_id")
+    out["next_item_id"] = iid
+    out["next_item_name"] = item.name if item is not None and item.name else iid
+    out["next_item_gold_needed"] = gold
+    out["gold_to_next"] = (max(0, gold - int(current_gold))
+                           if isinstance(current_gold, (int, float)) else None)
+    out["slot_blocked"] = False
+    out["next_source"] = "tierlist"
+    if reason:
+        out["next_reason"] = reason
+    return out
+
+
+def _next_from_components(build_state: dict, mayhem: dict, current_gold, sd) -> dict | None:
+    """First planned item not owned that uses at least one owned component."""
+    from collections import Counter
+
+    from backend.engine.inventory import remaining_cost
+    canonical = getattr(sd, "canonical_item_id", lambda x: str(x))
+    owned_raw = [canonical(i) for i in build_state.get("purchased_items") or []]
+    comps = Counter(i for i in owned_raw
+                    if getattr(sd.get_item(i), "item_class", None) in {"component", "boots_tier1"})
+    if not comps:
+        return None
+    owned = set(owned_raw) | {canonical(i) for i in build_state.get("owned_build_ids") or []}
+    for e in mayhem.get("adapted") or []:
+        iid = e.get("id")
+        if not iid or iid in owned or getattr(sd.get_item(iid), "boots", False):
+            continue
+        try:
+            gold, consumed = remaining_cost(iid, comps, sd)
+        except (ValueError, TypeError, KeyError):
+            continue
+        if consumed:
+            return _next_payload(build_state, iid, gold, current_gold, sd,
+                                 "builds from your components")
+    return None
+
+
+def _boots_swap_next(build_state: dict, mayhem: dict, current_gold, sd) -> dict | None:
+    """Full inventory, five finished items and boots: Next sells the boots."""
+    swap = mayhem.get("boots_swap")
+    if not swap:
+        return None
+    item = sd.get_item(swap["id"])
+    cost = int(getattr(item, "cost", 0) or 0)
+    out = _next_payload(build_state, swap["id"], cost, current_gold, sd,
+                        f"sell {swap['sell_name']}: {swap['reason']}")
+    out["boots_swap"] = swap
+    return out
+
+
+def _boots_swap(plan, owned_ids, finals, by_share, kind, sd, name) -> dict | None:
+    """Owner 14/12: late game, the boots slot takes a 6th finished item.
+
+    Only with a full inventory of five finished items plus boots. The item is
+    the most bought one on the champion not owned and of the build's damage
+    kind, preferring items with move speed (they replace the boots' speed).
+    """
+    from backend.tierdb.build_adapt import item_archetype
+    canonical = getattr(sd, "canonical_item_id", lambda x: str(x))
+    owned = [canonical(i) for i in owned_ids or []]
+    if len(owned) < 6:
+        return None
+    items = [sd.get_item(i) for i in owned]
+    boots = [it for it in items if it is not None and getattr(it, "boots", False)]
+    done = [it for it in items if it is not None and not getattr(it, "boots", False)
+            and getattr(it, "item_class", None) in {"final", "legendary"}]
+    if len(boots) != 1 or len(done) < 5:
+        return None
+    taken = set(owned)
+    order = [i for i in (by_share or []) if i in finals] or sorted(
+        finals, key=lambda i: (finals[i].get("rank") or 10**6, i))
+
+    def ok(iid):
+        it = sd.get_item(iid)
+        if it is None or getattr(it, "boots", False) or iid in taken:
+            return False
+        k = item_archetype(it)
+        return k is None or kind is None or k == kind
+
+    def speed(iid):
+        it = sd.get_item(iid)
+        return float(getattr(it, "move_speed_flat", 0) or 0) + float(
+            getattr(it, "move_speed_percent", 0) or 0)
+
+    pool = [i for i in order[:15] if ok(i)]
+    fast = [i for i in pool if speed(i) > 0]
+    pick = (fast or pool or [None])[0]
+    if pick is None:
+        return None
+    return {"id": pick, "name": name(pick), "sell": boots[0].id,
+            "sell_name": name(boots[0].id),
+            "reason": "move speed and more power" if pick in fast else "more power"}
+
+
 def _align_next_with_mayhem_build(build_state: dict, mayhem: dict | None,
                                   current_gold, sd) -> dict:
     """Make Next follow the tier list build shown beside it.
@@ -1434,9 +1536,17 @@ def _align_next_with_mayhem_build(build_state: dict, mayhem: dict | None,
     is the first adapted item not owned yet. Boots timing, a full inventory and
     a completed adapted build keep the engine's choice.
     """
-    if not mayhem or not mayhem.get("adapted") or build_state.get("slot_blocked"):
+    if not mayhem or not mayhem.get("adapted"):
         return build_state
     canonical = getattr(sd, "canonical_item_id", lambda x: str(x))
+    if build_state.get("slot_blocked"):
+        # Owner 14/12: a full inventory of components is not "no slots" when
+        # a planned item is built from them (the purchase frees slots).
+        unblocked = _next_from_components(build_state, mayhem, current_gold, sd)
+        if unblocked is None:
+            swap = _boots_swap_next(build_state, mayhem, current_gold, sd)
+            return swap if swap is not None else build_state
+        return unblocked
     engine_next = build_state.get("next_item_id")
     boots = (mayhem.get("boots") or {}).get("id")
     owned = {canonical(i) for i in (build_state.get("purchased_items") or [])}
@@ -1481,7 +1591,8 @@ def _align_next_with_mayhem_build(build_state: dict, mayhem: dict | None,
         # Boots timing is the engine's: they are Next only when it says so.
         candidate = next((i for i in plan if i not in owned and not is_boots(i)), None)
     if candidate is None:
-        return out
+        swap = _boots_swap_next(out, mayhem, current_gold, sd)
+        return swap if swap is not None else out
     if engine_next and canonical(engine_next) == candidate:
         return out
     item = sd.get_item(candidate)

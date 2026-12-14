@@ -1565,3 +1565,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Snapshot: 50 champion files fetched once for patch 16.24 (2 s apart, the measured champions) plus the ones already played; 56 champions blended. Others still fetch when played (one file per champion per patch).
 - OP.GG top-6 match (measure only), run 17: 181/300 (60%) -> 202/300 (67%); first-choice boots 38 -> 39 of 50. Tear family now in Ezreal (AD, Manamune), Corki (Manamune), Maokai (Winter's Approach) besides Varus, Jayce, Hecarim, Ryze. Ashe and Miss Fortune stay AP: AramMeta also has Malignance 60% / Imperial Mandate 54% on Ashe.
 - BUILD_VERSION 8. Tests: Python 2532 passed, same 7 local failures; JS all pass.
+
+## 2026-12-14 — Full inventory of components; boots slot late game
+
+- Owner field report: with six slots of components the overlay said "Inventory full" although no item was finished. `slot_blocked` came from the legacy engine's next item; now `_align_next_with_mayhem_build` first looks for the first planned item (tier list build) that uses an owned component and makes it Next ("builds from your components", remaining cost after the components).
+- Late game the boots slot takes a 6th finished item: with five finished items plus boots, `mayhem_build.boots_swap` names the most bought item on the champion (AramHex + AramMeta order) of the build's damage kind, preferring move speed; Next becomes "sell <boots>: move speed and more power". Ryze: Cosmic Drive; Lucian: Navori Flickerblade.
+- Tests: tests/test_full_inventory_1412.py.
