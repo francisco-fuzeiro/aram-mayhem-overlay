@@ -1092,6 +1092,7 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
     plan, follows = follow_owned(
         list(adapted.items), owned_order, get_item=sd.get_item, ranked=ranked,
         conflicts=conflicts, size=len(adapted.items) or 6)
+    plan = _defence_first(plan, owned, enemy, sd)
 
     def name(iid):
         item = sd.get_item(iid)
@@ -1129,6 +1130,36 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
                                "reason": r["reason"]} for r in ranked[:3]]
     record("anvil.stat_estimate", "ok", "estimated", len(payload["anvil_stats"]))
     return payload
+
+
+DEFENCE_FIRST_PRESSURE = 0.75
+
+
+def _defence_first(plan: list, owned: set, enemy: dict | None, sd) -> list:
+    """Owner 14/12 (Fiora vs full AP): the adapted Spirit Visage / Maw sat in
+    slots 4 and 6 behind three vamp items, so it was never bought. Against a
+    clearly one-sided team the first planned resistance item moves to the
+    first slot not yet owned (never slot 1, never an owned item)."""
+    e = enemy or {}
+    if not e.get("enemies_analyzed"):
+        return plan
+    if float(e.get("magic_pressure") or 0) >= DEFENCE_FIRST_PRESSURE:
+        wanted = "magic_resist"
+    elif float(e.get("physical_pressure") or 0) >= DEFENCE_FIRST_PRESSURE:
+        wanted = "armor"
+    else:
+        return plan
+    plan = list(plan)
+    first_open = next((i for i, iid in enumerate(plan) if i >= 1 and iid not in owned), None)
+    if first_open is None:
+        return plan
+    for i in range(first_open, len(plan)):
+        item = sd.get_item(plan[i])
+        if plan[i] not in owned and wanted in (getattr(item, "properties", None) or ()):
+            if i != first_open:
+                plan.insert(first_open, plan.pop(i))
+            break
+    return plan
 
 
 def _enemy_heals_a_lot(enemy: dict | None) -> bool:
