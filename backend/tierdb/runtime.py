@@ -147,6 +147,34 @@ def _apply_owner_overrides(champion: str, entries: list[dict], overrides: dict) 
             e["data_tier"], e["tier"], e["owner_pick"] = e.get("tier"), o["tier"], True
 
 
+def load_item_rules(path: Path | None = None) -> list[dict]:
+    """Owner rules "augment X is tier T on champions whose build has item I"."""
+    try:
+        doc = json.loads((path or OWNER_OVERRIDES_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    from backend.tierdb.augment_tiers import TIER_ORDER
+    return [r for r in doc.get("item_rules") or []
+            if isinstance(r, dict) and r.get("tier") in TIER_ORDER
+            and r.get("augment_id") and r.get("item_id")]
+
+
+def _apply_item_rules(augments: dict, items: dict, rules: list[dict]) -> None:
+    """Owner 14/12 (Steel Your Heart on Heartsteel champions is OP): the
+    owner's tier for an augment when its item is in the champion's measured
+    build (reference or any style build)."""
+    for rule in rules:
+        aid, iid = str(rule["augment_id"]), str(rule["item_id"])
+        for (champ, a), e in augments.items():
+            if a != aid or e.get("owner_pick"):
+                continue
+            it = items.get(champ) or {}
+            built = iid in it.get("reference", []) or any(
+                iid in s.get("items", []) for s in (it.get("styles") or {}).values())
+            if built:
+                e["data_tier"], e["tier"], e["owner_pick"] = e.get("tier"), rule["tier"], True
+
+
 class TierListProvider:
     def __init__(self, export_path: Path | None = None, enabled=None):
         self.export_path = Path(export_path) if export_path else DEFAULT_EXPORT_FILE
@@ -239,6 +267,7 @@ class TierListProvider:
             logger.warning("Invalid tier list export %s: %s", self.export_path, exc)
             diag.record("tierdb.load", "failed", "export_invalid")
             return
+        _apply_item_rules(augments, items, load_item_rules())
         self._augments, self._champions, self._mtime = augments, champions, mtime
         self._effects = effects
         self._items = items

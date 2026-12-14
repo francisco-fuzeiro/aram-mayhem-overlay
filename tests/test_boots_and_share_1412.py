@@ -42,3 +42,14 @@ def test_poke_and_ultimate_affinities_from_the_owner_notes():
     assert table.evaluate("Skilled Sniper", "garen")[0] == 0
     assert table.evaluate("Can't Touch This", "katarina")[0] == 1
     assert table.evaluate("Fey Magic", "katarina")[0] == 1
+
+
+def test_item_rule_makes_steel_your_heart_op_on_heartsteel_builds():
+    from backend.tierdb.runtime import _apply_item_rules
+    aug = {("sett", "1152"): {"tier": "B"}, ("ashe", "1152"): {"tier": "C"}}
+    items = {"sett": {"reference": ["3084"], "styles": {}},
+             "ashe": {"reference": ["3118"], "styles": {"ap": {"items": ["3118"]}}}}
+    rule = [{"augment_id": "1152", "item_id": "3084", "tier": "OP"}]
+    _apply_item_rules(aug, items, rule)
+    assert aug[("sett", "1152")] == {"tier": "OP", "data_tier": "B", "owner_pick": True}
+    assert aug[("ashe", "1152")] == {"tier": "C"}

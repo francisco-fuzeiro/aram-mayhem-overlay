@@ -2,9 +2,29 @@
   "version": "owner_overrides_2026-12-14",
   "status": "Approved 14/12 (owner, option 3): the owner's own tier for a champion + augment pair, applied over the data and shown as the owner's pick. Win-rate data could not place these without hurting every other list (holdout 16.23 -> 16.24).",
   "overrides": [
-    {"champion": "Miss Fortune", "augment": "Vulnerability", "augment_id": "1092", "tier": "OP",
-     "note": "best augment on Miss Fortune (owner 14/12)"},
-    {"champion": "Nidalee", "augment": "Skilled Sniper", "augment_id": "1113", "tier": "S",
-     "note": "long poke skillshot Q (owner 14/12)"}
+    {
+      "champion": "Miss Fortune",
+      "augment": "Vulnerability",
+      "augment_id": "1092",
+      "tier": "OP",
+      "note": "best augment on Miss Fortune (owner 14/12)"
+    },
+    {
+      "champion": "Nidalee",
+      "augment": "Skilled Sniper",
+      "augment_id": "1113",
+      "tier": "S",
+      "note": "long poke skillshot Q (owner 14/12)"
+    }
+  ],
+  "item_rules": [
+    {
+      "augment": "Steel Your Heart",
+      "augment_id": "1152",
+      "item": "Heartsteel",
+      "item_id": "3084",
+      "tier": "OP",
+      "note": "Heartsteel quest on champions that build Heartsteel (owner 14/12)"
+    }
   ]
 }
