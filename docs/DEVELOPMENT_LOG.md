@@ -1504,3 +1504,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - `data/augments/owner_overrides.json`: owner tier per champion + augment id (MF + Vulnerability OP, Nidalee + Skilled Sniper S), applied at load (`data_tier` keeps the data), shown as "owner's pick"; only a synergy block still shows E (`tierdb.owner_pick ok/applied|blocked`).
 - `data/augments/owner_gold.json` + `scripts/evaluate_owner_gold.py`: owner good/bad labels; the data tier agrees on 3/6 labelled pairs now (2/6 before the floor change). 16 pairs from the catalogue thread wait for labels.
 - Tests: JS 112/112; Python 2501 passed, the same 7 local failures. Native: NOT TESTED.
+
+## 2026-12-14 — Popularity term in the augment list (owner option 1, PR #110)
+
+- `AugmentTierConfig.popularity_pp` 1.0 and `rare_penalty_pp` 3.0: list effect += pp * ln(games / champion median games), log clipped to +-3, the rare weight below the median (`_popularity`). Chosen by the owner after a side-by-side on the owner gold set (good>=A 116 -> 153 of 169, bad<=C 1 -> 5 of 10) and the 16.23 -> 16.24 holdout (top-10 ΔWR +4.88 -> +4.05 pp, rho 0.876 -> 0.745). This overrides the 24/11 decision not to weight popularity.
+- Local rebuild run 10: gold agreement 121 -> 158 of 179; 3756 pairs changed tier on the 50 most played champions; Miss Fortune + Vulnerability data tier S (#19). Previous export kept as tierlist.before-popularity.json.
+- Tests: Python 2502 passed, the same 7 local failures; JS 112/112.

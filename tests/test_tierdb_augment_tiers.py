@@ -1,4 +1,5 @@
 """F3/F4 augment tier list math (synthetic inputs only)."""
+import numpy as np
 import pytest
 
 from backend.tierdb.augment_tiers import (
@@ -178,11 +179,25 @@ def test_popular_slightly_negative_augment_ranks_as_neutral():
     pairs = {("c", "pop"): (480, 50000), ("c", "bad"): (400, 40000),
              ("c", "rare"): (10, 200), ("c", "good"): (60, 100), ("c", "x"): (5, 100)}
     rarity = {a: "gold" for _c, a in effect}
-    cfg = AugmentTierConfig(popular_top_share=0.4)   # top 2 of 5 by games
+    cfg = AugmentTierConfig(popular_top_share=0.4, popular_floor_pp=1.0,
+                            popularity_pp=0.0, rare_penalty_pp=0.0)   # top 2 of 5
     out = _popular_floor("c", [a for _c, a in effect], effect, pairs, rarity, cfg)
     assert out["pop"] == 0.0                      # popular + slightly negative
     assert out["rare"] == -0.5 / 25               # same effect, not popular
     assert out["bad"] == -3.0 / 25                # popular but clearly negative
     off = _popular_floor("c", [a for _c, a in effect], effect, pairs, rarity,
-                         AugmentTierConfig(popular_floor_pp=0.0))
+                         AugmentTierConfig(popular_floor_pp=0.0, popularity_pp=0.0,
+                                           rare_penalty_pp=0.0))
     assert off["pop"] == -0.5 / 25
+
+
+def test_popularity_raises_picked_augments_and_sinks_rare_ones():
+    """Owner 14/12 (option 1): pick rate on the champion counts, rare picks more."""
+    from backend.tierdb.augment_tiers import AugmentTierConfig, _popular_floor
+    effect = {("c", "pop"): 0.0, ("c", "mid"): 0.0, ("c", "rare"): 0.0}
+    pairs = {("c", "pop"): (500, 1000), ("c", "mid"): (50, 100), ("c", "rare"): (5, 10)}
+    rarity = {a: "gold" for _c, a in effect}
+    out = _popular_floor("c", ["pop", "mid", "rare"], effect, pairs, rarity, AugmentTierConfig())
+    assert out["mid"] == 0.0
+    assert abs(out["pop"] - 1.0 / 25 * np.log(10)) < 1e-9
+    assert abs(out["rare"] + 3.0 / 25 * np.log(10)) < 1e-9

@@ -60,6 +60,13 @@ class AugmentTierConfig:
     # floor widened to 2 pp; holdout 16.23 -> 16.24 top-10 ΔWR +4.88 pp both ways.
     popular_floor_pp: float = 2.0
     popular_top_share: float = 0.2
+    # Owner 14/12 (option 1, judged on the owner's gold set): how often the
+    # augment is picked on the champion counts. Effect += pp * ln(games /
+    # champion median), the log clipped to +-3; augments picked less than the
+    # median use rare_penalty_pp. Gold good>=A 116 -> 153 of 169, bad<=C 1 -> 5
+    # of 10; holdout 16.23 -> 16.24 top-10 dWR +4.88 -> +4.05 pp.
+    popularity_pp: float = 1.0
+    rare_penalty_pp: float = 3.0
 
 
 @dataclass(frozen=True)
@@ -143,7 +150,7 @@ def _popular_floor(champion, augment_ids, effect, pairs, rarity, config) -> dict
     out = {a: float(effect[(champion, a)]) for a in augment_ids}
     floor = config.popular_floor_pp / 25.0
     if floor <= 0 or config.popular_top_share <= 0:
-        return out
+        return _popularity(champion, augment_ids, out, pairs, config)
     by_rarity: dict[str, list[str]] = {}
     for a in augment_ids:
         if (champion, a) in pairs:
@@ -153,6 +160,22 @@ def _popular_floor(champion, augment_ids, effect, pairs, rarity, config) -> dict
         for a in augs[:max(1, round(config.popular_top_share * len(augs)))]:
             if -floor <= out[a] < 0:
                 out[a] = 0.0
+    return _popularity(champion, augment_ids, out, pairs, config)
+
+
+def _popularity(champion, augment_ids, out, pairs, config) -> dict:
+    """Owner 14/12: pick-rate term on the list effect (see AugmentTierConfig)."""
+    if config.popularity_pp <= 0 and config.rare_penalty_pp <= 0:
+        return out
+    games = [pairs[(champion, a)][1] for a in augment_ids if (champion, a) in pairs]
+    if not games:
+        return out
+    med = max(float(np.median(games)), 1.0)
+    for a in augment_ids:
+        if (champion, a) in pairs:
+            lift = float(np.log(max(pairs[(champion, a)][1], 1) / med))
+            weight = config.rare_penalty_pp if lift < 0 else config.popularity_pp
+            out[a] += weight / 25.0 * max(-3.0, min(3.0, lift))
     return out
 
 
