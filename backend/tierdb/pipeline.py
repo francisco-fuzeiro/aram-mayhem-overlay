@@ -274,9 +274,20 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
             d["boots_base"] = (o.wins, o.n)
         elif o.scope == "champ_core":
             d["cores"].append((o.items, o.wins, o.n, o.value))
+    # Owner 14/12 (Rite of Ruin on Yasuo): owner exclusions leave the item out
+    # of that champion's tiers, cores and reference build.
+    for champion, banned in _owner_item_exclusions().items():
+        d = data.get(champion)
+        if not d:
+            continue
+        for key in ("finals", "boots"):
+            d[key] = {i: v for i, v in d[key].items() if i not in banned}
+        d["cores"] = [c for c in d["cores"] if not set(c[0]) & banned]
     rows = build_item_tiers(
         data, config, eligible=set(inputs.eligible), boots_eligible=set(inputs.boots_eligible),
         canonical=inputs.canonical, fit=inputs.fit)
+    banned_by = _owner_item_exclusions()
+    rows = [r for r in rows if r.item_id not in banned_by.get(r.champion_id, ())]
     types = inputs.item_types
     if types is None:
         types = {iid: tags for iid, (_, tags) in store.item_info(patch).items()}
@@ -334,3 +345,14 @@ def _hybrid_champions() -> frozenset:
     except (OSError, ValueError):
         return frozenset()
     return frozenset(_champion_key(n) for n in names)
+
+
+def _owner_item_exclusions() -> dict[str, set[str]]:
+    """{champion: {item ids}} from data/items/owner_item_exclusions.json."""
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / "data" / "items" / "owner_item_exclusions.json"
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8")).get("exclusions") or {}
+    except (OSError, ValueError):
+        return {}
+    return {_champion_key(c): {str(i) for i in items} for c, items in raw.items()}

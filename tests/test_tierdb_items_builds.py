@@ -311,3 +311,9 @@ def test_hybrid_champions_list_holds_the_owner_case():
     from backend.tierdb.pipeline import _hybrid_champions
     hybrid = _hybrid_champions()
     assert {"ezreal", "kaisa", "katarina"} <= hybrid and "nasus" not in hybrid
+
+
+def test_owner_item_exclusion_for_rite_of_ruin_on_yasuo():
+    # Owner 14/12: Rite of Ruin only fits AP Yasuo, not the AD crit build.
+    from backend.tierdb.pipeline import _owner_item_exclusions
+    assert "123430" in _owner_item_exclusions()["yasuo"]

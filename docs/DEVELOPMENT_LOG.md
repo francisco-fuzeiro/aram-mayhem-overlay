@@ -1538,3 +1538,8 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 ## 2026-12-14 — AD+AP hybrids may mix item kinds (PR #110)
 
 - Owner: "Ezreal can mix, AP on abilities and AD on autos and Q". `data/items/hybrid_champions.json` (catalogue axis HYBRID_AD_AP final >= 2: corki, ezreal, jax, kaisa, katarina, kayle, kogmaw, shyvana, udyr, varus, volibear, warwick, yone) skips the damage-kind filter. Local run 12: ezreal, udyr, volibear, warwick back to their earlier references; akali, ashe, nasus, sylas, trundle, vladimir keep the filter.
+
+## 2026-12-14 — Owner item exclusion: Rite of Ruin on Yasuo (PR #110)
+
+- Owner (with an OP.GG 16.24 all-regions screenshot): Rite of Ruin only fits AP Yasuo. AramHex (CN) 16.24: in 73% of Yasuo games (850,747 of 1,160,766), 52% of Yone, 16% Sylas, 4% Tryndamere, <=2% everywhere else including AP mages; the three most played Yasuo cores pair it with Yun Tal Wildarrows and Death's Dance. Not an id mapping error (item_info tags match, the pattern is champion specific). Kept as an owner exception: `data/items/owner_item_exclusions.json` removes it from Yasuo's item tiers, cores and reference build (`_owner_item_exclusions`). Yone keeps it (not asked).
+- Local run 14: Yasuo reference Phantom Dancer, Yun Tal, Death's Dance, Infinity Edge, Spirit Visage, Endless Hunger. Tests: Python 2518 passed, the same 7 local failures.
