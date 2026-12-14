@@ -18,8 +18,9 @@ EXPORT_SCHEMA_VERSION = 1
 # 4: augments with < 100 games on the champion are borrowed, 30/11;
 # 5: style builds by share, quest cap, Tear measured by the cores, 30/11;
 # 6: popularity term, damage-kind filter, owner item exclusions, 14/12;
-# 7: purchase-share order for in-match choices, AP boots rule, 14/12).
-BUILD_VERSION = 7
+# 7: purchase-share order for in-match choices, AP boots rule, 14/12;
+# 8: AramMeta champion+item data blended into the items, 14/12).
+BUILD_VERSION = 8
 FORBIDDEN_KEYS = frozenset({
     "wins", "games", "n", "n_eff", "win_rate", "winrate", "wr", "score",
     "score_p20", "score_p80", "lift", "delta", "components",

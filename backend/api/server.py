@@ -572,8 +572,9 @@ _ARAMMETA_ASKED: set = set()
 
 def _arammeta_snapshot(champion) -> None:
     """Owner 25/11 (step 1): local AramMeta snapshot per patch, a few requests
-    per patch (tier list daily at most, one file per champion played). It does
-    not feed the tiers yet. Off with ARAM_ORACLE_ARAMMETA_SNAPSHOT=0."""
+    per patch (tier list daily at most, one file per champion played). It
+    feeds the item data of snapshotted champions (owner 14/12, arammeta_blend).
+    Off with ARAM_ORACLE_ARAMMETA_SNAPSHOT=0."""
     if (os.environ.get("ARAM_ORACLE_ARAMMETA_SNAPSHOT", "1") != "1"
             or "PYTEST_CURRENT_TEST" in os.environ):
         return

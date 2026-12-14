@@ -287,6 +287,19 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
             d["boots_base"] = (o.wins, o.n)
         elif o.scope == "champ_core":
             d["cores"].append((o.items, o.wins, o.n, o.value))
+    # Owner 14/12: AramMeta (global sample) weighs at least as much as AramHex
+    # (CN) in the item data of every champion with a local snapshot.
+    import os
+    if os.environ.get("ARAM_ORACLE_ARAMMETA_BLEND", "1") == "1":
+        from backend.tierdb.arammeta_blend import blend_champion, load_snapshot
+        meta = load_snapshot(patch)
+        for champion, d in data.items():
+            doc = meta.get(_champion_key(champion))
+            if doc:
+                try:
+                    blend_champion(d, doc)
+                except (TypeError, ValueError, KeyError, AttributeError):
+                    pass  # unstable schema: this champion stays on AramHex
     # Owner 14/12 (Rite of Ruin on Yasuo): owner exclusions leave the item out
     # of that champion's tiers, cores and reference build.
     for champion, banned in _owner_item_exclusions().items():

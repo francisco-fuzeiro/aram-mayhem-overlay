@@ -1558,3 +1558,10 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Endless Hunger over the 50 OP.GG champions: references 5 (Yi, Corki, Hecarim, Zed, Lee Sin: 13-70% of CN games), adapted +Sett (17%), first "next item" option 4 (Graves, Gangplank, Jayce, Jarvan). Was 20 references on 13/12.
 - Tear: the CN data barely buys it (Manamune on Smolder 1%, Corki 2%, Ezreal 7%); references keep Manamune on Varus, Jayce, Hecarim and Archangel's on Ryze. No change; owner decision pending.
 - BUILD_VERSION 7. Tests: Python 2530 passed, same 7 local failures; JS 116/116.
+
+## 2026-12-14 — AramMeta blended into the item data (owner approval 14/12)
+
+- New `backend/tierdb/arammeta_blend.py`: each champion with a local AramMeta 16.24 snapshot gets its finals, boots and cores mixed as populations, AramMeta put on the AramHex scale of the champion and weighing 0.5 (global >= CN). Unlisted items count as zero in AramMeta; an unreadable file leaves the champion on AramHex. Off with `ARAM_ORACLE_ARAMMETA_BLEND=0`. Augments unchanged (AramHex only). "Data: AramMeta" already shows with the build and tiers.
+- Snapshot: 50 champion files fetched once for patch 16.24 (2 s apart, the measured champions) plus the ones already played; 56 champions blended. Others still fetch when played (one file per champion per patch).
+- OP.GG top-6 match (measure only), run 17: 181/300 (60%) -> 202/300 (67%); first-choice boots 38 -> 39 of 50. Tear family now in Ezreal (AD, Manamune), Corki (Manamune), Maokai (Winter's Approach) besides Varus, Jayce, Hecarim, Ryze. Ashe and Miss Fortune stay AP: AramMeta also has Malignance 60% / Imperial Mandate 54% on Ashe.
+- BUILD_VERSION 8. Tests: Python 2532 passed, same 7 local failures; JS all pass.

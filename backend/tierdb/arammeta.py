@@ -5,7 +5,8 @@ be ONE input to our tiers in this non-commercial project, with "Data: AramMeta"
 attribution wherever data-backed tiers show, no republishing of the tables, and
 only a few requests per patch. Owner decision 25/11: step 1 only, a local
 snapshot per patch (tier list once + one file per champion actually played);
-it does not feed the tiers until a holdout on the next patch says it helps.
+Owner 14/12: the champion files now feed the item data (arammeta_blend.py,
+AramMeta weighing as much as AramHex); augments still use AramHex only.
 
 Nothing here is written to the repository; files live under
 ``~/.aram-oracle/arammeta/<patch>/``.
