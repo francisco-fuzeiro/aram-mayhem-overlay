@@ -29,8 +29,10 @@ TIER_ORDER = ("OP", "S", "A", "B", "C", "D", "E")
 LEVELS = ("champion", "role", "global", "curated", "borrowed")
 # "borrowed": no game of this augment on this champion; the score only comes
 # from the class/global/curated levels. Owner decision 24/11 (OP.GG check):
-# such augments rank after every augment with champion games, tier E.
-LEVEL_CAP = {"champion": "OP", "role": "S", "global": "S", "curated": "A", "borrowed": "E"}
+# such augments rank after every augment with champion games. Owner 14/12
+# ("ability augments are among the best on OP.GG but we show E"): their tier
+# comes from the class/global effect placed in the champion's list, at most A.
+LEVEL_CAP = {"champion": "OP", "role": "S", "global": "S", "curated": "A", "borrowed": "A"}
 LEVEL_CONFIDENCE = {"champion": "high", "role": "medium", "global": "low", "borrowed": "low",
                     "curated": "heuristic"}
 

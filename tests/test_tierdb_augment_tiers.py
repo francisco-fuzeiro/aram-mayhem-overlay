@@ -2,6 +2,7 @@
 import pytest
 
 from backend.tierdb.augment_tiers import (
+    TIER_ORDER,
     AugmentTierConfig,
     baseline_without,
     build_augment_tiers,
@@ -74,10 +75,10 @@ def test_pair_without_data_falls_back_to_role_level():
     pairs = {("lux", "burn"): (6000, 10000), ("garen", "burn"): (500, 1000)}
     rows, _ = _world(pairs, champions=champions, roles=roles)
     row = _by(rows, "ahri", "burn")
-    # Owner 24/11: no game on the champion -> borrowed score, always tier E.
+    # Owner 24/11: borrowed score; owner 14/12: its tier is capped at A.
     assert row.level == "borrowed"
     assert row.confidence == "low"
-    assert row.tier == "E"
+    assert TIER_ORDER.index(row.tier) >= TIER_ORDER.index("A")
 
 
 def test_augments_without_champion_games_rank_after_those_with_games():
@@ -89,7 +90,7 @@ def test_augments_without_champion_games_rank_after_those_with_games():
              ("yi", "weak"): (900, 2000)}
     rows, _ = _world(pairs, champions=champions, roles=roles)
     great, weak = _by(rows, "rengar", "great"), _by(rows, "rengar", "weak")
-    assert great.level == "borrowed" and great.tier == "E"
+    assert great.level == "borrowed" and TIER_ORDER.index(great.tier) >= TIER_ORDER.index("A")
     assert weak.rank < great.rank
     assert weak.rank_all < great.rank_all
     assert great.tie_group != weak.tie_group
@@ -102,9 +103,9 @@ def test_heuristic_only_without_games_is_borrowed_tier_e():
         {("ahri", "curated"): 10.0, ("ahri", "other"): 1.0}, CFG,
     )
     row = _by(rows, "ahri", "curated")
-    # Owner 24/11: no game of the augment on the champion -> tier E, last.
+    # Owner 24/11: no game of the augment on the champion -> last; 14/12: cap A.
     assert row.level == "borrowed"
-    assert row.tier == "E"
+    assert TIER_ORDER.index(row.tier) >= TIER_ORDER.index("A")
 
 
 def test_no_data_and_no_model_is_explicit_not_zero():

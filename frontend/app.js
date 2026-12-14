@@ -582,7 +582,7 @@
 
     const TIER_ORDER = ["OP", "S", "A", "B", "C", "D", "E"];
     const TIER_LEVEL_TEXT = {champion: "champion data", role: "class data",
-        global: "global data", curated: "estimate", borrowed: "no games on this champion"};
+        global: "global data", curated: "estimate", borrowed: "few data: class/global estimate"};
     const POTENTIAL_TEXT = {very_low: "very low", low: "low", medium: "medium",
         high: "high", very_high: "very high"};
 

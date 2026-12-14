@@ -74,7 +74,8 @@
     function baseLine(slot, champion) {
         const who = champion || "this champion";
         if (slot.level === "borrowed" || slot.tier === "E" && !slot.rank)
-            return {text: "No games on " + who + " yet", note: null};
+            return {text: "Few data on " + who, note: slot.level === "borrowed" && slot.tier !== "E"
+                ? "class/global estimate" : null};
         if (Number.isInteger(slot.rank) && Number.isInteger(slot.rank_total) && slot.rank_total > 0) {
             const pct = slot.rank / slot.rank_total;
             if (pct <= 0.5)

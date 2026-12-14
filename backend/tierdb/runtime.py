@@ -98,6 +98,22 @@ def _apply_rank_tiers(entries: list[dict], by_share: bool = True) -> None:
             e["rank_total"] = total
 
 
+def _place_borrowed(entries: list[dict], effects: list[float]) -> None:
+    """Owner 14/12: an augment with no games on the champion gets the tier its
+    class/global effect would take in the champion's own list (cap A via
+    LEVEL_CAP), instead of a blanket E. Its rank stays after the champion
+    rows, so a tie with champion data still goes to the measured augment."""
+    from backend.tierdb.situational_score import position_of
+    if not effects:
+        return
+    for e in entries:
+        if e.get("level") != "borrowed" or not isinstance(e.get("effect_pp"), (int, float)):
+            continue
+        position = position_of(float(e["effect_pp"]), None, effects)
+        e["tier"] = rank_tier(position, "borrowed", e.get("tier"), len(effects))
+        e["estimated_rank"] = position
+
+
 class TierListProvider:
     def __init__(self, export_path: Path | None = None, enabled=None):
         self.export_path = Path(export_path) if export_path else DEFAULT_EXPORT_FILE
@@ -155,6 +171,7 @@ class TierListProvider:
                     (float(e["effect_pp"]) for e in every
                      if isinstance(e.get("effect_pp"), (int, float))
                      and e.get("level") != "borrowed"), reverse=True)
+                _place_borrowed(every, effects[champ])
                 for entry in every:
                     entry.pop("rank_all", None)
                     aid = entry.pop("augment_id")

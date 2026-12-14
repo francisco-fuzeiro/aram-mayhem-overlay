@@ -94,9 +94,27 @@ def test_offer_moves_by_position_and_never_leaks_the_effect(tiers):
     assert "effect_pp" not in t
 
 
-def test_borrowed_stays_e_and_block_is_e(tiers):
+def test_borrowed_tier_follows_its_effect_in_the_champion_list():
+    from backend.tierdb.runtime import _place_borrowed
+    effects = [10.0 - i * 0.2 for i in range(40)]
+    rows = [{"level": "borrowed", "tier": "E", "effect_pp": 1.0},
+            {"level": "borrowed", "tier": "E", "effect_pp": None},
+            {"level": "champion", "tier": "S", "effect_pp": 9.0}]
+    _place_borrowed(rows, effects)
+    assert rows[0]["tier"] == "E"          # below every measured augment
+    assert rows[1]["tier"] == "E"          # no effect -> unchanged
+    assert rows[2]["tier"] == "S"          # champion rows untouched
+    rows = [{"level": "borrowed", "tier": "E", "effect_pp": 7.1}]
+    _place_borrowed(rows, effects)
+    assert rows[0]["estimated_rank"] == 16 and rows[0]["tier"] == "B"
+
+
+def test_borrowed_is_capped_at_a_and_block_is_e(tiers):
+    # Owner 14/12: no games on the champion -> class/global effect placed in
+    # the champion's list, never above A (it was a blanket E before).
     out = server._augment_tier_payload("ahri", ["900"], adjust=_adjuster({"build": (1.0, "x")}))
-    assert out["augment_tiers"]["900"]["adjusted_tier"] == "E"
+    t = out["augment_tiers"]["900"]
+    assert t["tier"] == "A" and t["adjusted_tier"] == "A" and t["level"] == "borrowed"
     out = server._augment_tier_payload("ahri", ["101"], adjust=_adjuster({}, block="needs mana"))
     t = out["augment_tiers"]["101"]
     assert t["adjusted_tier"] == "E" and t["adjust_reason"] == "needs mana"
