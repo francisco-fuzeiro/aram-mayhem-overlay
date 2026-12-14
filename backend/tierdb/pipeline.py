@@ -281,9 +281,14 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
     if types is None:
         types = {iid: tags for iid, (_, tags) in store.item_info(patch).items()}
     references, demands = {}, {}
+    from backend.tierdb.item_tiers import damage_kind_from_tags
+
+    def kind(iid):
+        return damage_kind_from_tags(types.get(iid, ()))
     for champion, d in data.items():
         ref = reference_build(champion, d["cores"], rows, config=config,
-                              conflicts=inputs.conflicts, canonical=inputs.canonical)
+                              conflicts=inputs.conflicts, canonical=inputs.canonical,
+                              damage_kind=kind)
         core = [i for i, src in zip(ref.items, ref.sources) if src == "core"]
         ap_core = sum("SpellDamage" in types.get(i, ()) for i in core) >= 2
         required = {} if ap_core else required_stats(
@@ -292,7 +297,7 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
         if required:  # AP cores (e.g. AP Trundle) never get a forced AS item
             ref = reference_build(champion, d["cores"], rows, config=config,
                                   conflicts=inputs.conflicts, canonical=inputs.canonical,
-                                  required=required)
+                                  required=required, damage_kind=kind)
         boots_played = {inputs.canonical(i): n for i, (_w, n) in (d.get("boots") or {}).items()
                         if not inputs.boots_eligible
                         or inputs.canonical(i) in set(inputs.boots_eligible)}

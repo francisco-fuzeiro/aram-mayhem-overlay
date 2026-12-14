@@ -277,3 +277,30 @@ def test_spread_out_champion_still_gets_its_most_played_core():
     # Without enough games, no fallback core: tiers only, as before.
     tiny = [(c, w, 100, p) for c, w, _g, p in cores]
     assert reference_build("kz", tiny, rows).items[0] == "dd"
+
+
+def test_tier_slots_follow_the_core_damage_kind():
+    # Field 14/12 (Nasus): an AP core was followed by AD items from the
+    # overall item ranks. A core item of the other kind is kept (Yasuo buys
+    # Rite of Ruin, an AP-tagged crit item, in most games).
+    from backend.tierdb.item_tiers import ItemTierRow, damage_kind_from_tags, reference_build
+
+    def row(iid, rank):
+        return ItemTierRow(champion_id="na", item_id=iid, kind="final", score=1.0,
+                           score_p20=0.0, score_p80=1.0, rank=rank, tie_group=rank,
+                           tier="A", level="champion", confidence=1.0)
+    tags = {"fire": ["SpellDamage"], "liandry": ["SpellDamage", "Health"],
+            "rylai": ["SpellDamage"], "shojin": ["Damage"], "hunger": ["Damage"],
+            "tank": ["Health"], "rabadon": ["SpellDamage"], "rite": ["SpellDamage"]}
+    kind = lambda i: damage_kind_from_tags(tags.get(i, ()))   # noqa: E731
+    rows = [row(i, n) for n, i in enumerate(
+        ["fire", "liandry", "rylai", "shojin", "hunger", "tank", "rabadon"], start=1)]
+    cores = [(("fire", "liandry", "rylai"), 6000, 10000, 0.3)]
+    ref = reference_build("na", cores, rows, size=5, damage_kind=kind)
+    assert ref.items == ("fire", "liandry", "rylai", "tank", "rabadon")
+    assert reference_build("na", cores, rows, size=5).items[3:] == ("shojin", "hunger")
+    ad_rows = [row(i, n) for n, i in enumerate(["rite", "shojin", "hunger", "rabadon", "tank"], 1)]
+    ref = reference_build("na", [(("rite", "shojin", "hunger"), 6000, 10000, 0.3)], ad_rows,
+                          size=5, damage_kind=kind)
+    assert ref.items == ("rite", "shojin", "hunger", "tank")
+    assert "rabadon" not in ref.items

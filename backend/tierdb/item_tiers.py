@@ -222,6 +222,16 @@ def build_item_tiers(
     return rows
 
 
+def damage_kind_from_tags(tags) -> str | None:
+    """"ap" for SpellDamage without Damage, "ad" for Damage without SpellDamage."""
+    tags = set(tags or ())
+    if "SpellDamage" in tags and "Damage" not in tags:
+        return "ap"
+    if "Damage" in tags and "SpellDamage" not in tags:
+        return "ad"
+    return None
+
+
 def reference_build(
     champion: str,
     cores: list,
@@ -232,6 +242,7 @@ def reference_build(
     conflicts: Callable[[str, str], bool] | None = None,
     canonical: Callable[[str], str] | None = None,
     required: dict[str, set[str]] | None = None,
+    damage_kind: Callable[[str], str | None] | None = None,
 ) -> ReferenceBuild:
     """Slots 1-3 from the best measured core (order kept), 4-6 from item tiers.
 
@@ -239,6 +250,12 @@ def reference_build(
     in most games (field test 23/11: a Master Yi build with no attack speed).
     If none of the six gives such a stat, the last tier slot is replaced by the
     best-ranked item that does (source "stat"); core slots are never touched.
+
+    `damage_kind(item) -> "ap" | "ad" | None`: field 14/12 (Nasus: an AP core
+    of Blackfire/Liandry/Rylai, then Shojin/Endless Hunger/Trinity from the
+    overall item ranks): when two or more core items share a damage kind, the
+    tier and stat slots skip items of the other kind. Core items are kept
+    (Rite of Ruin is the most bought Yasuo item: 850k games, 64%).
     """
     canonical = canonical or (lambda x: x)
     conflicts = conflicts or (lambda a, b: False)
@@ -267,10 +284,19 @@ def reference_build(
         if len(items) < size and fits(iid):
             items.append(iid)
             sources.append("core")
+    kinds = [damage_kind(i) for i in items] if damage_kind else []
+    style = ("ap" if kinds.count("ap") >= 2 and kinds.count("ap") > kinds.count("ad")
+             else "ad" if kinds.count("ad") >= 2 and kinds.count("ad") > kinds.count("ap")
+             else None)
+    other = {"ap": "ad", "ad": "ap"}.get(style)
+
+    def off_style(iid):
+        return other is not None and damage_kind(iid) == other
+
     for row in finals:
         if len(items) >= size:
             break
-        if fits(row.item_id):
+        if fits(row.item_id) and not off_style(row.item_id):
             items.append(row.item_id)
             sources.append("tier")
     for stat, givers in sorted((required or {}).items()):
@@ -279,7 +305,7 @@ def reference_build(
         slot = len(sources) - 1 - sources[::-1].index("tier")
         rest = items[:slot] + items[slot + 1:]
         pick = next((r.item_id for r in finals if r.item_id in givers
-                     and r.item_id not in rest
+                     and r.item_id not in rest and not off_style(r.item_id)
                      and not any(conflicts(r.item_id, o) for o in rest)), None)
         if pick is not None:
             items[slot], sources[slot] = pick, "stat"

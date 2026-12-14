@@ -1528,3 +1528,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Field (test match, code d2522e3): the offers at 13:27 and 13:44 were never read. The gap colour test passed on single frames only; the next tick fell back to the three-card path, which wiped the partial four-card reads (`_four_last`/`_four_offer`), and the fallback streak restarted at 0, so two agreeing reads never happened. `ScreenWatcher._four_sticky`: once an offer is seen as four cards it is read through the four bands (both reads of a tick) until the card cue says absent. Regression test fails without the change.
 - Offers at 13:31 and 13:36 were read (four titles, tiers attached), but the journal cannot say whether the overlay drew them: render acks are de-duplicated per feature across the match. `feature_diagnostics.forget` now resets the offer read/render features each time a scan window opens.
 - Tests: Python 2514 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Reference build slots 4-6 follow the core damage kind (PR #110)
+
+- Owner report "Rite of Ruin on Yasuo is an AP item": not a bug. It is the most bought Yasuo item in the AramHex data (16.24: 850,747 games, 63.7% held-item WR; Infinity Edge 566,459 games, 58.2%) and sits in the measured core. Augment rules did not add it.
+- The check found a real mix-up elsewhere: slots 4-6 come from the overall item ranks, which blend build styles (Nasus: Blackfire/Liandry/Rylai core, then Shojin/Endless Hunger/Trinity). `reference_build(damage_kind=...)` + `damage_kind_from_tags` (SpellDamage vs Damage tags): with 2+ core items of one kind, tier and stat slots skip items of the other kind; core items are kept. Local run 11: 10 references changed (akali, ashe, ezreal, nasus, sylas, trundle, udyr, vladimir, volibear, warwick); gold agreement unchanged at 158/179. Previous export kept as tierlist.before-style.json.
+- Tests: Python 2516 passed, the same 7 local failures; JS 112/112.
