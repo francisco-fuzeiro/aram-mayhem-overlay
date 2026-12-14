@@ -1488,3 +1488,11 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - HUD 20% smaller (`HUD_SCALE` 0.8, tag width 0.235 h), Buy next capsule below the top score bar (0.095 h), drawer below the top-right score strip (82 px at 1080p).
 - Tier data check (16.24 export): Ethereal Weapon is E (#53 gold) on Ryze, OP #1 gold on Teemo and Katarina; Thread the Needle is C on Katarina; 90 of 328 Mayhem augments have no tier row.
 - Tests: JS 112/112; Python 2488 passed, the same 7 local failures as before. Native: NOT TESTED.
+
+## 2026-12-14 — Owner-approved proposals 1-3 and four-card detection (PR #110)
+
+- Proposal 3 (b6733eb): against a team with magic or physical pressure >= 0.75 the first planned resistance item moves to the first open slot after slot 1 (`_defence_first`); Fiora vs full AP now plans Spirit Visage second.
+- Proposal 1 (54b24b4): `LEVEL_CAP["borrowed"]` is A (was E). At load, an augment with no games on the champion is placed by its class/global effect in the champion's own list (`_place_borrowed`), so its tier follows that position, at most A; its rank stays after the champion rows. Synergy blocks still show E. Labels: "Few data on X" / "class/global estimate".
+- Proposal 2 (ad0574a): `data/augments/affinities.json` (champion x stat groups, augment -> stats) and `backend/engine/augment_affinity.py`. An affinity raises the shown tier to one step above the list tier at any data level, never lowers it, never beats a block (`tierdb.affinity ok/raised|signal_only`). Starting lists are the owner's examples; the research catalogue replaces them.
+- Four cards (logs 13/12): verified counts 4, 3, 2, 3, 2 over one offer and nothing after a reroll, because the whole four-card tuple had to read identically twice. Each card is now verified on its own (`_merge_four`): two agreeing reads accept a card, an unreadable read never erases it, a rerolled card replaces the old one after two agreeing reads. At 23:51 a four-card offer missed the gap colour test and the three bands read nothing for five minutes: after 3 such ticks the four bands are read once (`_four_titles_fallback`). `augment.four_slot_unread` reports which card (1-4) is still unread.
+- Tests: JS 112/112; Python 2497 passed, the same 7 local failures. Native: NOT TESTED.

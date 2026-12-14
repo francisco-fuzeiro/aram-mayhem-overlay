@@ -172,3 +172,38 @@ def test_shop_step_reports_a_moved_shop_and_clears_it_on_close():
     asyncio.run(_shop_step(state, False))
     assert asyncio.run(_shop_step(state, False)) is True
     assert state.shop_open is False and state.shop_rect is None
+
+
+def _merge(watcher, *rows):
+    for row in rows:
+        watcher._merge_four(tuple((r, r.upper(), 90) if r else None for r in row))
+    return [m[0] if m else None for m in watcher.four_offer]
+
+
+def test_flaky_fourth_card_is_kept_and_a_reroll_replaces_one_card():
+    # Field 14/12: counts 4, 3, 2, 3, 2 on one offer; after a reroll the
+    # whole offer had to read identically twice, so nothing was recognised.
+    watcher = screen_ocr.ScreenWatcher(sleep_fn=lambda _s: None)
+    assert _merge(watcher, ["a", "b", "c", None], ["a", "b", "c", None],
+                  ["a", None, "c", "d"]) == ["a", "b", "c", None]
+    assert _merge(watcher, ["a", None, None, "d"]) == ["a", "b", "c", "d"]
+    assert _merge(watcher, [None, None, None, None]) == ["a", "b", "c", "d"]
+    # Rerolled third card: one read is not enough, two agreeing reads are.
+    assert _merge(watcher, ["a", "b", "x", "d"]) == ["a", "b", "c", "d"]
+    assert _merge(watcher, ["a", None, "x", "d"]) == ["a", "b", "x", "d"]
+
+
+def test_unidentified_three_band_ticks_fall_back_to_the_four_bands(monkeypatch):
+    # Field 14/12 (23:51): the gap colour test missed a four-card offer and the
+    # three bands read nothing for five minutes.
+    watcher = screen_ocr.ScreenWatcher(sleep_fn=lambda _s: None)
+    reads = [("a", "A", 90), None, ("c", "C", 90), None]
+    monkeypatch.setattr(watcher, "_read_four_titles", lambda *_a: tuple(reads))
+    assert watcher._four_titles_fallback(None, RECT, 2544, 1353, {}) is False
+    for _ in range(screen_ocr.FOUR_FALLBACK_TICKS):
+        watcher._set_scan_stage("titles_unidentified")
+    assert watcher._four_titles_fallback(None, RECT, 2544, 1353, {}) is True
+    reads[2] = None
+    assert watcher._four_titles_fallback(None, RECT, 2544, 1353, {}) is False
+    watcher._set_scan_stage("titles_detected")
+    assert watcher._unidentified_streak == 0

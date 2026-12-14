@@ -95,6 +95,10 @@ TRANSIENT_CAPTURE_REASONS = frozenset(("invalid_frame", "backend_unavailable"))
 _logged_resolution = False
 
 
+# Ticks with cards but no identified title before the four bands are tried.
+FOUR_FALLBACK_TICKS = 3
+
+
 def get_augment_region(screen_width: int, screen_height: int) -> tuple[float, float, float, float]:
     """Return the augment screen region adjusted for aspect ratio."""
     # Check config override first
@@ -226,6 +230,7 @@ class ScreenWatcher:
         # the whole game. Separate two-read state for that layout only.
         self._four_last: tuple | None = None
         self._four_offer: tuple | None = None
+        self._unidentified_streak = 0
 
     @property
     def last_scan_stage(self) -> str:
@@ -243,6 +248,10 @@ class ScreenWatcher:
         if stage not in SCAN_STAGES:
             stage = "not_scanned"
         self._last_scan_stage = stage
+        # Field 14/12: consecutive ticks with cards but no identified title.
+        self._unidentified_streak = (self._unidentified_streak + 1
+                                     if stage in ("titles_unidentified", "titles_verifying")
+                                     else 0)
         if self._emit_diagnostics:
             events.transition("ocr_scan_stage", stage=stage)
             self._emit_tick(stage)
@@ -469,12 +478,14 @@ class ScreenWatcher:
                     augment_names) -> tuple[str, None]:
         """Two identical reads (second one a fresh capture) verify a 4-card
         offer. The three-slot pipeline stays closed (transition) meanwhile."""
-        def key(reads):
-            return None if reads is None else tuple(r[0] if r else None for r in reads)
+        def news(reads):
+            last = self._four_last or (None,) * 4
+            return any(r is not None and (last[i] is None or last[i][0] != r[0])
+                       for i, r in enumerate(reads))
 
         reads = self._read_four_titles(img, game.rect, width, height, augment_names)
-        if reads is not None and key(reads) != key(self._four_last):
-            self._four_last = reads
+        if reads is not None and news(reads):
+            self._merge_four(reads)
             try:
                 self._sleep(BURST_SECOND_READ_DELAY_S)
             except (OSError, RuntimeError):
@@ -487,13 +498,41 @@ class ScreenWatcher:
                         second.image, game.rect, width, height, augment_names)
                 else:
                     reads = None
-        if reads is not None and key(reads) == key(self._four_last) and any(reads):
-            self._four_offer = reads
-        else:
-            self._four_last = reads
+        if reads is not None:
+            self._merge_four(reads)
         return self._layout_abstain("four_unsupported", stage=(
             "four_titles_detected" if self._four_offer is not None
-            and key(self._four_offer) == key(reads) else "four_titles_verifying"))
+            and any(self._four_offer) else "four_titles_verifying"))
+
+    def _four_titles_fallback(self, img, client_rect, width, height, augment_names) -> bool:
+        """Field 14/12 (level 3, 23:51): a four-card offer missed the gap colour
+        test and was read through the three bands for five minutes without a
+        single title. After a few such ticks, the four bands are read once;
+        two or more named cards there mean the layout is four cards."""
+        if self._unidentified_streak < FOUR_FALLBACK_TICKS:
+            return False
+        reads = self._read_four_titles(img, client_rect, width, height, augment_names)
+        return reads is not None and sum(1 for r in reads if r is not None) >= 2
+
+    def _merge_four(self, reads) -> None:
+        """Field 14/12 (four-card matches: verified counts 4, 3, 2, 3, 2 over
+        one offer; after a reroll nothing was recognised): verify each card on
+        its own. A card is accepted when two consecutive reads of that slot
+        agree; an unreadable read (None) never erases an accepted card, and a
+        rerolled card replaces the old one after two agreeing reads."""
+        last = list(self._four_last or (None,) * 4)
+        accepted = list(self._four_offer or (None,) * 4)
+        for i, read in enumerate(reads):
+            if read is None:
+                continue
+            if last[i] is not None and last[i][0] == read[0]:
+                for j, other in enumerate(accepted):
+                    if j != i and other is not None and other[0] == read[0]:
+                        accepted[j] = None   # the same card cannot sit twice
+                accepted[i] = read
+            last[i] = read
+        self._four_last = tuple(last)
+        self._four_offer = tuple(accepted) if any(accepted) else self._four_offer
 
     def _has_three_titles(self) -> bool:
         current = self._temporal.snapshot()
@@ -610,7 +649,9 @@ class ScreenWatcher:
             # the three verified titles and the pick was lost. While this
             # offer holds verified three-card titles, it is not four cards.
             if (self._emit_diagnostics and not self._has_three_titles()
-                    and self._four_cards(img, game.rect, width, height)):
+                    and (self._four_cards(img, game.rect, width, height)
+                         or self._four_titles_fallback(img, game.rect, width, height,
+                                                       augment_names))):
                 # Field 24/11: a four-card offer read through three-card bands
                 # mixes two titles per crop. Its own four bands are read here.
                 return self._check_four(img, capture, game, monitor_index,

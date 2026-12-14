@@ -3618,6 +3618,12 @@ async def _poll_tick_once(state: GameState, deps: SimpleNamespace, now: float) -
                                     feature_diagnostics.record(
                                         "augment.four_cards", "ok", "verified",
                                         sum(1 for i in ids4 if i))
+                                    # Field 14/12 ("the 4th card keeps loading"):
+                                    # which card (1-4) is still unread.
+                                    if None in ids4:
+                                        feature_diagnostics.record(
+                                            "augment.four_slot_unread", "skipped",
+                                            "slot_unread", ids4.index(None) + 1)
                                 state.four_offer = ids4
                         if (action == "detected" and detected
                                 and state._prior_due_triple is not None):
