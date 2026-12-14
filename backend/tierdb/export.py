@@ -17,8 +17,9 @@ EXPORT_SCHEMA_VERSION = 1
 # older rules on its own (3: champion pool + popular floor + kit synergies, 25/11;
 # 4: augments with < 100 games on the champion are borrowed, 30/11;
 # 5: style builds by share, quest cap, Tear measured by the cores, 30/11;
-# 6: popularity term, damage-kind filter, owner item exclusions, 14/12).
-BUILD_VERSION = 6
+# 6: popularity term, damage-kind filter, owner item exclusions, 14/12;
+# 7: purchase-share order for in-match choices, AP boots rule, 14/12).
+BUILD_VERSION = 7
 FORBIDDEN_KEYS = frozenset({
     "wins", "games", "n", "n_eff", "win_rate", "winrate", "wr", "score",
     "score_p20", "score_p80", "lift", "delta", "components",
@@ -94,6 +95,18 @@ def export_run(store: TierStore, run_id: int, path: Path | str) -> dict:
                 ORDER BY champion_id, augment_id, n DESC""", snapshot_ids):
         if champion in items:
             items[champion]["fate"].setdefault(aug, []).append(iid)
+    # Owner 14/12: in-match choices (adaptation, "next item" options) follow
+    # what players buy, like the reference (30/11). Order only, no counts:
+    # finished items of the champion, most bought first.
+    finals_of = {c: {r[0] for r in e["final"]} for c, e in items.items()}
+    for champion, iid in con.execute(
+            f"""SELECT champion_id, item_id FROM item_observation
+                WHERE scope='champ_item' AND snapshot_id IN ({marks})
+                ORDER BY champion_id, n DESC, item_id""", snapshot_ids):
+        if champion in items and iid in finals_of[champion]:
+            order = items[champion].setdefault("by_share", [])
+            if iid not in order:
+                order.append(iid)
     doc = {
         "schema_version": EXPORT_SCHEMA_VERSION,
         "build_version": BUILD_VERSION,

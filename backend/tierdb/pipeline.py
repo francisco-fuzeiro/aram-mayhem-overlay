@@ -343,8 +343,9 @@ def _build_items(store, patch, snap_id, roles, inputs: ItemInputs, config: ItemT
             # Owner decision 23/11: the default boots are the ones most played on
             # the champion (Yi: Berserker's); the enemy team may change them live.
             import dataclasses
-            ref = dataclasses.replace(ref, boots=max(sorted(boots_played),
-                                                     key=lambda i: boots_played[i]))
+            from backend.tierdb.item_tiers import default_boots
+            ref = dataclasses.replace(ref, boots=default_boots(
+                boots_played, list(ref.items), roles.get(champion, ""), kind))
         references[champion] = ref
         top = [r.item_id for r in sorted(
             (r for r in rows if r.champion_id == champion and r.kind == "final"

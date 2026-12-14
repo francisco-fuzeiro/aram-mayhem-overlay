@@ -1549,3 +1549,12 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - The coordinator's OP.GG check (14/12) found only 45% of our build items in the OP.GG top 6 (66% on 30/11). Cause confirmed: 5bb4ab2 (owner-approved changes 2-6 of 30/11: style by purchase share, slots 4-6 by share, Tear by cores, quest cap) lived only on feat/tierdb-items-builds-anvils and never reached this branch. Cherry-picked (8b6b912), conflicts resolved with the damage-kind filter, owner exclusions, popularity term and augment pulls; BUILD_VERSION 6.
 - Local run 15, measured against the OP.GG 16.24 top 6 for the 50 most played champions (measure only, no OP.GG data in the product): 141/300 (47%) -> 181/300 (60%); first-choice boots 36/50 unchanged. Endless Hunger in references 20 -> 5, Rite of Ruin 3 -> 1 (Yone). Remaining gap is mostly CN purchase majorities: AP Ashe (Malignance 71% of CN games), AP Miss Fortune (Blackfire 76%), AP Kai'Sa, AP Ezreal, AP Maokai/Trundle.
 - Tests: Python 2526 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Mage boots, Endless Hunger in the match, Tear check
+
+- Boots (`item_tiers.default_boots`): an AP build on a non-support defaults to Sorcerer's Shoes when it is played on the champion; Gluttonous Greaves is never the default (CN favourite). Enemy CC / physical rules still swap live. OP.GG first-boots match 36 -> 38 of 50 (Ryze, Lillia now Sorcerer's; Lucian Berserker's, Graves/Hecarim Mercury's, Zed Ionian).
+- In-match choices follow purchase share: the export carries `by_share` (order only, no counts); adaptation strength, the follow-owned ranking and the first "next item" option use it ("most bought option left"). The tier rank's win-rate term lifted late items such as Endless Hunger.
+- The "more vamp for your sustain" swap only uses vamp items in the champion's top 10 by share: Endless Hunger no longer replaces Collector on Darius or Hollow Radiance on Dr. Mundo before the match.
+- Endless Hunger over the 50 OP.GG champions: references 5 (Yi, Corki, Hecarim, Zed, Lee Sin: 13-70% of CN games), adapted +Sett (17%), first "next item" option 4 (Graves, Gangplank, Jayce, Jarvan). Was 20 references on 13/12.
+- Tear: the CN data barely buys it (Manamune on Smolder 1%, Corki 2%, Ezreal 7%); references keep Manamune on Varus, Jayce, Hecarim and Archangel's on Ryze. No change; owner decision pending.
+- BUILD_VERSION 7. Tests: Python 2530 passed, same 7 local failures; JS 116/116.

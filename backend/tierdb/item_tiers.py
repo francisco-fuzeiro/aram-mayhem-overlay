@@ -352,6 +352,28 @@ def reference_build(
 
 # --- Style builds (owner 30/11, OP.GG review changes 2, 3 and 5) -------------
 
+GLUTTONOUS_GREAVES = "3008"
+SORCERERS_SHOES = "3020"
+
+
+def default_boots(played: dict, reference: list, role: str, kind_of) -> str | None:
+    """Owner 14/12: the champion's default boots, before the enemy rules.
+
+    The most played boots, except: Gluttonous Greaves is never the default
+    (CN favourite, rarely first elsewhere), and an AP build on a non-support
+    takes Sorcerer's Shoes when they are played on the champion. Mercury's /
+    Steelcaps still replace them live on heavy CC or physical damage.
+    """
+    if not played:
+        return None
+    order = sorted(played, key=lambda i: (-played[i], i))
+    ap = sum(kind_of(i) == "ap" for i in reference) >= 3
+    if ap and (role or "").lower() != "support" and SORCERERS_SHOES in played:
+        return SORCERERS_SHOES
+    rest = [i for i in order if i != GLUTTONOUS_GREAVES]
+    return rest[0] if rest else order[0]
+
+
 STYLES = ("ap", "ad", "tank")
 # Bought in answer to the enemy team, so their win rate and share describe the
 # match, not the champion: never in the measured build, only via the

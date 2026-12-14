@@ -233,6 +233,7 @@ class TierListProvider:
                     "styles": {k: {"share": v.get("share"), "items": list(v.get("items") or [])}
                                for k, v in (entry.get("styles") or {}).items()},
                     "default_style": entry.get("default_style"),
+                    "by_share": list(entry.get("by_share") or []),
                 }
         except (OSError, ValueError, KeyError, TypeError) as exc:
             logger.warning("Invalid tier list export %s: %s", self.export_path, exc)

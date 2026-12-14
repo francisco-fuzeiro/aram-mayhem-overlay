@@ -1,0 +1,34 @@
+"""Owner 14/12: default boots by damage kind, in-match choices by purchase share."""
+from types import SimpleNamespace
+
+from backend.api import server
+from backend.tierdb.item_tiers import GLUTTONOUS_GREAVES, SORCERERS_SHOES, default_boots
+
+KIND = {"ap1": "ap", "ap2": "ap", "ap3": "ap", "ad1": "ad"}.get
+
+
+def test_ap_build_on_a_mage_defaults_to_sorcerers_shoes():
+    played = {GLUTTONOUS_GREAVES: 260, SORCERERS_SHOES: 130, "3111": 90}
+    assert default_boots(played, ["ap1", "ap2", "ap3", "x"], "mage", KIND) == SORCERERS_SHOES
+
+
+def test_support_with_ap_build_keeps_its_most_played_boots():
+    played = {"3158": 400, SORCERERS_SHOES: 70}
+    assert default_boots(played, ["ap1", "ap2", "ap3"], "support", KIND) == "3158"
+
+
+def test_gluttonous_greaves_is_never_the_default():
+    played = {GLUTTONOUS_GREAVES: 210, "3006": 200, "3111": 50}
+    assert default_boots(played, ["ad1"], "marksman", KIND) == "3006"
+    assert default_boots({GLUTTONOUS_GREAVES: 10}, [], "marksman", KIND) == GLUTTONOUS_GREAVES
+
+
+def test_vamp_reason_only_for_items_bought_on_the_champion():
+    item = SimpleNamespace(id="eh", name="Endless Hunger", properties=frozenset({"omnivamp"}),
+                           stats=None)
+    _, reason = server._item_context(item, None, {}, {}, set(), own_sustain=1.0,
+                                     common={"other"})
+    assert reason != "more vamp for your sustain"
+    _, reason = server._item_context(item, None, {}, {}, set(), own_sustain=1.0,
+                                     common={"eh"})
+    assert reason == "more vamp for your sustain"

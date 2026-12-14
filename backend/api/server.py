@@ -973,7 +973,8 @@ _AUGMENT_TO_ANVIL = {"ap": "ap", "ad": "ad", "attack_speed": "as", "hp": "hp",
 
 
 def _item_context(item, champion, enemy: dict, allies: dict, fate: set,
-                  own_sustain: float = 0.0, vamp_covered: bool = False):
+                  own_sustain: float = 0.0, vamp_covered: bool = False,
+                  common: set | None = None):
     """Bounded 0-3 match bonus for an item and the first reason (heuristic,
     except Weapon of Fate picks which AramHex measures)."""
     props = getattr(item, "properties", frozenset()) or frozenset()
@@ -987,7 +988,10 @@ def _item_context(item, champion, enemy: dict, allies: dict, fate: set,
     from backend.engine.situational_items import HEAL_AMP_ITEMS, _norm
     amp = (stats is not None and float(stats.heal_power or 0) > 0) or (
         item is not None and _norm(getattr(item, "name", "")) in HEAL_AMP_ITEMS)
-    if own_sustain >= 0.4 and not vamp_covered and props & {"lifesteal", "omnivamp"}:
+    if (own_sustain >= 0.4 and not vamp_covered and props & {"lifesteal", "omnivamp"}
+            and (common is None or getattr(item, "id", None) in common)):
+        # Owner 14/12: only vamp items players buy on the champion (top 10 by
+        # share); Endless Hunger replaced Collector on Darius before the match.
         # Owner 24/11: more vamp for champions that heal. Field 25/11 (Rengar,
         # Kha'Zix): when the measured build already has vamp (Endless Hunger)
         # the axis is covered; more vamp replaced Collector/lethality items.
@@ -1104,6 +1108,14 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
     finals = data.get("final") or {}
     strength = {iid: strength_from_rank(e.get("rank"), e.get("rank_total"))
                 for iid, e in finals.items()}
+    by_share = [i for i in data.get("by_share") or [] if i in finals]
+    if by_share:
+        # Owner 14/12: in the match, "stronger" means more bought on the
+        # champion (as the reference, 30/11); the tier rank carries a win-rate
+        # term that lifts late items such as Endless Hunger.
+        strength = {iid: strength_from_rank(by_share.index(iid) + 1, len(by_share))
+                    if iid in by_share else 0.0 for iid in finals}
+    common = set(by_share[:10]) if by_share else None
     groups = getattr(sd, "exclusive_item_groups", {}) or {}
 
     def conflicts(a, b):
@@ -1131,7 +1143,7 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
 
     def context(iid):
         return _item_context(sd.get_item(iid), champion, enemy, allies, fate, own_sustain,
-                             vamp_covered)
+                             vamp_covered, common=common)
 
     canonical = getattr(sd, "canonical_item_id", lambda x: str(x))
     owned = {canonical(i) for i in (owned_ids or [])}
@@ -1159,7 +1171,8 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
         cid = canonical(i)
         if cid not in owned_order:
             owned_order.append(cid)
-    ranked = sorted(finals, key=lambda i: (finals[i].get("rank") or 10**6, i))
+    ranked = by_share + sorted((i for i in finals if i not in by_share),
+                               key=lambda i: (finals[i].get("rank") or 10**6, i))
     plan, follows = follow_owned(
         list(adapted.items), owned_order, get_item=sd.get_item, ranked=ranked,
         conflicts=conflicts, size=len(adapted.items) or 6,
@@ -1189,7 +1202,7 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
         champion, chosen, owned_ids, plan, enemy, enemy_states, follows, conflicts, sd)
     payload["alternatives"] = _next_item_alternatives(
         plan, owned, finals, strength, context, conflicts, enemy, follows, sd, name,
-        situational=situational)
+        situational=situational, by_share=bool(by_share))
     boots_ids = {str(b) for b in (data.get("boots") or {})}
     boots_id, boots_reason = _context_boots(data.get("boots_reference"), boots_ids, enemy)
     if boots_id:
@@ -1307,7 +1320,7 @@ ANTI_TANK_ITEMS = ("Blade of The Ruined King", "Liandry's Torment", "Lord Domini
 
 def _next_item_alternatives(plan, owned, finals, strength, context, conflicts,
                             enemy, follows, sd, name, limit: int = 3,
-                            situational=None) -> list[dict]:
+                            situational=None, by_share: bool = False) -> list[dict]:
     """Owner 24/11: ALWAYS three options beside the plan (also in the
     pre-build): the strongest item left, then alternatives with ONE item per
     reason (anti-heal, anti-tank, anti-burst, spell shield, resistances...).
@@ -1351,7 +1364,10 @@ def _next_item_alternatives(plan, owned, finals, strength, context, conflicts,
                     key=lambda i: (-strength.get(i, 0.0), i))
     if ranked:
         rank = (finals.get(ranked[0]) or {}).get("rank")
-        add(ranked[0], f"strongest option left (#{rank})" if rank else "strongest option left")
+        if by_share:
+            add(ranked[0], "most bought option left")
+        else:
+            add(ranked[0], f"strongest option left (#{rank})" if rank else "strongest option left")
     for s in situational or []:
         if s.get("id"):
             add(s["id"], s.get("reason"),
