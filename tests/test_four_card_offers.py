@@ -26,7 +26,7 @@ def test_four_bands_sit_between_the_three_card_positions():
     assert list(four) == list(FOUR_SLOTS)
     centres = [x + w / 2 for x, _y, w, _h in four.values()]
     # Measured on the owner's 2546x1385 screenshots: ~580, 1040, 1502, 1964.
-    assert [round(c) for c in centres] == [587, 1044, 1500, 1958]
+    assert [round(c) for c in centres] == [580, 1041, 1503, 1964]
     assert all(v[1:] == three["centre"][1:] for v in four.values())
     assert four_title_bands((0, 0, 500, 300)) is None
 
