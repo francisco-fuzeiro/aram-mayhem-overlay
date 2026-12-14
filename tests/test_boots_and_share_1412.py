@@ -53,3 +53,18 @@ def test_item_rule_makes_steel_your_heart_op_on_heartsteel_builds():
     _apply_item_rules(aug, items, rule)
     assert aug[("sett", "1152")] == {"tier": "OP", "data_tier": "B", "owner_pick": True}
     assert aug[("ashe", "1152")] == {"tier": "C"}
+
+
+def test_item_upgrade_floor_keeps_better_tiers_and_creates_missing_entries():
+    from backend.tierdb.runtime import _apply_item_rules
+    aug = {("sett", "1336"): {"tier": "C"}, ("lucian", "1336"): {"tier": "S"}}
+    items = {"sett": {"reference": ["3031", "3084"], "styles": {}},
+             "lucian": {"reference": ["3031"], "styles": {}},
+             "ashe": {"reference": ["3118"], "styles": {}}}
+    rules = [{"augment_id": "1336", "item_id": "3031", "tier": "A", "floor": True},
+             {"augment_id": "7010", "item_id": "3084", "tier": "A", "floor": True,
+              "rarity": "gold"}]
+    _apply_item_rules(aug, items, rules)
+    assert aug[("sett", "1336")]["tier"] == "A" and aug[("sett", "1336")]["owner_pick"]
+    assert aug[("lucian", "1336")] == {"tier": "S"}
+    assert aug[("sett", "7010")]["tier"] == "A" and ("ashe", "7010") not in aug

@@ -163,16 +163,33 @@ def _apply_item_rules(augments: dict, items: dict, rules: list[dict]) -> None:
     """Owner 14/12 (Steel Your Heart on Heartsteel champions is OP): the
     owner's tier for an augment when its item is in the champion's measured
     build (reference or any style build)."""
+    from backend.tierdb.augment_tiers import TIER_ORDER
+
+    def built(champ, iid):
+        it = items.get(champ) or {}
+        return iid in it.get("reference", []) or any(
+            iid in s.get("items", []) for s in (it.get("styles") or {}).values())
+
     for rule in rules:
-        aid, iid = str(rule["augment_id"]), str(rule["item_id"])
+        aid, iid, tier = str(rule["augment_id"]), str(rule["item_id"]), rule["tier"]
+        # floor: "at least this tier" (owner 14/12, item upgrades at least A);
+        # without data the augment gets the floor where the item is built.
+        floor = bool(rule.get("floor"))
         for (champ, a), e in augments.items():
-            if a != aid or e.get("owner_pick"):
+            if a != aid or e.get("owner_pick") or not built(champ, iid):
                 continue
-            it = items.get(champ) or {}
-            built = iid in it.get("reference", []) or any(
-                iid in s.get("items", []) for s in (it.get("styles") or {}).values())
-            if built:
-                e["data_tier"], e["tier"], e["owner_pick"] = e.get("tier"), rule["tier"], True
+            current = e.get("tier")
+            if floor and current in TIER_ORDER and TIER_ORDER.index(current) <= TIER_ORDER.index(tier):
+                continue
+            e["data_tier"], e["tier"], e["owner_pick"] = current, tier, True
+        if floor and rule.get("rarity"):
+            for champ in items:
+                if (champ, aid) not in augments and built(champ, iid):
+                    augments[(champ, aid)] = {
+                        "rank": None, "tie_group": None, "tier": tier, "level": "owner",
+                        "confidence": "low", "effect_pp": None, "rarity": rule["rarity"],
+                        "rank_scope": "owner", "rank_total": None, "tie_end": None,
+                        "data_tier": None, "owner_pick": True}
 
 
 class TierListProvider:
