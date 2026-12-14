@@ -106,15 +106,15 @@ def test_borrowed_tier_follows_its_effect_in_the_champion_list():
     assert rows[2]["tier"] == "S"          # champion rows untouched
     rows = [{"level": "borrowed", "tier": "E", "effect_pp": 7.1}]
     _place_borrowed(rows, effects)
-    assert rows[0]["estimated_rank"] == 16 and rows[0]["tier"] == "B"
+    assert rows[0]["estimated_rank"] == 16 and rows[0]["tier"] == "C"   # B capped at C
 
 
-def test_borrowed_is_capped_at_a_and_block_is_e(tiers):
+def test_borrowed_is_capped_at_c_and_block_is_e(tiers):
     # Owner 14/12: no games on the champion -> class/global effect placed in
-    # the champion's list, never above A (it was a blanket E before).
+    # the champion's list, never above C (owner 14/12, second pass).
     out = server._augment_tier_payload("ahri", ["900"], adjust=_adjuster({"build": (1.0, "x")}))
     t = out["augment_tiers"]["900"]
-    assert t["tier"] == "A" and t["adjusted_tier"] == "A" and t["level"] == "borrowed"
+    assert t["tier"] == "C" and t["adjusted_tier"] == "C" and t["level"] == "borrowed"
     out = server._augment_tier_payload("ahri", ["101"], adjust=_adjuster({}, block="needs mana"))
     t = out["augment_tiers"]["101"]
     assert t["adjusted_tier"] == "E" and t["adjust_reason"] == "needs mana"
@@ -164,3 +164,11 @@ def test_shipped_owner_overrides_cover_the_owner_cases():
     table = load_owner_overrides()
     assert table[("missfortune", "1092")]["tier"] == "OP"
     assert table[("nidalee", "1113")]["tier"] == "S"
+
+
+def test_affinity_lifts_a_few_data_augment_past_its_cap(tiers):
+    # Owner 14/12: few-data capped at C, a kit affinity may still add one step.
+    adjust = _adjuster({})
+    adjust.affinity = lambda aid: (1, "scales with mana")
+    t = server._augment_tier_payload("ahri", ["900"], adjust=adjust)["augment_tiers"]["900"]
+    assert t["tier"] == "C" and t["adjusted_tier"] == "B"

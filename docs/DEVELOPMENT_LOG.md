@@ -1510,3 +1510,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - `AugmentTierConfig.popularity_pp` 1.0 and `rare_penalty_pp` 3.0: list effect += pp * ln(games / champion median games), log clipped to +-3, the rare weight below the median (`_popularity`). Chosen by the owner after a side-by-side on the owner gold set (good>=A 116 -> 153 of 169, bad<=C 1 -> 5 of 10) and the 16.23 -> 16.24 holdout (top-10 ΔWR +4.88 -> +4.05 pp, rho 0.876 -> 0.745). This overrides the 24/11 decision not to weight popularity.
 - Local rebuild run 10: gold agreement 121 -> 158 of 179; 3756 pairs changed tier on the 50 most played champions; Miss Fortune + Vulnerability data tier S (#19). Previous export kept as tierlist.before-popularity.json.
 - Tests: Python 2502 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Few-data augments capped at C (owner, second pass, PR #110)
+
+- `LEVEL_CAP["borrowed"]` A -> C. Few-data = 0 games of the augment on the champion in ~15M AramHex matches; none of the 150 OP.GG top-3 augments of the 50 most played champions is few-data. They still rank after every measured augment; a kit affinity may lift one a single step past the cap (`_apply_affinity`). A 16.23 -> 16.24 check of the estimate found only 3 pairs that gained games, too few to calibrate.
+- Local export unchanged (the cap applies at load): few-data tiers C 15509, D 1061, E 8.
+- Tests: Python 2509 passed, the same 7 local failures; JS 112/112.

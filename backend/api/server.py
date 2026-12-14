@@ -833,7 +833,9 @@ def _apply_affinity(out: dict, entry: dict, adjust, aid) -> None:
     step, reason = affinity(aid)
     if not step or not reason:
         return
-    target = shift_tier(base, step, entry.get("level"))
+    # A kit affinity may lift a few-data augment one step past its cap (owner 14/12).
+    target = shift_tier(base, step, "champion" if entry.get("level") == "borrowed"
+                        else entry.get("level"))
     current = out.get("adjusted_tier") or base
     if current in TIER_ORDER and TIER_ORDER.index(target) < TIER_ORDER.index(current):
         out["adjusted_tier"], out["adjust"], out["adjust_reason"] = target, 1, reason

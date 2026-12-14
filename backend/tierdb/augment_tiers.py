@@ -31,8 +31,10 @@ LEVELS = ("champion", "role", "global", "curated", "borrowed")
 # from the class/global/curated levels. Owner decision 24/11 (OP.GG check):
 # such augments rank after every augment with champion games. Owner 14/12
 # ("ability augments are among the best on OP.GG but we show E"): their tier
-# comes from the class/global effect placed in the champion's list, at most A.
-LEVEL_CAP = {"champion": "OP", "role": "S", "global": "S", "curated": "A", "borrowed": "A"}
+# comes from the class/global effect placed in the champion's list, at most C
+# (owner 14/12, second pass: 0 games in 15M matches and never in the OP.GG
+# top 3 of the 50 most played champions; a kit affinity may still add one).
+LEVEL_CAP = {"champion": "OP", "role": "S", "global": "S", "curated": "A", "borrowed": "C"}
 LEVEL_CONFIDENCE = {"champion": "high", "role": "medium", "global": "low", "borrowed": "low",
                     "curated": "heuristic"}
 
