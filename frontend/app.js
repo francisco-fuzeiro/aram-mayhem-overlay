@@ -1131,6 +1131,17 @@
         };
     }
 
+    // Field 14/12 ("rerolls do not work"): the only reroll hint needed a
+    // legacy fit score on all three cards and never reached the HUD. Each card
+    // rerolls on its own, so flag the weak ones (C or worse) once every card
+    // on screen has a tier; the best card is never flagged.
+    const REROLL_TIERS = ["C", "D", "E"];
+    function markRerolls(slots) {
+        if (!slots.length || slots.some((s) => !s.id || !s.tier)) return slots;
+        slots.forEach((s) => { s.reroll = !s.best && REROLL_TIERS.includes(s.tier); });
+        return slots;
+    }
+
     function arammetaUrl(championId) {
         const slug = String(championId || "").toLowerCase().replace(/[^a-z0-9]/g, "");
         return slug ? "https://arammeta.com/en/champions/" + slug + "/?ref=mayhem-overlay"
@@ -1268,7 +1279,7 @@
             }
             augmentList.appendChild(row);
         });
-        hudOffer = {count: 4, slots: hudSlots, awaiting_confirm: false};
+        hudOffer = {count: 4, slots: markRerolls(hudSlots), awaiting_confirm: false};
         reportRender("tierdb.offer_render", tierLines,
             data.tiers_enabled === true ? "no_tier_data" : "tiers_off");
         const hint = document.createElement("div");
@@ -1434,7 +1445,7 @@
             augmentList.appendChild(row);
         }
         if (!verifiedAnvilOffer) {
-            hudOffer = {count: 3, slots: hudSlots,
+            hudOffer = {count: 3, slots: verifiedAnvilOffer ? hudSlots : markRerolls(hudSlots),
                 awaiting_confirm: offer.state === "awaiting_confirm"};
             reportRender("tierdb.offer_render", tierLines,
                 data.tiers_enabled === true ? "no_tier_data" : "tiers_off");

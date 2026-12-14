@@ -71,3 +71,12 @@ test("synergy arrows show even when the tier did not move, with the ability icon
     assert.deepEqual(plain(hud.reasonIcon("your W is the core of your kit", model)), {kind: "ability", key: "Sett_W"});
     assert.equal(hud.reasonIcon("needs mana", model), null);
 });
+
+test("Field 14/12: a flagged weak card shows a Reroll chip", () => {
+    const html = hud.tagHtml({slot: "centre", id: "wh", name: "With Haste", tier: "D", base: "D",
+        adjust: 0, best: false, reroll: true}, {champion: {name: "Sett"}});
+    assert.match(html, /reroll-chip">Reroll</);
+    const plain = hud.tagHtml({slot: "left", id: "ew", name: "Ew", tier: "A", base: "A",
+        adjust: 0, best: true}, {champion: {name: "Sett"}});
+    assert.doesNotMatch(plain, /reroll-chip/);
+});

@@ -1788,3 +1788,57 @@ test("Redesign 03/12: HUD model follows the dragged shop and drops a stale match
     h.api.handleMessage({type: "game_ended"});
     assert.equal(h.api.buildHudModel().active, false);
 });
+
+
+test("Field 14/12: after a reroll the in-game HUD shows the new card", () => {
+    const h = harness();
+    const rec = (augment_id, augment_name) => ({
+        augment_id, augment_name, score: 7.0, modelled: true,
+        label: ["Synthetic", "Test"], core_items_names: [], explanation: "",
+    });
+    const initial = gameUpdate();
+    initial.recommendations = [rec("en", "En Passant"), rec("bind", "Ravenous Bind"),
+        rec("kill", "It's Killing Time")];
+    initial.ocr_slots = {left: "en", centre: "bind", right: "kill"};
+    Object.assign(initial, d2VerifiedFields(initial.ocr_slots));
+    h.api.handleMessage(initial);
+    const names = () => JSON.parse(JSON.stringify((h.api.buildHudModel().offer?.slots || []).map((s) => s.name)));
+    assert.deepEqual(names(), ["En Passant", "Ravenous Bind", "It's Killing Time"]);
+    // Reroll: transition, then the verified read, then the update with the ledger.
+    h.api.handleMessage({type: "ocr_result", status: "transition", phase: "verifying",
+        offer_epoch: 7, stale: false});
+    h.api.handleMessage({type: "ocr_result", status: "detected", phase: "detected",
+        offer_epoch: 7, stale: false, detected: [
+            {slot: "left", id: "new", name: "Synthetic Replacement", confidence: 98},
+            {slot: "centre", id: "bind", name: "Ravenous Bind", confidence: 99},
+            {slot: "right", id: "kill", name: "It's Killing Time", confidence: 99}]});
+    const refreshed = gameUpdate();
+    refreshed.recommendations = [rec("new", "Synthetic Replacement"),
+        rec("bind", "Ravenous Bind"), rec("kill", "It's Killing Time")];
+    refreshed.ocr_slots = {left: "new", centre: "bind", right: "kill"};
+    Object.assign(refreshed, d2VerifiedFields(refreshed.ocr_slots));
+    h.api.handleMessage(refreshed);
+    assert.deepEqual(names(), ["Synthetic Replacement", "Ravenous Bind", "It's Killing Time"]);
+});
+
+
+test("Field 14/12: weak cards (C or worse) carry a reroll flag to the HUD, never the best", () => {
+    const h = harness();
+    const tiers = (l, c, r) => ({
+        ew: {tier: l, rank: 5, rank_total: 237, level: "champion", rarity: "kGold", adjust: 0},
+        wh: {tier: c, rank: 106, rank_total: 237, level: "champion", rarity: "kGold", adjust: 0},
+        sh: {tier: r, rank: 57, rank_total: 237, level: "champion", rarity: "kGold", adjust: 0},
+    });
+    const send = (augment_tiers) => h.api.handleMessage({...gameUpdate("Sett"),
+        ...d2VerifiedFields({left: "ew", centre: "wh", right: "sh"}),
+        tiers_enabled: true, augment_tiers, recommendations: []});
+    const flags = () => JSON.parse(JSON.stringify(
+        h.api.buildHudModel().offer.slots.map((s) => s.reroll)));
+    send(tiers("A", "D", "B"));
+    assert.deepEqual(flags(), [false, true, false]);
+    send(tiers("D", "E", "C"));
+    assert.deepEqual(flags(), [true, true, false], "the best weak card stays as the fallback");
+    // A card without a tier: no advice at all (unknown is not weak).
+    send({ew: tiers("A", "D", "B").ew, wh: tiers("A", "D", "B").wh});
+    assert.deepEqual(flags(), [null, null, null]);
+});

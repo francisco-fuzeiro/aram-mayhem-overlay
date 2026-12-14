@@ -151,7 +151,8 @@
               "</div>"
             : "";
         return '<div class="tag-top"><span class="aug-ic">' + icon("augment", slot.id, "", slot.name) + "</span>" +
-            '<div class="tag-name">' + esc(slot.name) + (slot.best ? '<span class="best-chip">Best</span>' : "") + "</div>" +
+            '<div class="tag-name">' + esc(slot.name) + (slot.best ? '<span class="best-chip">Best</span>' : "") +
+            (slot.reroll ? '<span class="reroll-chip">Reroll</span>' : "") + "</div>" +
             tierBlock + "</div>" + rows.join("");
     }
 

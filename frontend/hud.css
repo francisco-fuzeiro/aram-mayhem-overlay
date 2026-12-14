@@ -59,6 +59,9 @@ img { display: block; }
 .best-chip { display: inline-block; margin-left: calc(6 * var(--u)); padding: 0 calc(5 * var(--u));
     border-radius: calc(4 * var(--u)); background: var(--ov-best); color: var(--ov-ink);
     font-size: calc(13 * var(--u)); font-weight: 700; vertical-align: calc(2 * var(--u)); }
+.reroll-chip { display: inline-block; margin-left: calc(6 * var(--u)); padding: 0 calc(5 * var(--u));
+    border-radius: calc(4 * var(--u)); border: 1px solid var(--ov-dim); color: var(--ov-dim);
+    font-size: calc(13 * var(--u)); font-weight: 700; vertical-align: calc(2 * var(--u)); }
 .tag-tier { display: flex; flex-direction: column; align-items: center; gap: calc(3 * var(--u)); }
 .tag-tier .tier { width: calc(54 * var(--u)); height: calc(54 * var(--u)); font-size: calc(33 * var(--u)); }
 .tag-tier .tier.OP { font-size: calc(26 * var(--u)); }
