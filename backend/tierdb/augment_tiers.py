@@ -69,7 +69,9 @@ class AugmentTierConfig:
     # champion median), the log clipped to +-3; augments picked less than the
     # median use rare_penalty_pp. Gold good>=A 116 -> 153 of 169, bad<=C 1 -> 5
     # of 10; holdout 16.23 -> 16.24 top-10 dWR +4.88 -> +4.05 pp.
-    popularity_pp: float = 1.0
+    # Owner 15/12: weight 2 (gold 164 -> 166/179, OP.GG top-8 overlap
+    # 10 -> 15/30, holdout tau 0.609 -> 0.576).
+    popularity_pp: float = 2.0
     rare_penalty_pp: float = 3.0
     # Owner 30/11 (change 6): quests count as "held at game end" only when the
     # match lasted until they paid off, so their measured effect is mostly the

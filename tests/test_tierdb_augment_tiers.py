@@ -199,7 +199,7 @@ def test_popularity_raises_picked_augments_and_sinks_rare_ones():
     rarity = {a: "gold" for _c, a in effect}
     out = _popular_floor("c", ["pop", "mid", "rare"], effect, pairs, rarity, AugmentTierConfig())
     assert out["mid"] == 0.0
-    assert abs(out["pop"] - 1.0 / 25 * np.log(10)) < 1e-9
+    assert abs(out["pop"] - 2.0 / 25 * np.log(10)) < 1e-9
     assert abs(out["rare"] + 3.0 / 25 * np.log(10)) < 1e-9
 
 

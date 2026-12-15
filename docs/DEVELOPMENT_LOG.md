@@ -1,5 +1,10 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Popularity weight 2 in the augment list (owner decision)
+
+- `popularity_pp` 1 -> 2 (owner card 15/12). Measured with the OP cap: owner gold 164 -> 166/179, arammayhem 123 -> 122/180, holdout τ 0.609 -> 0.576, top-5 4.46 -> 4.23 pp; top-8 overlap with OP.GG 10 -> 15/30. OP per champion 6-9.
+- BUILD_VERSION 11 so the desktop rebuilds its export.
+
 ## 2026-12-15 — OP comes from the list, not from context
 
 - Context bonuses (build fit, synergy, affinity, combos) could raise an S augment to OP, giving 6-13 OP per champion (median 8). Now an augment is shown as OP only when its list tier is OP; owner picks keep their tier (`_cap_context_op`, diagnostic `tierdb.op_cap`).
