@@ -2945,13 +2945,12 @@
       "reason": "health package: scales with max Health",
       "confidence": "certo",
       "augments": [
-        "Steel Your Heart",
+        "Quest: Steel Your Heart",
         "Goliath",
         "Tank Engine",
         "Heavy Hitter",
         "Celestial Body",
         "Upgrade Immolate",
-        "Slow Cooker",
         "Circle of Death"
       ]
     },
@@ -2960,29 +2959,34 @@
       "reason": "on-hit package: attacks and on-hit effects",
       "confidence": "certo",
       "augments": [
-        "Twice Thrice",
         "Typhoon",
         "Dual Wield",
         "Firebrand",
         "Light 'Em Up!",
         "Tap Dancer",
         "Deft",
-        "Lightning Strikes",
         "Mystic Punch",
         "Ethereal Weapon"
       ]
     },
     {
       "id": "PK_CRIT",
-      "reason": "crit package: more crit chance or more things that crit",
+      "reason": "crit package: more crit chance or more things that crit (owner 15/12, category CRIT)",
       "confidence": "certo",
       "augments": [
-        "Jeweled Gauntlet",
-        "Vulnerability",
-        "It's Critical",
-        "Upgrade Infinity Edge",
+        "Tank It Or Leave It",
+        "Critical Healing",
         "Critical Rhythm",
-        "Critical Missile"
+        "It's Critical",
+        "Soul Siphon",
+        "Upgrade Infinity Edge",
+        "Vulnerability",
+        "Jeweled Gauntlet",
+        "Double Tap",
+        "Twin Fire",
+        "Zealot",
+        "Big Shot",
+        "Jeweled Bracelet"
       ]
     },
     {
@@ -2998,51 +3002,103 @@
     },
     {
       "id": "PK_MANA",
-      "reason": "max mana package",
+      "reason": "max mana package (owner 15/12, category MANA)",
       "confidence": "certo",
       "augments": [
+        "Mind to Matter",
         "Overflow",
-        "Mind to Matter"
+        "Juiced",
+        "Double Time",
+        "Blue Barrier",
+        "No Mana, No Problem"
       ]
     },
     {
       "id": "PK_HEAL_SHIELD",
-      "reason": "heal and shield package",
+      "reason": "ally support package: heals, shields and buffs on allies (owner 15/12, category ALLY)",
       "confidence": "certo",
       "augments": [
-        "All For You",
-        "Sonic Boom",
         "First-Aid Kit",
-        "Holy Fire",
+        "Sonic Boom",
+        "All For You",
+        "Critical Healing",
+        "Divine Intervention",
+        "Searing Dawn",
+        "Empyrean Promise",
         "Windspeaker's Blessing",
-        "Sound Barrier",
-        "Enchanting Butterflies",
         "Empowered By The Faithful",
+        "Sonata",
+        "Upgrade Sword of Blossoming Dawn",
+        "Bolstered",
+        "Mercy's Strike",
+        "Wee Woo Wee Woo",
         "Spirit Bomb",
-        "Group Hug"
+        "Sound Barrier",
+        "Salvation",
+        "Fruitify",
+        "Group Hug",
+        "Enchanting Butterflies"
       ]
     },
     {
       "id": "PK_BURN",
-      "reason": "burn package: burns stack and Infernal Conduit cuts cooldowns",
+      "reason": "burn package: burns stack and Infernal Conduit cuts cooldowns (owner 15/12)",
       "confidence": "certo",
       "augments": [
         "Firebrand",
         "Infernal Conduit",
-        "Slow Cooker",
-        "Tormentor",
-        "Holy Fire",
-        "Feel the Burn"
+        "Pressure Cooker"
       ]
     },
     {
       "id": "PK_AP_SCALING",
-      "reason": "ability power scaling package",
+      "reason": "ability power package (owner 15/12, category AP)",
       "confidence": "certo",
       "augments": [
-        "Phenomenal Evil",
+        "ADAPt",
+        "Witchful Thinking",
+        "Big Brain",
+        "Marksmage",
         "Eureka",
-        "Big Brain"
+        "Jeweled Gauntlet",
+        "Master of Duality",
+        "Ominous Pact",
+        "Quest: Wooglet's Witchcap",
+        "Phenomenal Evil",
+        "Warlock Juicebox",
+        "Titan's Resolve",
+        "No Mana, No Problem",
+        "Lich Brain",
+        "Heavy Is The Crown",
+        "Upgrade Stormsurge"
+      ]
+    },
+    {
+      "id": "PK_AD",
+      "reason": "attack damage package (owner 15/12, category AD)",
+      "confidence": "certo",
+      "augments": [
+        "Blunt Force",
+        "EscAPADe",
+        "Draw Your Sword",
+        "Master of Duality",
+        "Titan's Resolve",
+        "Big Shot",
+        "Gift of the Drowned",
+        "Heavy Is The Crown"
+      ]
+    },
+    {
+      "id": "PK_CC_TRIGGER",
+      "reason": "immobilize trigger package: rewards for rooting, stunning or grounding champions (owner 15/12)",
+      "confidence": "certo",
+      "augments": [
+        "Guilty Pleasure",
+        "Courage of the Colossus",
+        "Cruelty",
+        "Soul Eater",
+        "Slap Around",
+        "Ravenous Bind"
       ]
     }
   ]

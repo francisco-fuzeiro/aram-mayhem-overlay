@@ -180,3 +180,22 @@ def test_packages_can_be_switched_off():
     data["settings"] = {**data["settings"], "packages_enabled": False}
     table = SynergyTable(data)
     assert table.evaluate("Heavy Hitter", ctx(chosen=frozenset({"goliath"})))[0] == 0
+
+
+def test_package_members_are_mayhem_augments():
+    """Owner 15/12: package members must exist in the Mayhem catalog (Arena
+    names such as Slow Cooker or Holy Fire never fire), and the new packages
+    from the 12 categories (ally support, AP, AD, mana, immobilize trigger)
+    are present."""
+    from backend.engine.augment_synergies import _norm
+    catalog_file = SYNERGY_FILE.parent / "mayhem_catalog_wiki.json"
+    catalog = {_norm(a["name"]) for a in json.loads(catalog_file.read_text(encoding="utf-8"))["augments"]}
+    data = json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))
+    ids = {p["id"] for p in data["packages"]}
+    assert ids >= {"PK_AP_SCALING", "PK_AD", "PK_CC_TRIGGER", "PK_MANA", "PK_HEAL_SHIELD", "PK_BURN"}
+    for pack in data["packages"]:
+        missing = [a for a in pack["augments"] if _norm(a) not in catalog]
+        assert not missing, (pack["id"], missing)
+    table = load_table()
+    assert table.evaluate("Cruelty", ctx(chosen=frozenset({"souleater"})))[2] == "PK_CC_TRIGGER"
+    assert table.evaluate("Goliath", ctx(chosen=frozenset({"queststeelyourheart"})))[0] == 1

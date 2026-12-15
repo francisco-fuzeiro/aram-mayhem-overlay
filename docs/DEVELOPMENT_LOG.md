@@ -1607,3 +1607,7 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - P3: `history_import.is_mayhem` accepts queue 2400 only; the gameMode fallback applies only when the queue id is missing, so 2450 ("Mayhem Classic") stays out of the tiers.
 - Tests: history import, participants (incl. old-database migration), post-game reconcile by id, impact soak term. Python 2534 passed, 48 skipped; 10 local errors in `test_bang_titles_1512.py` need the `augments_v8_16.24.1.json` cache (not in this checkout), unrelated.
 - Next: one real game to confirm the by-id capture and that `damage_mitigated` is filled.
+
+## 2026-12-15 — augment packages from the 12 categories (owner "sim")
+- New packages from our own hand classification of the 245 Mayhem augments (research/categorias/): ally support (PK_HEAL_SHIELD, 20), AP (16), crit (13), AD (8), mana (6), immobilize trigger (6), burn (3). Broad categories (mechanic, damage amp, economy, wide on-hit/tank/haste/self-sustain) stay filters only.
+- Fixed: 7 Arena-only names in packages (Slow Cooker, Twice Thrice, Lightning Strikes, Critical Missile, Holy Fire, Tormentor, Feel the Burn) and "Steel Your Heart" → "Quest: Steel Your Heart" (never matched). New test checks every package member against the Mayhem catalog.
