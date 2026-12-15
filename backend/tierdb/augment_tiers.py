@@ -86,6 +86,13 @@ class AugmentTierConfig:
     sim_cap_pp: float = 2.0
     capped_augments: tuple[str, ...] = ("3173", "1389")  # DOOM, Hand of Baron
     capped_top_share: float = 0.15
+    # Owner 15/12 (Lux test, card "Sim, aplica o travão"): an augment whose
+    # measured effect on the champion (blended ΔWR, before the popularity
+    # terms) is <= -brake_pp never ranks above B (first position after the
+    # top 30 %), however popular; the overlay keeps it at B or below too.
+    # 0 switches it off.
+    brake_pp: float = 3.0
+    brake_top_share: float = 0.30
 
 
 @dataclass(frozen=True)
@@ -109,6 +116,8 @@ class AugmentTierRow:
     # only: the situational score (owner 24/11) adds context to it; the
     # overlay never shows it.
     effect_pp: float | None = None
+    # Owner 15/12 (Lux test): measured effect <= -brake_pp; never above B.
+    brake: bool = False
 
 
 def combine_components(z: dict, weights: dict):
@@ -400,9 +409,25 @@ def build_augment_tiers(
                 for i_ in head:  # the situational score must not lift it back
                     if ceiling is not None:
                         ranked[rows[i_].augment_id] = min(ranked[rows[i_].augment_id], ceiling)
+        braked: set[str] = set()
+        if config.brake_pp > 0:
+            limit = -config.brake_pp / 25.0
+            braked = {rows[i_].augment_id for i_ in idxs if rows[i_].level != "borrowed"
+                      and float(effect[(c, rows[i_].augment_id)]) <= limit}
+            with_games = sum(rows[i_].level != "borrowed" for i_ in idxs)
+            first_b = max(1, round(config.brake_top_share * with_games)) + 1
+            head = [i_ for i_ in idxs[:first_b - 1] if rows[i_].augment_id in braked]
+            if head and with_games - len(head) >= first_b - 1:  # stay above the borrowed tail
+                rest = [i_ for i_ in idxs if i_ not in head]
+                ceiling = ranked[rows[rest[first_b - 2]].augment_id] if first_b >= 2 else None
+                idxs = rest[:first_b - 1] + head + rest[first_b - 1:]
+                for i_ in head:
+                    if ceiling is not None:
+                        ranked[rows[i_].augment_id] = min(ranked[rows[i_].augment_id], ceiling)
         for pos, idx in enumerate(idxs, start=1):
             # effect_pp is the ranking effect, so the in-match situational
             # score places augments on the same scale as the list.
             rows[idx] = _replace(rows[idx], rank_all=pos, effect_pp=round(
-                25.0 * float(ranked[rows[idx].augment_id]), 3))
+                25.0 * float(ranked[rows[idx].augment_id]), 3),
+                brake=rows[idx].augment_id in braked)
     return rows, thresholds

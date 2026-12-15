@@ -201,3 +201,18 @@ def test_popularity_raises_picked_augments_and_sinks_rare_ones():
     assert out["mid"] == 0.0
     assert abs(out["pop"] - 1.0 / 25 * np.log(10)) < 1e-9
     assert abs(out["rare"] + 3.0 / 25 * np.log(10)) < 1e-9
+
+
+def test_brake_keeps_a_losing_popular_augment_out_of_the_top_30_percent():
+    """Owner 15/12 (Lux test): measured <= -3 pp never ranks above B."""
+    from dataclasses import replace
+    champions = {"lux": (50000, 100000)}
+    pairs = {("lux", f"ok{i}"): (470, 1000) for i in range(9)}   # about -1 pp after shrinkage
+    pairs[("lux", "trap")] = (46500, 100000)       # -3.5 pp, picked 100x more
+    on, _ = _world(pairs, champions=champions, roles={"lux": "mage"})
+    off, _ = _world(pairs, champions=champions, roles={"lux": "mage"},
+                    cfg=replace(CFG, brake_pp=0.0))
+    assert _by(off, "lux", "trap").rank_all <= 3          # popularity lifted it
+    trap = _by(on, "lux", "trap")
+    assert trap.brake and trap.rank_all == 4               # first B position of 10
+    assert not _by(on, "lux", "ok0").brake

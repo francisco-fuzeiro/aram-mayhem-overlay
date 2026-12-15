@@ -191,6 +191,7 @@ CREATE TABLE IF NOT EXISTS augment_tier (
     sources_json TEXT NOT NULL,
     rank_all    INTEGER,
     effect_pp   REAL,
+    brake       INTEGER,
     PRIMARY KEY (run_id, champion_id, augment_id)
 );
 
@@ -374,6 +375,9 @@ class TierStore:
         if "effect_pp" not in cols:
             with self.connection:
                 self.connection.execute("ALTER TABLE augment_tier ADD COLUMN effect_pp REAL")
+        if "brake" not in cols:
+            with self.connection:
+                self.connection.execute("ALTER TABLE augment_tier ADD COLUMN brake INTEGER")
         sql = (self.connection.execute(
             "SELECT sql FROM sqlite_master WHERE name='reference_build'").fetchone() or [""])[0]
         if "'stat'" not in sql:
