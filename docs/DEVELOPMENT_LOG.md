@@ -1,5 +1,14 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Site matrix: arammayhem.com combos, mechanic pairs, swap slots
+
+- Owner 15/12 chose all site-matrix rules R1-R14 + B1. Only CC BY / permitted data is used: arammayhem.com's `/data/v1/latest/*.json` (CC BY 4.0, pick rates, combos, items). Their page win rates, tiers and builds are not under the licence and are not used.
+- R14: 21 synergy rules used Arena-only augment names (never offered in Mayhem); removed, the rest cleaned. R5-R13: mechanic pairs from the wiki (Jeweled Bracelet↔Gauntlet, Ice Cold↔Don't Blink, Ethereal Weapon↔Mystic Punch +1; Glass Cannon blocks HP augments; Ominous Pact -1 with mana/haste; Back To Basics blocks ultimate augments) and three packages.
+- R2-R4: `backend/tierdb/arammayhem.py` snapshots the dataset per patch (max daily, licence string checked) and `backend/engine/augment_combos.py` applies tags after affinity: trap -1 (never E, blocks win), god/strong +1 only without champion games. Switch `ARAM_ORACLE_ARAMMAYHEM_COMBOS`.
+- R1: `data/augments/arammayhem_gold.json` (180 pairs, 27 bad) as a second gold set.
+- B1: each alternative carries `replaces`/`replaces_slot` (late slots 4-6 not bought; defensive takes a defensive slot).
+- Measured on the 14/12 PC tierlist with the combo step simulated: owner gold 158/179 unchanged (no labelled pair moves); arammayhem gold 115 → 123/180 (bad in C- 13 → 21/27, good in A+ 102 unchanged: +1 from the borrowed cap C only reaches B). Circular, since the tags are that set's source. Holdout and builds unchanged: no export or build-list code changed.
+
 ## 2026-11-25 — Kit synergies K1-K34, priors vs situational rules
 
 - Owner 25/11 approved the separation: rules that depend only on the champion (kit lists, role, resource, CC count) are priors and apply only when the augment's tier does not come from the champion's own games (role/global/borrowed); with champion games their effect is already in the ΔWR and adding it would count it twice. Rules on chosen augments, build, allies, spells or range stay situational inside the ±3 pp cap. Blocks always apply. An explicit `use` field wins; otherwise the condition keys decide.
