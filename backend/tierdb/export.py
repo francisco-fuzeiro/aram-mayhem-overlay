@@ -21,7 +21,7 @@ EXPORT_SCHEMA_VERSION = 1
 # 7: purchase-share order for in-match choices, AP boots rule, 14/12;
 # 8: AramMeta champion+item data blended into the items, 14/12;
 # 9: hybrid / bruiser styles and core items, 15/12).
-BUILD_VERSION = 9
+BUILD_VERSION = 10
 FORBIDDEN_KEYS = frozenset({
     "wins", "games", "n", "n_eff", "win_rate", "winrate", "wr", "score",
     "score_p20", "score_p80", "lift", "delta", "components",

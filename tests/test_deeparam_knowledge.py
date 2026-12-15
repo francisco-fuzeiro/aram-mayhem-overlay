@@ -103,3 +103,14 @@ def test_server_flag_off_changes_nothing(monkeypatch):
     assert "synergy" not in adjust.situational("1")["votes"] or \
         adjust.situational("1")["votes"]["synergy"][1] != "they clash"
     assert adjust.affinity("3") == (0, None)
+
+
+def test_sim_prior_term_is_capped_and_switchable():
+    from backend.tierdb.augment_tiers import AugmentTierConfig, _apply_sim_prior
+    prior = {"jinx": {"1": 4.0, "2": -20.0}}
+    out = _apply_sim_prior("jinx", {"1": 0.0, "2": 0.0, "3": 0.0}, AugmentTierConfig(), prior)
+    assert abs(out["1"] - 1.0 / 25) < 1e-9          # 0.25 pp per z x 4
+    assert abs(out["2"] + 2.0 / 25) < 1e-9          # capped at -2 pp
+    assert out["3"] == 0.0
+    off = _apply_sim_prior("jinx", {"1": 0.0}, AugmentTierConfig(sim_pp_per_z=0.0), prior)
+    assert off == {"1": 0.0}

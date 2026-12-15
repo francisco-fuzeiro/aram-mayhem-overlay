@@ -1636,3 +1636,11 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Tests: `tests/test_deeparam_knowledge.py` 8 passed (incl. server with flag on and off); full suite 104 failures/errors identical before and after (network/env, ddragon/cdragon blocked in the container).
 - Next: author's confirmation (issue text in the thread), owner switches the flag on, one match.
 - 15/12 later: owner "é MIT license" → `settings.enabled = true` (pairs + kit interactions live; slots still not wired). README credit added; courtesy issue nicothomas02/DeepARAM#1403.
+
+## 2026-12-15 — DeepARAM simulator prior (D2) on the augment list; D1 and D3 measured and left off
+
+- `scripts/build_sim_prior.py` runs DeepARAM's MIT simulator on our reference builds with a neutral enemy pool (no Tencent statistics) and writes `data/augments/sim_prior.json` (172 champions, 19,438 champion x augment scores; 2 z(damage) + z(heal+shield) + z(taken+mitigated) within the champion, the 14/12 performance metric).
+- `AugmentTierConfig.sim_pp_per_z = 0.25` (cap ±2 pp) adds it to the list effect of augments with games. Real rebuild from the owner's tierdb (16.24): owner gold 163/179 → 163/179, arammayhem tags 115/180 → 116/180. Holdout 16.23 → 16.24 (production-like effect): tau 0.619 → 0.621, top-5 next-patch lead 4.66 → 4.48 pp. Weights 0.5+ lower the gold (157, 153), so 0.25 it is.
+- D1 (simulator for augments with no games on the champion): tau −0.12 against their 16.24 lead (169 pairs) → not used; the 14/12 cap C stays.
+- D3 (DeepARAM slot counts to order slots 4-6): order agreement with playaram's main builds 23/29 → 19/29 pairs → not used.
+- BUILD_VERSION 10 so the desktop rebuilds the list.

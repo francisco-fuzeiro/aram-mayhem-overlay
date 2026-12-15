@@ -21,6 +21,8 @@ level and confidence.
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -74,6 +76,14 @@ class AugmentTierConfig:
     # match going well (AramHex itself drops one quest for this bias). DOOM
     # and Hand of Baron rank no higher than the first A position (top 15 %
     # of the list is OP/S) until the per-round test of 16.24.
+    # Owner 15/12 (DeepARAM D2): simulated performance prior per champion x
+    # augment (data/augments/sim_prior.json, scripts/build_sim_prior.py).
+    # Effect += sim_pp_per_z * z, clipped to +-sim_cap_pp; only augments with
+    # games on the champion. Measured: owner gold 158 -> 158, arammayhem tags
+    # 115 -> 116; holdout 16.23 -> 16.24 tau 0.619 -> 0.621, top-5 lead
+    # 4.66 -> 4.48 pp. 0 switches it off.
+    sim_pp_per_z: float = 0.25
+    sim_cap_pp: float = 2.0
     capped_augments: tuple[str, ...] = ("3173", "1389")  # DOOM, Hand of Baron
     capped_top_share: float = 0.15
 
@@ -170,6 +180,28 @@ def _popular_floor(champion, augment_ids, effect, pairs, rarity, config) -> dict
             if -floor <= out[a] < 0:
                 out[a] = 0.0
     return _popularity(champion, augment_ids, out, pairs, config)
+
+
+SIM_PRIOR_FILE = Path(__file__).resolve().parents[2] / "data" / "augments" / "sim_prior.json"
+
+
+def _sim_prior() -> dict:
+    try:
+        return json.loads(SIM_PRIOR_FILE.read_text(encoding="utf-8")).get("champions") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _apply_sim_prior(champion, out: dict, config, prior: dict | None = None) -> dict:
+    """Owner 15/12 (DeepARAM D2): simulated performance term on the list effect."""
+    if config.sim_pp_per_z <= 0:
+        return out
+    z = (prior if prior is not None else _sim_prior()).get(champion) or {}
+    cap = config.sim_cap_pp / 25.0
+    for a in out:
+        if a in z:
+            out[a] += max(-cap, min(cap, config.sim_pp_per_z * float(z[a]) / 25.0))
+    return out
 
 
 def _popularity(champion, augment_ids, out, pairs, config) -> dict:
@@ -339,6 +371,7 @@ def build_augment_tiers(
                         tier=None, level="none", confidence="none", n_eff=0.0,
                     ))
     # One ranking per champion across every rarity (owner decision 24/11).
+    sim_prior = _sim_prior() if config.sim_pp_per_z > 0 else {}
     from dataclasses import replace as _replace
     by_champ: dict[str, list[int]] = {}
     for idx, row in enumerate(rows):
@@ -347,6 +380,10 @@ def build_augment_tiers(
     for c, idxs in by_champ.items():
         ranked = _popular_floor(c, [rows[i_].augment_id for i_ in idxs], effect, pairs,
                                 rarity, config)
+        measured = {rows[i_].augment_id for i_ in idxs if rows[i_].level != "borrowed"}
+        sim_part = _apply_sim_prior(c, {a: 0.0 for a in measured}, config, sim_prior)
+        for a, extra in sim_part.items():
+            ranked[a] += extra
         idxs.sort(key=lambda i_: (rows[i_].level == "borrowed",
                                   -ranked[rows[i_].augment_id], rows[i_].augment_id))
         capped = set(config.capped_augments)
