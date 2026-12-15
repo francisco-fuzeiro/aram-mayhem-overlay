@@ -3760,6 +3760,7 @@ async def _anvil_popup_tick(state: GameState, deps: SimpleNamespace, now: float)
             state.anvil_absent_ticks += 1
             if state.anvil_absent_ticks >= anvil_popup.ABSENT_TICKS_TO_CLOSE:
                 # Popup gone (choice made or closed): end this window.
+                state.anvil_closed_ids = tuple(s.id for s in state.anvil_offer.shards)
                 state.anvil_offer = None
                 state.anvil_window_until = None
                 state.anvil_followup_until = now + ANVIL_FOLLOWUP_S
@@ -3867,6 +3868,10 @@ async def _presence_step(state: GameState, probe, now: float) -> str | None:
                 feature_diagnostics.record("anvil.pick_inferred", "ok", "cursor_slot")
             else:
                 feature_diagnostics.record("anvil.pick_inferred", "skipped", "cursor_ambiguous")
+            if offer is not None:
+                # Field 15/12: also without a clear cursor card, the same
+                # shards read again are this closed popup, not a new one.
+                state.anvil_closed_ids = tuple(s.id for s in offer.shards)
             state.anvil_offer = None
             state.anvil_window_until = None
             state.anvil_followup_until = now + ANVIL_FOLLOWUP_S

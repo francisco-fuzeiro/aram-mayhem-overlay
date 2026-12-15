@@ -1,5 +1,11 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Anvil overlay no longer sticks after the pick
+
+- Cause (PC logs, 15/12 evening): with no card background on screen the anvil ScreenWatcher returns "unchanged" (stage `cards_absent`), and `run_anvil_check` handed back the previous popup's shard ids. The server read that as `titles_matched`, reset the absent counter or reopened the offer, so the anvil panel stayed up for minutes.
+- Fix: `run_anvil_check` returns `no_augments` when the last scan stage is `cards_absent`; every anvil close (presence fade, ambiguous cursor, absent ticks) records `anvil_closed_ids` so the same three shards cannot reopen the offer.
+- Test: `tests/test_anvil_stale_slots_1512.py`.
+
 ## 2026-12-15 — No Mana, No Problem on mana scalers
 
 - Field 15/12 (Ryze): No Mana, No Problem rose to A ("keeps scaling your AP") on a champion whose abilities scale with bonus mana (wiki Mana page). New rule K11m (-1 on @MANA_SCALERS) and the AP-scaling rules for this augment now skip those champions (SCALE_AP_NM, SCALE_AP_HIGH_NM). Lich Brain (flat AP + per level) stays S on Ryze (measured). Gold 166/179, arammayhem 122/180, holdout 0.577.
