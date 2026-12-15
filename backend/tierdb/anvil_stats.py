@@ -254,15 +254,38 @@ def crit_room(live_stats) -> float | None:
     return max(CRIT_FLOOR, 1.0 - crit)
 
 
-def with_crit_room(demand: dict, boost: dict | None, live_stats) -> tuple[dict, dict | None]:
+# Wiki (Way of the Wanderer / Way of the Hunter, checked 15/12): crit is
+# doubled and every 1% over 100% becomes 0.5 bonus AD. A silver Crit shard
+# (8%) is then 16% -> 8 AD, against 11 AD from an AD shard: 0.73 of it.
+CRIT_EXCESS_TO_AD = {"yasuo": 0.73, "yone": 0.73}
+# Wiki (Jhin, Every Moment Matters): +0.3% total AD per 1% bonus attack
+# speed, and Jhin's attack speed itself barely moves. A silver AS shard (11%)
+# is ~3.3% AD, about 10 AD on a late Jhin vs 11 from an AD shard.
+AS_TO_AD = {"jhin": 0.8}
+
+
+def _key(champion_id) -> str:
+    return "".join(ch for ch in str(champion_id or "").lower() if ch.isalnum())
+
+
+def with_crit_room(demand: dict, boost: dict | None, live_stats,
+                   champion_id=None) -> tuple[dict, dict | None]:
     """Owner 15/12 (Yasuo/Yone: IE + one crit item = 100%): a Crit shard is
-    worth the crit still missing, so demand and boost for crit shrink."""
+    worth the crit still missing, so demand and boost for crit shrink. On
+    champions that convert the excess (Yasuo, Yone) it keeps its AD worth;
+    Jhin's attack speed is worth its AD."""
+    key = _key(champion_id)
+    demand = dict(demand)
+    ad = float(demand.get("ad", 0.0))
+    if key in AS_TO_AD and ad > 0:
+        demand["as"] = max(float(demand.get("as", 0.0)), AS_TO_AD[key] * ad)
     room = crit_room(live_stats)
     if room is None or room >= 1.0:
         return demand, boost
-    demand = dict(demand)
     if "crit" in demand:
         demand["crit"] = demand["crit"] * room
+        if key in CRIT_EXCESS_TO_AD and ad > 0:
+            demand["crit"] = max(demand["crit"], CRIT_EXCESS_TO_AD[key] * ad)
     if boost and "crit" in boost:
         boost = {**boost, "crit": boost["crit"] * room}
     return demand, boost

@@ -1390,7 +1390,7 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
         return payload
     boost = {**_item_anvil_boost(owned_ids), **_augment_anvil_boost(chosen, sd)}
     from backend.tierdb.anvil_stats import with_crit_room
-    demand, boost = with_crit_room(demand, boost, live_stats)
+    demand, boost = with_crit_room(demand, boost, live_stats, champion_id)
     ranked = rank_anvil_options([{"id": s, "stat": s} for s in ANVIL_STATS], demand,
                                 enemy=enemy, allies=allies, augment_stats=boost)
     # Owner 15/12: the panel lists stats the champion uses, not survival fillers.
@@ -3479,7 +3479,8 @@ def _anvil_stat_order(result, taken: dict, boost: dict | None = None,
     from backend.tierdb.anvil_stats import with_crit_room, with_ratios
     if not demand:
         return []
-    demand, boost = with_crit_room(with_ratios(demand, champion_id), boost, live_stats)
+    demand, boost = with_crit_room(with_ratios(demand, champion_id), boost, live_stats,
+                                   champion_id)
     return stat_order(demand, taken, boost=boost)
 
 
@@ -3503,7 +3504,7 @@ def _anvil_offer_estimates(offer, result, taken: dict | None = None,
     if not demand:
         return []
     from backend.tierdb.anvil_stats import with_crit_room
-    demand, boost = with_crit_room(demand, _anvil_boost(result), live_stats)
+    demand, boost = with_crit_room(demand, _anvil_boost(result), live_stats, champion_id)
     sd = static_data
     shards = [{"id": s.id, "tier": s.tier, "stats": dict(s.stats)} for s in offer.shards]
     catalog_fn = getattr(sd, "stat_anvil_catalog", None)

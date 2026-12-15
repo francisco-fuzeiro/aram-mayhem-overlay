@@ -4,6 +4,7 @@
 
 - Owner 15/12 (Yasuo/Yone: Infinity Edge plus one crit item already reach 100%): a Crit shard is worth the crit still missing to the cap, read from the Live Client `critChance` (Yasuo/Yone show the doubled value). Above 90% it keeps 5% of its value. Applied to the popup estimates, "Stat order" and the build panel, including the Jeweled Gauntlet boost (`anvil_stats.crit_room` / `with_crit_room`).
 - Pyke (bonus health -> AD) left as is: no owner answer.
+- Conversions (wiki, checked 15/12): Yasuo and Yone double crit and turn every 1% over 100% into 0.5 bonus AD, so past the cap a Crit shard keeps 0.73 of an AD shard's worth (silver: 8% -> 16% -> 8 AD vs 11 AD). Jhin gets +0.3% total AD per 1% bonus attack speed, so an AS shard is valued at 0.8 of an AD shard; his crit still stops at 100%.
 
 ## 2026-12-15 — Melee + ranged champions
 
