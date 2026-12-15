@@ -267,4 +267,14 @@ kbd { color: var(--text); border-radius: 4px; padding: 2px 7px; border: 1px soli
 .tl-mark.few { color: var(--muted); border: 1px dashed var(--faint); }
 .tl-potential { color: var(--faint); font-size: 12px; }
 .tl-credit { color: var(--faint); font-size: 11px; margin: 4px 0 0; }
+.tl-builds { display: grid; gap: 8px; margin-bottom: 10px; }
+.tl-build { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.tl-build.default { border-color: var(--accent); }
+.tl-build-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.tl-build-items { display: flex; flex-wrap: wrap; gap: 6px; }
+.tl-build-item { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px;
+    border-radius: 8px; background: var(--panel-raised); font-size: 12px; border: 1px solid transparent; }
+.tl-build-item .tl-icon { border-radius: 6px; width: 24px; height: 24px; }
+.tl-build-item.core { border-color: var(--cyan); }
+.tl-build-item.boots { color: var(--muted); }
 .tl-credit a { color: var(--cyan); }

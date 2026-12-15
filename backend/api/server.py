@@ -1200,9 +1200,13 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
         item = sd.get_item(iid)
         return item.name if item is not None and item.name else iid
 
+    def shown(iid):  # owner 15/12 (B3): "Manamune → Muramana"
+        from backend.tierdb.item_forms import display_name
+        return display_name(iid, name)
+
     payload = {
-        "reference": [{"id": i, "name": name(i)} for i in reference],
-        "adapted": [{"id": i, "name": name(i)} for i in plan],
+        "reference": [{"id": i, "name": shown(i)} for i in reference],
+        "adapted": [{"id": i, "name": shown(i)} for i in plan],
         "follows": follows,
         "style": {"id": style, "reason": style_reason,
                   "available": sorted(styles)} if style else None,
@@ -1905,8 +1909,46 @@ async def tierlist_browse_champion(champion_id: str):
                      "tier": (entry or {}).get("tier"),
                      "potential": (entry or {}).get("potential")},
         "augments": augments,
+        "builds": _browse_builds(cid),
         "sources": _browse_sources(cid),
     }
+
+
+STYLE_LABELS = {"ap": "AP", "ad": "AD", "tank": "Tank", "hybrid": "Hybrid on-hit",
+                "bruiser": "Bruiser"}
+
+
+def _browse_builds(cid: str) -> list[dict]:
+    """Owner 15/12 (B1-B3): one full build per style the champion's players use,
+    most played first, with its rough share (5 % steps), the two core items and
+    the final form of items that transform. Share only: no win rates or game
+    counts in the app (23/11)."""
+    data = tier_service.provider.items(cid) or {}
+    styles = data.get("styles") or {}
+
+    def name(iid):
+        item = static_data.get_item(iid)
+        return item.name if item is not None and item.name else str(iid)
+
+    from backend.tierdb.item_forms import display_name
+    out = []
+    for key, st in styles.items():
+        items = list(st.get("items") or [])
+        if not items:
+            continue
+        core = set(st.get("core") or [])
+        out.append({
+            "style": key, "label": STYLE_LABELS.get(key, key.title()),
+            "share": int(round(float(st.get("share") or 0) * 20)) * 5,
+            "default": key == data.get("default_style"),
+            "items": [{"id": i, "name": display_name(i, name), "core": i in core}
+                      for i in items],
+        })
+    out.sort(key=lambda b: (not b["default"], -b["share"], b["style"]))
+    boots = data.get("boots_reference")
+    if out and boots:
+        out[0]["boots"] = {"id": boots, "name": name(boots)}
+    return out[:3]
 
 
 @app.get("/health")

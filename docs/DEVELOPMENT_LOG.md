@@ -1611,3 +1611,10 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 ## 2026-12-15 — augment packages from the 12 categories (owner "sim")
 - New packages from our own hand classification of the 245 Mayhem augments (research/categorias/): ally support (PK_HEAL_SHIELD, 20), AP (16), crit (13), AD (8), mana (6), immobilize trigger (6), burn (3). Broad categories (mechanic, damage amp, economy, wide on-hit/tank/haste/self-sustain) stay filters only.
 - Fixed: 7 Arena-only names in packages (Slow Cooker, Twice Thrice, Lightning Strikes, Critical Missile, Holy Fire, Tormentor, Feel the Burn) and "Steel Your Heart" → "Quest: Steel Your Heart" (never matched). New test checks every package member against the Mayhem catalog.
+
+## 2026-12-15 — Builds: hybrid / bruiser styles, core items, final forms (owner B1-B5, playaram.gg comparison)
+
+- B4: AD / AP / tank split hybrid builds in three (Trundle, Xin Zhao, Sylas). Two archetypes are read from the most played cores: `hybrid` (a core item with AP plus attack speed, AD or crit, never mana regen) and `bruiser` (tank item without mana regen plus AD or AP). Each archetype with enough share gets a build: its top core, then finals of the core's own damage kind, never reactive items. The default style becomes the archetype when it is the most played kind of core. ap / ad / tank stay for in-match switching. Switch: `ItemTierConfig.archetypes`. style_build CHECK widened with a table migration.
+- Measured on the 16.24 snapshot (playaram main builds for 50 champions are only a comparison, nothing copied): items equal 217 → 220/250; OP.GG top-6 195 → 200/300. 24/173 champions change default style (12 hybrid, 12 bruiser).
+- B2: the export marks up to 2 core items per style. B3: Manamune, Archangel's Staff and Winter's Approach show "→ final form" (backend/tierdb/item_forms.py). B1: the Tier list tab shows up to 3 builds per champion with share rounded to 5 % (no win rate or game counts, decision 23/11).
+- B5: no change. Thornmail is reactive by the 30/11 decision (situational against AD/healing), so Jak'Sho fills that slot in base builds.

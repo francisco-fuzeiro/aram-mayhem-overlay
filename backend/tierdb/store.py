@@ -117,11 +117,12 @@ CREATE TABLE IF NOT EXISTS reference_build (
 );
 
 -- Owner 30/11: one build per style played on the champion (ap / ad / tank),
--- so the overlay can switch with augments, quests and purchases.
+-- so the overlay can switch with augments, quests and purchases. Owner 15/12
+-- (B4): hybrid and bruiser archetypes read from the most played cores.
 CREATE TABLE IF NOT EXISTS style_build (
     run_id      INTEGER NOT NULL REFERENCES tier_run(id) ON DELETE CASCADE,
     champion_id TEXT NOT NULL,
-    style       TEXT NOT NULL CHECK (style IN ('ap', 'ad', 'tank')),
+    style       TEXT NOT NULL CHECK (style IN ('ap', 'ad', 'tank', 'hybrid', 'bruiser')),
     is_default  INTEGER NOT NULL CHECK (is_default IN (0, 1)),
     share       REAL NOT NULL,
     slot        INTEGER NOT NULL,
@@ -384,6 +385,19 @@ class TierStore:
                 con.executescript(SCHEMA)
                 con.execute("INSERT INTO reference_build SELECT * FROM reference_build_old")
                 con.execute("DROP TABLE reference_build_old")
+            con.execute("PRAGMA foreign_keys = ON")
+
+        sql = (self.connection.execute(
+            "SELECT sql FROM sqlite_master WHERE name='style_build'").fetchone() or [""])[0]
+        if sql and "'hybrid'" not in sql:
+            # Owner 15/12 (B4): the hybrid / bruiser archetypes widen the style CHECK.
+            con = self.connection
+            con.execute("PRAGMA foreign_keys = OFF")
+            with con:
+                con.execute("ALTER TABLE style_build RENAME TO style_build_old")
+                con.executescript(SCHEMA)
+                con.execute("INSERT INTO style_build SELECT * FROM style_build_old")
+                con.execute("DROP TABLE style_build_old")
             con.execute("PRAGMA foreign_keys = ON")
 
     def close(self) -> None:

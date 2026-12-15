@@ -42,3 +42,19 @@ test("augment rows show marks, never numbers", () => {
     assert.ok(html.includes("Owner's pick") && html.includes("Few data"));
     assert.ok(!/%|games|win/i.test(html));
 });
+
+test("builds show share, core items and no win rate", () => {
+    const html = tl.buildsHtml([
+        {style: "bruiser", label: "Bruiser", share: 40, default: true,
+         items: [{id: "3084", name: "Heartsteel", core: true},
+                 {id: "3004", name: "Manamune → Muramana", core: false}],
+         boots: {id: "3047", name: "Plated <Steelcaps>"}},
+        {style: "ad", label: "AD", share: 35, default: false, items: [{id: "3153", name: "BotRK"}]},
+    ]);
+    assert.ok(html.includes("~40% of builds · most played"));
+    assert.ok(html.includes('tl-build-item core'));
+    assert.ok(html.includes("Manamune → Muramana"));
+    assert.ok(html.includes("&lt;Steelcaps&gt;"));
+    assert.ok(!/win/i.test(html));
+    assert.equal(tl.buildsHtml([]), "");
+});

@@ -87,8 +87,26 @@
             "</div></div>").join("");
     }
 
+    // Owner 15/12 (B1-B3): one full build per style, most played first, with
+    // its rough share, the two core items marked and "Manamune → Muramana".
+    function buildsHtml(builds) {
+        if (!builds || !builds.length) return "";
+        return '<div class="tl-builds">' + builds.map((b) => {
+            const items = (b.items || []).map((i) => '<span class="tl-build-item' +
+                (i.core ? " core" : "") + '" title="' + (i.core ? "Core item" : "") + '">' +
+                icon("item", i) + esc(i.name) + "</span>").join("");
+            const boots = b.boots ? '<span class="tl-build-item boots">' + icon("item", b.boots) +
+                esc(b.boots.name) + "</span>" : "";
+            return '<div class="tl-build' + (b.default ? " default" : "") + '">' +
+                '<div class="tl-build-head"><strong>' + esc(b.label) + "</strong>" +
+                '<span class="tl-potential">~' + esc(b.share) + "% of builds" +
+                (b.default ? " · most played" : "") + "</span></div>" +
+                '<div class="tl-build-items">' + items + boots + "</div></div>";
+        }).join("") + "</div>";
+    }
+
     const api = {TIERS, POTENTIAL, norm, esc, matches, groupByTier, creditHtml,
-        championsHtml, augmentsHtml, safeUrl};
+        championsHtml, augmentsHtml, buildsHtml, safeUrl};
     if (typeof module === "object" && module.exports) module.exports = api;
     root.ARAMTierList = api;
 
@@ -163,7 +181,7 @@
     function renderAugments() {
         const c = state.current;
         const groups = groupByTier(c.augments, search.value);
-        augBox.innerHTML = augmentsHtml(groups);
+        augBox.innerHTML = (search.value ? "" : buildsHtml(c.builds)) + augmentsHtml(groups);
         wireIcons(augBox);
         setStatus(groups.length ? "" : c.augments.length
             ? "No augment matches \"" + search.value + "\"." : "No augments for this champion yet.");
@@ -188,7 +206,7 @@
             const body = await getJson("/api/tierlist/browse/" + encodeURIComponent(id));
             if (!body.enabled) return load();
             state.current = {champion: body.champion, augments: body.augments || [],
-                sources: body.sources || []};
+                builds: body.builds || [], sources: body.sources || []};
         } catch (error) {
             setStatus("Could not load this champion: " + error.message, "error");
             return;

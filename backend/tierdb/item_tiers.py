@@ -54,6 +54,7 @@ class ItemTierConfig:
     slot_min_share: float = 0.10    # slots 4-6: items in >= 10 % of the games
     slot_win_weight: float = 0.20   # win rate weight when ordering slots 4-6
     core_min_games: int = 100
+    archetypes: bool = True         # owner 15/12 (B4): hybrid / bruiser styles
 
 
 @dataclass(frozen=True)
@@ -553,4 +554,87 @@ def style_builds(
                                     tuple(items), tuple(sources))
     if default not in out:
         default = next(iter(out), None)
+    if config.archetypes:
+        default = _archetype_builds(out, default, cores, finals, share, dwr, styles_of, types,
+                                    allowed, conflicts, config, size)
     return default, out
+
+
+# Owner 15/12 (B4, playaram.gg comparison): AD / AP / tank split hybrid builds
+# in three (Trundle 34/36/30 %, Xin Zhao 36/37/27 %) and the AP third won by
+# 1-2 pp. Two archetypes read from the most played cores fix that:
+# * hybrid: the core has an AP item with attack speed, on-hit or AD
+#   (Statikk Shiv, Dusk and Dawn, Nashor's, Guinsoo's, Gunblade);
+# * bruiser: the core mixes damage (AD or AP) with tank items.
+# They are extra styles: ap / ad / tank stay for in-match switching.
+ARCHETYPES = ("hybrid", "bruiser")
+
+
+def hybrid_item(types) -> bool:
+    t = set(types or ())
+    # Mana-regen items are enchanter items (Ardent Censer), never hybrids.
+    return ("SpellDamage" in t and bool(t & {"AttackSpeed", "Damage", "CriticalStrike"})
+            and "ManaRegen" not in t)
+
+
+def core_archetype(items, styles_of, types) -> str:
+    kinds = [styles_of.get(i, item_style(types.get(i, ()))) for i in items]
+    if any(hybrid_item(types.get(i, ())) for i in items):
+        return "hybrid"
+    damage = [k for k in kinds if k in ("ad", "ap")]
+    tanks = [i for i, k in zip(items, kinds)
+             if k == "tank" and "ManaRegen" not in set(types.get(i, ()))]
+    if tanks and damage:
+        return "bruiser"
+    return max(STYLES, key=lambda s: (kinds.count(s), -STYLES.index(s)))
+
+
+def _archetype_builds(out, default, cores, finals, share, dwr, styles_of, types, allowed,
+                      conflicts, config, size):
+    played = [(items, g) for items, _w, g, _p in cores if (g or 0) >= config.core_min_games]
+    total = sum(g for _i, g in played)
+    if not total:
+        return default
+    by_kind: dict[str, float] = {}
+    best: dict[str, tuple] = {}
+    for items, g in played:
+        kind = core_archetype(items, styles_of, types)
+        by_kind[kind] = by_kind.get(kind, 0.0) + g / total
+        if kind not in best or g > best[kind][1]:
+            best[kind] = (items, g)
+    for kind in ARCHETYPES:
+        if by_kind.get(kind, 0.0) < config.style_min_share:
+            continue
+        core = best[kind][0]
+        items: list[str] = []
+        sources: list[str] = []
+
+        def fits(iid):
+            return (iid in allowed and iid not in items
+                    and not any(conflicts(iid, o) for o in items))
+        for iid in core:
+            if len(items) < min(3, size) and fits(iid):
+                items.append(iid)
+                sources.append("core")
+        # Fill with the core's own damage kind (plus tank and hybrids): an AD
+        # crit core with Statikk Shiv (Senna) must not pull support AP items.
+        damage = {styles_of.get(i) for i in core if not hybrid_item(types.get(i, ()))}
+        damage &= {"ad", "ap"}
+        ok = (damage or {"ad", "ap"}) | {"tank", None}
+        w = config.slot_win_weight
+        pool = [i for i in finals if i not in REACTIVE_ITEMS and styles_of.get(i) in ok
+                and share[i] >= 0.03]
+        order = sorted(pool, key=lambda i: (-((1 - w) * share[i] + w * max(dwr[i], 0) * 10), i))
+        for iid in order:
+            if len(items) >= size:
+                break
+            if fits(iid):
+                items.append(iid)
+                sources.append("share")
+        if len(items) >= min(4, size):
+            out[kind] = StyleBuild(kind, round(by_kind[kind], 4), tuple(items), tuple(sources))
+    # The default follows the most played kind of core when it is an archetype.
+    top = max(by_kind, key=lambda k: by_kind[k])
+    if top in ARCHETYPES and top in out:
+        return top
+    return default

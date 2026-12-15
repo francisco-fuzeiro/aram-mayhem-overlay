@@ -75,14 +75,17 @@ def export_run(store: TierStore, run_id: int, path: Path | str) -> dict:
             items[champion]["boots_reference"] = iid
         else:
             items[champion]["reference"].append(iid)
-    for champion, style, is_default, share, iid in con.execute(
-            "SELECT champion_id, style, is_default, share, item_id FROM style_build "
+    for champion, style, is_default, share, iid, source in con.execute(
+            "SELECT champion_id, style, is_default, share, item_id, source FROM style_build "
             "WHERE run_id=? ORDER BY champion_id, style, slot", (run_id,)):
         if champion not in items:
             continue
         st = items[champion].setdefault("styles", {}).setdefault(
-            style, {"share": round(share, 4), "items": []})
+            style, {"share": round(share, 4), "items": [], "core": []})
         st["items"].append(iid)
+        # Owner 15/12 (B2): the two core items that set the build's direction.
+        if source == "core" and len(st["core"]) < 2:
+            st["core"].append(iid)
         if is_default:
             items[champion]["default_style"] = style
     for champion, stat, weight in con.execute(
