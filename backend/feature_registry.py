@@ -92,7 +92,7 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "anvil.offer_detected": frozenset((
         ("ok", "verified_offer"), ("skipped", "popup_unverified"),
         ("skipped", "tier_ambiguous"), ("skipped", "mixed_tiers"),
-        ("skipped", "incomplete_offer"),
+        ("skipped", "incomplete_offer"), ("skipped", "same_offer_after_pick"),
     )),
     "anvil.offer_render": frozenset((("ok", "rendered"),)),
     "enemy.detection": frozenset((

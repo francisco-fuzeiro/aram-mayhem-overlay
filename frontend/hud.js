@@ -156,6 +156,16 @@
             tierBlock + "</div>" + rows.join("");
     }
 
+    // Owner 15/12 (Lux): the Stat Anvil verdict sits on the cards like the
+    // augment one, with the stat order for the champion below them.
+    function anvilTagHtml(card) {
+        const tier = typeof card.tier === "string" ? card.tier : null;
+        return '<div class="tag-top"><span class="aug-ic">' + esc(initials(card.name || "?")) + "</span>" +
+            '<div class="tag-name">' + esc(card.name || "Shard") + (card.best ? '<span class="best-chip">Best</span>' : "") + "</div>" +
+            (tier ? '<div class="tag-tier"><span class="tier ' + esc(tier) + '">' + esc(tier) + "</span></div>" : "") +
+            "</div>" + (card.reason ? '<div class="rs base"><span>' + esc(card.reason) + "</span></div>" : "");
+    }
+
     function attributionHtml(model, prefix) {
         const a = model.attribution;
         if (!a) return "";
@@ -194,6 +204,30 @@
                 attr.innerHTML = (offer.awaiting_confirm
                     ? "Pick not seen: press Alt+" + (offer.count === 4 ? "1 to 4" : "1, 2 or 3") + ". " : "") +
                     (model.tiers_shown ? attributionHtml(model, (model.champion && model.champion.name ? model.champion.name + " tiers." : "")) : "");
+                attr.style.left = width / 2 + "px";
+                attr.style.top = (TAG_BOTTOM * height + 8 * height / 1080) + "px";
+                attr.classList.remove("hidden");
+            }
+        }
+
+        const anvil = model.anvil;
+        if (!(offer && Array.isArray(offer.slots) && offer.slots.length) &&
+                anvil && Array.isArray(anvil.cards) && anvil.cards.length) {
+            const rects = tagRects(width, height, anvil.count === 4 ? 4 : 3);
+            anvil.cards.forEach((card) => {
+                const r = rects[card.slot];
+                if (!r) return;
+                const el = document.createElement("div");
+                el.className = "tag anvil" + (card.best ? " best" : "");
+                el.style.left = r.left + "px";
+                el.style.width = r.width + "px";
+                el.style.bottom = r.bottom + "px";
+                el.innerHTML = anvilTagHtml(card);
+                tags.appendChild(el);
+            });
+            if (Array.isArray(anvil.order) && anvil.order.length) {
+                attr.textContent = "Stat order" + (model.champion && model.champion.name ? " for " + model.champion.name : "") +
+                    ": " + anvil.order.join(" > ") + " (estimate)";
                 attr.style.left = width / 2 + "px";
                 attr.style.top = (TAG_BOTTOM * height + 8 * height / 1080) + "px";
                 attr.classList.remove("hidden");
@@ -284,7 +318,7 @@
     }
 
     if (typeof module !== "undefined" && module.exports) {
-        module.exports = Object.freeze({cardCentres, tagRects, drawerPosition, reasonIcon, synergyLine, baseLine, tagHtml, drawerHtml});
+        module.exports = Object.freeze({cardCentres, tagRects, drawerPosition, reasonIcon, synergyLine, baseLine, tagHtml, drawerHtml, anvilTagHtml});
     } else {
         start();
     }

@@ -377,3 +377,22 @@ def test_field_3011_partial_reads_and_transitions_end_a_stale_offer(got):
     _tick(state, deps)
     assert state.anvil_offer is None
     assert server._presence_armed(state) is None
+
+
+def test_same_titles_after_a_pick_do_not_reopen_the_popup(got):
+    """Owner 15/12 (Lux): the level 9 Silver Anvil stayed on screen until 12."""
+    from backend.api.server import _presence_step
+    from backend.collectors.card_presence import Probe
+    ids = _ids("Omnivamp Shard", "Tenacity Shard", "Move Speed Shard")
+    other = _ids("Magic Penetration Shard", "Tenacity Shard", "Move Speed Shard")
+    deps, _ = _deps([("detected", ids), ("detected", ids), ("detected", other)])
+    state = _state()
+    _tick(state, deps)
+    for t, cue, slot in ((0.0, "present", "right"), (0.3, "absent", None),
+                         (0.6, "absent", None)):
+        asyncio.run(_presence_step(state, Probe(t, cue, slot), t))
+    _tick(state, deps, now=200.0)
+    assert state.anvil_offer is None
+    assert ("anvil.offer_detected", "skipped", "same_offer_after_pick", None) in got
+    _tick(state, deps, now=300.0)
+    assert state.anvil_offer is not None    # a different popup still opens

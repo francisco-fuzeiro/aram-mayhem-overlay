@@ -1150,6 +1150,26 @@
             : "https://arammeta.com/?ref=mayhem-overlay";
     }
 
+    function hudAnvil(data) {
+        const offer = data && data.anvil_offer;
+        const cards = offer && Array.isArray(offer.cards) ? offer.cards : [];
+        if (!cards.length || cards.length !== offer.count ||
+                cards.some((c) => !Number.isInteger(c.slot))) return null;
+        const scored = cards.filter((c) => typeof c.score === "number" && c.modelled !== false);
+        const best = scored.length ? scored[0] : null;
+        return {
+            count: offer.count,
+            cards: cards.map((c) => ({
+                slot: c.slot, name: c.anvil_name || c.anvil_id || null,
+                tier: typeof c.est_tier === "string" ? c.est_tier : null,
+                reason: typeof c.reason === "string" ? c.reason : null,
+                best: c === best,
+            })),
+            order: (Array.isArray(offer.stat_order) ? offer.stat_order : [])
+                .map((s) => ANVIL_STAT_TEXT[s] || s),
+        };
+    }
+
     function buildHudModel() {
         const data = lastResult;
         if (!data || stale || !data.build_state) return {v: 1, active: false};
@@ -1172,6 +1192,7 @@
             v: 1, active: true,
             champion: {id: bs.champion_id || null, name: bs.champion_name || bs.champion_id || null},
             offer,
+            anvil: hudAnvil(data),
             next: bs.slot_blocked ? {blocked: true} : nextName ? {
                 id: bs.next_item_id ? String(bs.next_item_id) : null, name: nextName,
                 gold: Number.isFinite(Number(bs.gold_to_next)) ? Math.max(0, Number(bs.gold_to_next)) : null,

@@ -162,6 +162,10 @@ class GameState:
         self.anvil_voucher_tier: str | None = None
         self.anvil_epoch: int = 0
         self.anvil_offer = None  # AnvilOfferResolution with status "ok"
+        # Owner 15/12 (Lux, Silver Anvil at level 9 still shown at 12): the
+        # shard ids of the last popup closed with a pick; the same three
+        # titles read again later are not a new popup.
+        self.anvil_closed_ids: tuple = ()
         self.anvil_absent_ticks: int = 0
         self.anvil_prev_counts: dict | None = None
         self.anvil_picked_ids: list[str] = []  # shards picked (cursor-inferred)
@@ -292,6 +296,7 @@ class GameState:
         self.anvil_followup_until = None
         self.anvil_voucher_tier = None
         self.anvil_offer = None
+        self.anvil_closed_ids = ()
         self.anvil_absent_ticks = 0
         self.anvil_prev_counts = None
         self.anvil_picked_ids = []
@@ -3303,20 +3308,50 @@ def _anvil_offer_payload(state: GameState, result) -> dict | None:
     ratings = list(getattr(result, "anvil_offer_ratings", None) or [])
     if offer is None:
         return None
-    estimated = _anvil_offer_estimates(offer, result)
+    taken = _anvil_taken_stats(state)
+    estimated = _anvil_offer_estimates(offer, result, taken)
     if estimated:
         # Audit 24/11: the popup shows the tier-list estimate (tier capped at
         # A, labelled estimate), not the old model's x/10.
         ratings = estimated
     return {"epoch": state.anvil_epoch, "tier": offer.tier,
             "tier_source": offer.tier_source, "count": len(offer.shards),
+            "stat_order": _anvil_stat_order(result, taken),
             "cards": ratings if ratings else [
                 {"anvil_id": s.id, "anvil_name": s.title, "tier": s.tier,
                  "stats": dict(s.stats), "score": None, "modelled": False}
                 for s in offer.shards]}
 
 
-def _anvil_offer_estimates(offer, result) -> list[dict]:
+def _anvil_taken_stats(state: GameState) -> dict[str, int]:
+    """Shards already taken this match, per stat (diminishing returns, owner 15/12)."""
+    from backend.tierdb.anvil_stats import _shard_components
+    catalog_fn = getattr(static_data, "stat_anvil_catalog", None)
+    catalog = (catalog_fn() or {}) if callable(catalog_fn) else {}
+    taken: dict[str, int] = {}
+    for sid in list(getattr(state, "anvil_picked_ids", None) or ()):
+        shard = catalog.get(sid)
+        comps = _shard_components({"stats": dict(shard.stats)}) if shard is not None else None
+        for stat in comps or {}:
+            taken[stat] = taken.get(stat, 0) + 1
+    return taken
+
+
+def _anvil_stat_order(result, taken: dict) -> list[str]:
+    """Owner 15/12: the stats that help this champion most right now."""
+    from backend.tierdb.anvil_stats import stat_order
+    build_state = getattr(result, "build_state", None)
+    champion_id = getattr(build_state, "champion_id", None)
+    if not champion_id or not tier_service.enabled():
+        return []
+    try:
+        demand = (tier_service.provider.items(str(champion_id)) or {}).get("stat_demand") or {}
+    except Exception:
+        return []
+    return stat_order(demand, taken) if demand else []
+
+
+def _anvil_offer_estimates(offer, result, taken: dict | None = None) -> list[dict]:
     """Rate the popup's shards with the tier list demand; [] when unavailable."""
     from backend.tierdb.anvil_stats import rank_anvil_options
     build_state = getattr(result, "build_state", None)
@@ -3339,8 +3374,9 @@ def _anvil_offer_estimates(offer, result) -> list[dict]:
         shards, demand, enemy=getattr(result, "enemy_analysis", None) or {},
         allies=getattr(result, "ally_analysis", None) or {},
         augment_stats=_augment_anvil_boost(getattr(build_state, "chosen_augments", None), sd),
-        reference=reference)
+        reference=reference, taken=taken)
     by_id = {s.id: s for s in offer.shards}
+    slot_of = {s.id: i for i, s in enumerate(offer.shards)}
     cards = []
     for row in ranked:
         shard = by_id.get(row.get("id"))
@@ -3349,7 +3385,7 @@ def _anvil_offer_estimates(offer, result) -> list[dict]:
         cards.append({"anvil_id": shard.id, "anvil_name": shard.title, "tier": shard.tier,
                       "stats": dict(shard.stats), "score": row.get("score"),
                       "est_tier": row.get("tier"), "level": row.get("level"),
-                      "reason": row.get("reason"),
+                      "reason": row.get("reason"), "slot": slot_of.get(shard.id),
                       "modelled": row.get("score") is not None})
     return cards
 
@@ -3555,7 +3591,13 @@ async def _anvil_popup_tick(state: GameState, deps: SimpleNamespace, now: float)
         if action in ("detected", "unchanged") and ids and all(ids):
             state.anvil_absent_ticks = 0
             res = resolve_anvil_offer(ids, catalog, voucher_tier=state.anvil_voucher_tier)
+            if (res.status == "ok" and state.anvil_offer is None and state.anvil_closed_ids
+                    and tuple(s.id for s in res.shards) == state.anvil_closed_ids):
+                feature_diagnostics.record("anvil.offer_detected", "skipped",
+                                           "same_offer_after_pick")
+                return
             if res.status == "ok":
+                state.anvil_closed_ids = ()
                 changed = (state.anvil_offer is None
                            or [s.id for s in state.anvil_offer.shards]
                            != [s.id for s in res.shards])
@@ -3677,6 +3719,7 @@ async def _presence_step(state: GameState, probe, now: float) -> str | None:
             index = ("left", "centre", "right", "fourth").index(slot) if slot else None
             if offer is not None and index is not None and index < len(offer.shards):
                 state.anvil_picked_ids.append(offer.shards[index].id)
+                state.anvil_closed_ids = tuple(s.id for s in offer.shards)
                 feature_diagnostics.record("anvil.pick_inferred", "ok", "cursor_slot")
             else:
                 feature_diagnostics.record("anvil.pick_inferred", "skipped", "cursor_ambiguous")
