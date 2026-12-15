@@ -1239,6 +1239,10 @@ def _record_enemy_detection(enemy: dict | None, snapshot=None) -> None:
         feature_diagnostics.record("enemy.detection", "ok", "all_resolved", analysed)
 
 
+# Owner 15/12: Cassiopeia cannot buy boots (passive), whatever the data says.
+NO_BOOTS = frozenset({"cassiopeia"})
+
+
 def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies, sd,
                           enemy_states=None):
     """Reference build (measured), adapted build (max 3 swaps, >= 0.5) and
@@ -1257,6 +1261,11 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
         record("items.reference_build", "skipped", "no_champion")
         return None
     data = tier_service.provider.items(str(champion_id))
+    # Owner 15/12: forms read from the items bought (Kayn: Rhaast / Shadow).
+    from backend.engine.champion_forms import apply_form
+    data, form_label = apply_form(champion_id, data, owned_ids)
+    if form_label:
+        record("build.champion_form", "ok", "form_from_items")
     if not data or not data.get("reference"):
         record("items.reference_build", "failed",
                "champion_not_in_tierlist" if tier_service.provider.loaded else "export_missing")
@@ -1350,6 +1359,7 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
         "reference": [{"id": i, "name": shown(i)} for i in reference],
         "adapted": [{"id": i, "name": shown(i)} for i in plan],
         "follows": follows,
+        "form": form_label,
         "style": {"id": style, "reason": style_reason,
                   "available": sorted(styles)} if style else None,
         "boots": None,
@@ -1365,10 +1375,12 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
     payload["alternatives"] = _next_item_alternatives(
         plan, owned, finals, strength, context, conflicts, enemy, follows, sd, name,
         situational=situational, by_share=bool(by_share))
-    payload["boots_swap"] = _boots_swap(
+    no_boots = "".join(ch for ch in str(champion_id).lower() if ch.isalnum()) in NO_BOOTS
+    payload["boots_swap"] = None if no_boots else _boots_swap(
         plan, owned_ids, finals, by_share, style if style in ("ap", "ad") else None, sd, name)
     boots_ids = {str(b) for b in (data.get("boots") or {})}
-    boots_id, boots_reason = _context_boots(data.get("boots_reference"), boots_ids, enemy)
+    boots_id, boots_reason = (None, None) if no_boots else _context_boots(
+        data.get("boots_reference"), boots_ids, enemy)
     if boots_id:
         payload["boots"] = {"id": boots_id, "name": name(boots_id), "reason": boots_reason}
     record("items.reference_build", "ok", "attached")
@@ -3222,6 +3234,42 @@ def _finish_match(state: GameState, now: float) -> None:
     _record_match_phase(state, "post_game")
 
 
+FORM_PROBE_SLOTS = (("Passive", "passive"), ("Q", "q"), ("W", "w"), ("E", "e"), ("R", "r"))
+
+
+def _probe_form_abilities(state, snapshot, raw) -> None:
+    """Owner 15/12 (Kayn, step 2): record whether the Live Client ability
+    names change when a form champion transforms. Only 'baseline'/'changed'
+    per slot reaches the event journal; names go to the console log."""
+    from backend.engine.champion_forms import has_forms
+    champion = getattr(snapshot, "champion_id", None)
+    if not champion or not has_forms(champion):
+        return
+    active = raw.get("activePlayer") if isinstance(raw, dict) else None
+    abilities = active.get("abilities") if isinstance(active, dict) else None
+    if not isinstance(abilities, dict):
+        return
+    names = {}
+    for key, slot in FORM_PROBE_SLOTS:
+        entry = abilities.get(key)
+        if isinstance(entry, dict):
+            names[slot] = str(entry.get("displayName") or entry.get("id") or "")
+    match = getattr(state, "match_id", None)
+    probe = getattr(state, "form_probe", None)
+    if not probe or probe.get("match") != match:
+        state.form_probe = {"match": match, "base": dict(names), "seen": set()}
+        logger.info("Form probe (%s): abilities %s", champion, names)
+        for slot in names:
+            event_log.emit("champion_form_probe", slot=slot, state="baseline")
+        return
+    for slot, value in names.items():
+        if value and value != probe["base"].get(slot) and (slot, value) not in probe["seen"]:
+            probe["seen"].add((slot, value))
+            logger.info("Form probe (%s): %s %r -> %r", champion, slot,
+                        probe["base"].get(slot), value)
+            event_log.emit("champion_form_probe", slot=slot, state="changed")
+
+
 def _begin_or_continue_match(
     state: GameState, snapshot: GameSnapshot, raw: dict, flow: object | None,
 ) -> None:
@@ -3418,9 +3466,12 @@ def _anvil_stat_order(result, taken: dict, boost: dict | None = None) -> list[st
     if not champion_id or not tier_service.enabled():
         return []
     try:
-        demand = (tier_service.provider.items(str(champion_id)) or {}).get("stat_demand") or {}
+        data = tier_service.provider.items(str(champion_id)) or {}
     except Exception:
         return []
+    from backend.engine.champion_forms import apply_form
+    data, _form = apply_form(champion_id, data, getattr(build_state, "purchased_items", None))
+    demand = (data or {}).get("stat_demand") or {}
     from backend.tierdb.anvil_stats import with_ratios
     return stat_order(with_ratios(demand, champion_id), taken, boost=boost) if demand else []
 
@@ -3436,6 +3487,9 @@ def _anvil_offer_estimates(offer, result, taken: dict | None = None) -> list[dic
         data = tier_service.provider.items(str(champion_id)) or {}
     except Exception:
         return []
+    from backend.engine.champion_forms import apply_form
+    data, _form = apply_form(champion_id, data, getattr(build_state, "purchased_items", None))
+    data = data or {}
     from backend.tierdb.anvil_stats import with_ratios
     demand = with_ratios(data.get("stat_demand") or {}, champion_id)
     if not demand:
@@ -4054,6 +4108,7 @@ async def _poll_tick_once(state: GameState, deps: SimpleNamespace, now: float) -
             cards_probe_due = False
             async with state.lock:
                 _begin_or_continue_match(state, snapshot, raw, flow)
+                _probe_form_abilities(state, snapshot, raw)
                 # Two observed inventories, same game: detect actual voucher
                 # increments. Do not open a generic 3-slot augment scan:
                 # live Stat Anvil option catalogue/layout is still unknown.

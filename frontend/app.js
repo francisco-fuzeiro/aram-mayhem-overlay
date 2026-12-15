@@ -1514,6 +1514,10 @@
             (mb.boots && mb.boots.name ? " · Boots: " + mb.boots.name +
                 (mb.boots.reason ? " (" + mb.boots.reason + ")" : "") : ""),
             "aug-explain aug-tier");
+        if (typeof mb.form === "string" && mb.form) {
+            // Owner 15/12: the form is read from the items bought (Kayn).
+            line("Form: " + mb.form + " (from your items)", "aug-explain aug-tier");
+        }
         if (mb.follows === "ad" || mb.follows === "ap") {
             // Field 24/11: the build list follows what the player bought.
             line("Following your items (" + (mb.follows === "ad" ? "physical/crit" : "magic") +

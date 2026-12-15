@@ -30,6 +30,10 @@ SCHEMA: dict[str, dict[str, object]] = {
         "status": frozenset(("available", "unavailable", "error")),
         "error_class": frozenset(("none", "http", "connection", "timeout", "request", "parse", "http_404", "refused", "bad_json")),
     },
+    "champion_form_probe": {
+        "slot": frozenset(("passive", "q", "w", "e", "r")),
+        "state": frozenset(("baseline", "changed")),
+    },
     "game_status": {
         "state": frozenset((
             "client_idle", "champ_select", "loading", "live_data_unavailable",

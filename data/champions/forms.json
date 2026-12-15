@@ -1,0 +1,23 @@
+{
+  "version": "champion_forms_2026-12-15",
+  "status": "Approved 15/12 (owner: 'sim'): a champion whose form or path changes the build is read from the finished items bought. Curated, not measured: the data sources do not split forms.",
+  "champions": {
+    "kayn": {
+      "default": "shadow_assassin",
+      "forms": {
+        "rhaast": {
+          "label": "Rhaast",
+          "markers": ["6610", "3071", "3053", "3065", "3748", "6631", "3742", "3075", "3161", "6609"],
+          "reference": ["6610", "3071", "3053", "6333", "3065", "3156"],
+          "demand": {"ad": 0.26, "hp": 0.16, "ah": 0.14, "armor": 0.1, "mr": 0.08,
+                     "omnivamp": 0.08, "heal_shield": 0.06, "tenacity": 0.06,
+                     "lethality": 0.02, "ms": 0.02, "crit": 0.0, "as": 0.01, "ap": 0.0, "mpen": 0.0}
+        },
+        "shadow_assassin": {
+          "label": "Shadow Assassin",
+          "markers": ["6696", "6676", "126697", "6697", "3814", "6694", "6699", "6695", "3142", "6698"]
+        }
+      }
+    }
+  }
+}

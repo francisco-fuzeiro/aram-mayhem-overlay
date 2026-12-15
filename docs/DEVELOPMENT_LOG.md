@@ -1,5 +1,12 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Kayn form from the items bought; Cassiopeia without boots
+
+- Owner 15/12 ("sim"): a permanent form that changes the build is read from the finished items bought (`data/champions/forms.json`, `backend/engine/champion_forms.py`). Kayn: Black Cleaver, Sterak's, Sundered Sky, Spirit Visage, hydras... -> Rhaast (reference Sundered Sky > Black Cleaver > Sterak's > Death's Dance > Spirit Visage > Maw; bruiser stat demand for Anvils); lethality items -> Shadow Assassin (measured data kept). Ties and no markers: no guess. Overlay line "Form: Rhaast (from your items)"; diagnostic `build.champion_form`.
+- Step 2: `_probe_form_abilities` records per slot whether the Live Client ability name changes after the transform (event `champion_form_probe`, enums only; names go to the console log). Detection through the Live Client is switched on only after a real Kayn game confirms it.
+- Owner 15/12: forms that toggle during the game (Gnar, Shyvana, Kai'Sa, Udyr, Nidalee) are out of scope.
+- Cassiopeia cannot buy boots: no boots line and no boots swap (`NO_BOOTS`); the data had Sorcerer's Shoes.
+
 ## 2026-12-15 — Glass Cannon on long-range champions with self-peel
 
 - Owner 15/12: long-range champions with self-peel (CC, shield, blink) stay safe behind, so Glass Cannon's health cap costs little. Rule S29r (+1, situational so it also applies to champions with their own data) on the new list LONG_RANGE_SELF_PEEL (LONG_RANGE_POKE minus Kog'Maw). Owner exception: Lux + Glass Cannon = B.
