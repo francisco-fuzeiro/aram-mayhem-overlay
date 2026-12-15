@@ -1586,3 +1586,9 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Owner report "rerolls do not work / it does not appear". Last match log (19:27-19:47): 5 rerolls, each new card read 2-6 s after the reroll animation and the offer re-rendered with the ledger in agreement (`ocr_mismatch` then `rendered` in the same tick). During those seconds the old card stays hidden on purpose (no tier for a card that is gone).
 - New JS test: a reroll (transition, verified read, ledger update) replaces the card name in the HUD model, not only in the side panel.
 - Gap found: the only reroll hint (`ranker.should_reroll`) needs a legacy fit score on all three cards, which tier-list offers rarely have, and the HUD model never carried it. Now each HUD card with a shown tier C or worse gets a "Reroll" chip once every card on screen has a tier; the best card is never flagged (fallback). Four-card offers too; Stat Anvils excluded.
+
+## 2026-12-15 — BONK! on Nasus: OCR misread of "!" (owner report)
+
+- Owner: BONK! was not recommended on Nasus. The data is right: Nasus BONK! is OP, #2 of 164 (gold), and the in-match adjustment keeps it OP. The strict title matcher needed ratio >= 90; OCR often reads "!" as I, 1, l or |, and "bonki" vs "bonk" is 89, so the card was never identified and got no tier. Probable cause (the logs do not keep OCR text).
+- `slot_title_ocr.strict_match_title`: a run of 1/l/| glued to an all-caps word is read as "!" letters, catalog titles with "!" get an "i" alias of the same augment, and the margin compares against the best other augment. Covers BONK!, BEES!!!, Stats!.
+- Tests `tests/test_bang_titles_1512.py` (10). Python 2549 passed, same 7 local failures.

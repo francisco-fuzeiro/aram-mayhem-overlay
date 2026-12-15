@@ -34,6 +34,17 @@ def _normalize(text: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text.casefold()).split())
 
 
+# Field 15/12 (Nasus, BONK!): OCR reads a title's "!" as I, 1, l or |. On a
+# four-letter title one extra letter drops the ratio to 89 (< 90), so the
+# card was never identified. A run of 1/l/| glued to an all-caps word is read
+# as "!" letters ("i"), and catalog titles with "!" get an "i" alias.
+_BANG_MISREAD = re.compile(r"(?<=[A-Z]{2})[1l|]+(?=\s|$)")
+
+
+def _bang_alias(text: str) -> str:
+    return _normalize(text.replace("!", "i"))
+
+
 def strict_match_title(
     text: str, augment_names: dict[str, str], *,
     trace_slot: str | None = None,
@@ -47,7 +58,7 @@ def strict_match_title(
         emit_f0_trace("augment", "matching", "unknown", "title_input_invalid",
                       source="ocr", slot=trace_slot)
         return None
-    observed = _normalize(text)
+    observed = _normalize(_BANG_MISREAD.sub(lambda m: "i" * len(m.group(0)), text))
     if len(observed) < 4:
         emit_f0_trace("augment", "matching", "unknown", "title_short",
                       source="ocr", slot=trace_slot)
@@ -75,9 +86,13 @@ def strict_match_title(
         normalized = _normalize(name)
         if not normalized:
             continue
-        current = by_title.get(normalized)
-        if current is None or id_priority(aid) < id_priority(current[0]):
-            by_title[normalized] = (aid, name)
+        keys = [normalized]
+        if "!" in name and _bang_alias(name) not in ("", normalized):
+            keys.append(_bang_alias(name))  # same augment, never a rival
+        for key in keys:
+            current = by_title.get(key)
+            if current is None or id_priority(aid) < id_priority(current[0]):
+                by_title[key] = (aid, name)
 
     if not by_title:
         emit_f0_trace("augment", "matching", "unknown", "catalog_empty",
@@ -89,7 +104,8 @@ def strict_match_title(
     ]
     scored.sort(key=lambda row: (-row[0], row[1]))
     best, _, aid, name = scored[0]
-    second = scored[1][0] if len(scored) >= 2 else 0
+    # The runner-up is the best *other* augment: an alias is not a rival.
+    second = next((row[0] for row in scored[1:] if row[2] != aid), 0)
     if best < MATCH_THRESHOLD:
         emit_f0_trace("augment", "matching", "rejected", "below_threshold",
                       source="ocr", slot=trace_slot, similarity=int(best))
