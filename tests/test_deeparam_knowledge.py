@@ -51,12 +51,12 @@ def test_slot_share_champion_then_global():
     assert k.slot_share("1", "9999") is None
 
 
-def test_shipped_file_is_off_and_attributed():
+def test_shipped_file_is_on_and_attributed():
     data = json.loads(DEEPARAM_FILE.read_text(encoding="utf-8"))
-    assert data["settings"]["enabled"] is False
+    assert data["settings"]["enabled"] is True
     assert data["license"] == "MIT" and "Nico Thomas" in data["source"]
     assert len(data["pairs"]) > 500 and len(data["kit"]) > 50
-    assert not load_knowledge().enabled
+    assert load_knowledge().enabled
 
 
 def test_diagnostic_ids_registered():

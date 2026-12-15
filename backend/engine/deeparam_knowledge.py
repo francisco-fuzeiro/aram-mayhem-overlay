@@ -1,7 +1,7 @@
 """DeepARAM augment knowledge (MIT, imported by ``scripts/import_deeparam.py``).
 
-Owner 15/12: a second source for augment synergies, behind a flag that stays
-off until the owner's gold check and the author's confirmation.
+Owner 15/12: a second source for augment synergies (MIT), on by default;
+``settings.enabled`` in the data file switches it off.
 
 * ``pair_vote``: augments already chosen that feed (or clash with) the offered
   one. DeepARAM's points are win-rate points (2 strong, 1 some, negative =

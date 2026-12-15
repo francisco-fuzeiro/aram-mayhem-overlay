@@ -2,9 +2,9 @@
  "version": "deeparam_2ffb6c3",
  "source": "DeepARAM (https://github.com/nicothomas02/DeepARAM), MIT License, Copyright (c) 2026 Nico Thomas. Only the author's own files: augment_synergy_rules.json, kit-interactions.json, item_slots.json.",
  "license": "MIT",
- "status": "Approved 15/12 (owner) behind a flag: off until the gold check and the author's confirmation that MIT covers these data files.",
+ "status": "On since 15/12 (owner: 'é MIT license'): pairs and kit interactions used; item slots imported but not wired into build order. Courtesy question to the author: github.com/nicothomas02/DeepARAM/issues/1403.",
  "settings": {
-  "enabled": false,
+  "enabled": true,
   "kit_enabled": true,
   "pairs_enabled": true,
   "kit_only_confirmed": true,

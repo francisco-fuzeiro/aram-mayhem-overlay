@@ -396,7 +396,7 @@ overlay_width = 320
 - **Backend:** Python 3.11, FastAPI, WebSocket, NumPy, aiosqlite
 - **OCR:** Tesseract, Pillow, rapidfuzz
 - **Overlay:** PyQt6 / pywebview (optional)
-- **Data Sources:** Riot DataDragon, CommunityDragon, AramHex (CC BY-NC 4.0), AramMeta (by permission), [Data: arammayhem.com](https://arammayhem.com/data/) (CC BY 4.0, combo tags)
+- **Data Sources:** Riot DataDragon, CommunityDragon, AramHex (CC BY-NC 4.0), AramMeta (by permission), [Data: arammayhem.com](https://arammayhem.com/data/) (CC BY 4.0, combo tags), [Data: DeepARAM](https://github.com/nicothomas02/DeepARAM) (MIT, augment pairs and kit interactions)
 - **Packaging:** PyInstaller
 
 ## Riot notice and policy status

@@ -1635,3 +1635,4 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Measured with `scripts/evaluate_deeparam_gold.py` on the owner's 16.24 export: owner gold 163/179 before and after (kit fires on 9, 13 with unverified; no tier crosses a label line); arammayhem.com tags 115/180 before and after. Of the 26 labelled kit interactions, 25 are labelled good. Pairs cannot be checked: no pair labels exist.
 - Tests: `tests/test_deeparam_knowledge.py` 8 passed (incl. server with flag on and off); full suite 104 failures/errors identical before and after (network/env, ddragon/cdragon blocked in the container).
 - Next: author's confirmation (issue text in the thread), owner switches the flag on, one match.
+- 15/12 later: owner "é MIT license" → `settings.enabled = true` (pairs + kit interactions live; slots still not wired). README credit added; courtesy issue nicothomas02/DeepARAM#1403.

@@ -171,9 +171,9 @@ Last authored: **2026-11-18**, Europe/Lisbon. Code and product UI must remain **
 
 
 
-## 2026-12-15 — DeepARAM knowledge (flag off)
+## 2026-12-15 — DeepARAM knowledge (on)
 
-`data/augments/deeparam.json` (MIT, DeepARAM 2ffb6c3): 614 augment pairs, 99 kit interactions, item slots. Engine `backend/engine/deeparam_knowledge.py`, off until the owner enables it. Gold check neutral (163/179 both ways). Item slots imported but not yet used for build order.
+`data/augments/deeparam.json` (MIT, DeepARAM 2ffb6c3): 614 augment pairs, 99 kit interactions, item slots. Engine `backend/engine/deeparam_knowledge.py`, ON since 15/12 (owner). Gold check neutral (163/179 both ways). Item slots imported but not yet used for build order.
 
 ## 2026-11-18 — M2/A3 deferred augment confirmation, no automatic picks (draft PR #25)
 

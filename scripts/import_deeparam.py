@@ -16,8 +16,8 @@ licence) is NOT imported:
 
     python scripts/import_deeparam.py PATH_TO_DEEPARAM_CLONE [--commit SHA]
 
-The output keeps ``settings.enabled = false``: nothing changes in the overlay
-until the owner switches it on after the gold check and the author's reply.
+Owner 15/12: on (MIT). Set ``settings.enabled`` to false in the output to
+switch it off.
 """
 from __future__ import annotations
 
@@ -65,9 +65,9 @@ def build(root: Path, commit: str | None = None) -> dict:
                   "Copyright (c) 2026 Nico Thomas. Only the author's own files: "
                   "augment_synergy_rules.json, kit-interactions.json, item_slots.json.",
         "license": "MIT",
-        "status": "Approved 15/12 (owner) behind a flag: off until the gold check and "
-                  "the author's confirmation that MIT covers these data files.",
-        "settings": {"enabled": False, "kit_enabled": True, "pairs_enabled": True,
+        "status": "On since 15/12 (owner): MIT. Courtesy question to the author: "
+                  "github.com/nicothomas02/DeepARAM/issues/1403.",
+        "settings": {"enabled": True, "kit_enabled": True, "pairs_enabled": True,
                      "kit_only_confirmed": True, "pair_points_per_vote": 2.0,
                      "slots_enabled": True},
         "pairs": pairs,
