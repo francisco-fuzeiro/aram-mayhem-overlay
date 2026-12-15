@@ -44,7 +44,8 @@ Play normally to the end.
 - **OK**: worked at least once. **SKIPPED**: chose not to act, with a reason.
 - **FAILED / NOT FIRED**: should have run and did not; the reason points to the cause.
 - Features that should fire every session: `build.item_pool`, `augment.cache_schema`,
-  `build.next_item`, `anvil.catalog_source`, `anvil.popup_watch`, `enemy.detection`, `tierdb.load`, `tierdb.switch`,
+  `build.next_item`, `anvil.catalog_source` (must be `ok verified_catalog` on 16.24; was
+  `skipped catalog_patch_mismatch` until 18441cd), `anvil.popup_watch`, `enemy.detection`, `tierdb.load`, `tierdb.switch`,
   `tierdb.offer_tiers`, `tierdb.offer_render`, `tierdb.champselect_tiers`,
   `tierdb.champselect_render`, `items.reference_build`, `items.build_render`,
   `anvil.stat_estimate`.
@@ -52,7 +53,11 @@ Play normally to the end.
   `augment.stats_parser`, `build.next_item_render`, `tierdb.update`,
   `anvil.voucher_purchase`, `anvil.offer_detected`, `anvil.offer_rating`,
   `anvil.offer_render`, `augment.pick_inferred`, `anvil.pick_inferred`,
-  `tierdb.context_adjust`, `augment.read_latency`. No Stat Anvil in the match = Anvil popup checks stay
+  `tierdb.context_adjust`, `augment.read_latency`,
+  `anvil.shard_from_stats` (shard taken named from the stat jump; matches or corrects the cursor pick),
+  `build.skill_order` / `items.skill_order_render` ("Skills: Q > E > W" line under Next),
+  `build.shop_extra` ("Build complete · Buy: X" after all six items),
+  `mayhem.headliner` (internal; Pentakill cards or level 20+). No Stat Anvil in the match = Anvil popup checks stay
   open, never PASS.
 
 ## Closing rule

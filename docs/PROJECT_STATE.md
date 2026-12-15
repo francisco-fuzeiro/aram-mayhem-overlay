@@ -175,6 +175,8 @@ Last authored: **2026-11-18**, Europe/Lisbon. Code and product UI must remain **
 
 `data/augments/deeparam.json` (MIT, DeepARAM 2ffb6c3): 614 augment pairs, 99 kit interactions, item slots. Engine `backend/engine/deeparam_knowledge.py`, ON since 15/12 (owner). Gold check neutral (163/179 both ways). Item slots imported but not yet used for build order.
 
+15/12 later (PR #110): sim prior D2 on; Stat Anvil catalogue for 16.24 (Anvils were off all of 16.24: `catalog_patch_mismatch`); shard named from the stat jump (D4); augment-to-item rules +Tear upgrades, +Dusk and Dawn/Essence Reaver Spellblade (D11, agreement with DeepARAM 59%→81%); skill max order line (D9); Stat Bonus/elixir after a full build (D7); headliner noted internally (D5). Everything-together check `scripts/evaluate_all_together.py`: data list 158/179 owner, 115/180 arammayhem; shipped 164/179, 123/180; holdout τ 0.612→0.609, top-5 4.58→4.46 pp. Measured and left off: D1, D3, D14, wiki modifiers/ability tags (D13/D10). Not ported: D8 game-state signal (no way to validate; DeepARAM's own archive check found no support), D12 PBE datamine (needs CommunityDragon from the PC). All new UI needs the one-match test.
+
 ## 2026-11-18 — M2/A3 deferred augment confirmation, no automatic picks (draft PR #25)
 
 - Active work is [draft PR #25](https://github.com/francisco-fuzeiro/aram-mayhem-overlay/pull/25), branch `fix/m2-a3-confirm-not-infer-augment-picks`, stacked on successfully validated M2/A2 draft PR #24 (head `ebaac767719633f07b603fcfd85af3da77e3d33e` on [Windows Actions 44404260509](https://github.com/francisco-fuzeiro/aram-mayhem-overlay/actions/runs/44404260509)). `main` untouched; no merges.

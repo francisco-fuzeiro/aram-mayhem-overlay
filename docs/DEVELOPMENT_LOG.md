@@ -1644,3 +1644,8 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - D1 (simulator for augments with no games on the champion): tau −0.12 against their 16.24 lead (169 pairs) → not used; the 14/12 cap C stays.
 - D3 (DeepARAM slot counts to order slots 4-6): order agreement with playaram's main builds 23/29 → 19/29 pairs → not used.
 - BUILD_VERSION 10 so the desktop rebuilds the list.
+
+## 2026-12-15 — DeepARAM rest of the inventory, everything-together check, Anvils on 16.24
+
+Branch `feat/overlay-redesign-v1` (draft PR #110). 91aa66c D4 stat-jump shard reader (port of anvil.rs, MIT). 18441cd Stat Anvil catalogue 16.24: owner PC log showed `anvil.catalog_source skipped catalog_patch_mismatch` in every 16.24 session; public 16.24 bin byte-identical to 16.23 (sha256 494f603d) and the 60 strings equal, checked from the owner's browser. e45863e `scripts/evaluate_all_together.py` (real tier path, planned build, leave-one-out). 3a81878 D11 augment-to-item rules. 194ca3b D9 skill order. ec1204a D7 shop extras. fd99152 D5 headliner (internal). Wiki modifiers and ability tags measured (heal/shield nerfs do not lower heal augments in AramHex; wiki lists cost 1-3 gold labels) and left out. Tests: new files pass; full suite 104 pre-existing offline failures, identical set before and after. Next: owner's one match (checklist rows added).
+
