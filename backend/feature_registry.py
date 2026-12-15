@@ -51,6 +51,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "anvil.shard_from_stats": (False, "Stat jump names the shard taken (DeepARAM D4)"),
     "build.skill_order": (False, "Most used skill max order shown for the build style (DeepARAM D9)"),
     "items.skill_order_render": (False, "Overlay drew the skill max order line"),
+    "mayhem.headliner": (False, "Headliner read from Pentakill cards or Superfans level (internal)"),
     "build.shop_extra": (False, "Stat Bonus or elixir named after a complete build (DeepARAM D7)"),
     "augment.presence_probe": (False, "OCR-free card probe while an offer is read (cue changes)"),
     "augment.ocr_absence_close": (False, "Offer closed because OCR saw no cards for 3 ticks"),
@@ -187,6 +188,8 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
         ("ok", "cursor_slot"), ("skipped", "cursor_ambiguous"),
     )),
     "items.skill_order_render": frozenset((("ok", "rendered"),)),
+    "mayhem.headliner": frozenset((("ok", "pentakill_cards"), ("ok", "superfans_level"),
+                                   ("skipped", "not_seen"))),
     "build.shop_extra": frozenset((("ok", "named"), ("skipped", "nothing_worth"))),
     "build.skill_order": frozenset((
         ("ok", "style"), ("ok", "all_styles"), ("skipped", "no_data"),

@@ -169,6 +169,8 @@ class GameState:
         self.anvil_stats_watch = None
         self.anvil_stats_picks: list[str] = []
         self.elixir_until: dict[str, float] = {}  # kind -> game time it runs out
+        self.headliner: str | None = None  # internal only (DeepARAM D5)
+        self.headliner_checked = False
         # Field fix: OCR-free card presence trail (cue + card under cursor).
         # Positions are reduced to a slot name and never leave memory.
         self.presence_trail: list = []
@@ -296,6 +298,8 @@ class GameState:
         self.anvil_stats_watch = None
         self.anvil_stats_picks = []
         self.elixir_until = {}
+        self.headliner = None
+        self.headliner_checked = False
         self.presence_trail = []
         self.offer_ledger = OfferLedger(AUGMENT_PICK_LEVELS_SORTED)
         screen_watcher.reset()
@@ -3339,6 +3343,20 @@ ANVIL_FOLLOWUP_S = 15.0
 
 
 
+def _headliner_tick(state: GameState, snapshot) -> None:
+    """Note the Mayhem headliner once a signal shows (DeepARAM D5); internal only."""
+    from backend.engine.headliner import detect
+    if state.headliner:
+        return
+    found = detect(getattr(snapshot, "level", None), state.augment_choices)
+    if found:
+        state.headliner = found[0]
+        feature_diagnostics.record("mayhem.headliner", "ok", found[1])
+    elif not state.headliner_checked:
+        state.headliner_checked = True
+        feature_diagnostics.record("mayhem.headliner", "skipped", "not_seen")
+
+
 def _anvil_stats_tick(state: GameState, snapshot, deps: SimpleNamespace, now: float) -> None:
     """Confirm or correct the Stat Anvil pick from the stat jump (DeepARAM D4).
 
@@ -4280,6 +4298,7 @@ async def _poll_tick_once(state: GameState, deps: SimpleNamespace, now: float) -
             await _ocr_absence_close(state, deps)
             await _anvil_popup_tick(state, deps, now)
 
+            _headliner_tick(state, snapshot)
             # Inject overlay augment state
             snapshot.anvil_offer_ids = (
                 [s.id for s in state.anvil_offer.shards] if state.anvil_offer else []
