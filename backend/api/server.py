@@ -659,11 +659,19 @@ def _visible_augment_ids(recommendations, offers) -> list[str]:
     return ids
 
 
+# Owner 15/12 (Lux Gold Anvil): "unless I have Jeweled Gauntlet" -- augments
+# that make a stat worth taking whatever the build says.
+AUGMENT_ANVIL_STATS = {"jeweledgauntlet": {"crit": 1.0}}
+
+
 def _augment_anvil_boost(chosen, sd) -> dict[str, float]:
     """Anvil stats the confirmed augments already lean on (0-1)."""
     boost: dict[str, float] = {}
     for aug in chosen or []:
         augment = sd.get_augment(str(aug)) if hasattr(sd, "get_augment") else None
+        for stat, value in AUGMENT_ANVIL_STATS.get(
+                _norm_name(getattr(augment, "name", None) or aug), {}).items():
+            boost[stat] = max(boost.get(stat, 0.0), value)
         stats = _stat_vector_of(augment)  # audit 24/11: real augments use contribution
         for field_name, stat in _AUGMENT_TO_ANVIL.items():
             value = float(getattr(stats, field_name, 0.0) or 0.0) if stats else 0.0
@@ -1090,7 +1098,15 @@ def _item_context(item, champion, enemy: dict, allies: dict, fate: set,
         # the axis is covered; more vamp replaced Collector/lethality items.
         cut = int(e.get("anti_heal_items") or 0) >= 2
         reasons.append((0.5 if cut else 1.0, "more vamp for your sustain"))
-    if own_sustain >= 0.4 and amp:
+    # Owner 15/12 (Lux test): Spirit Visage and Kaenic Rookern replaced Void
+    # Staff on Lux (her W shield counted as own sustain; "allies lack
+    # frontline" with no enemies known). Damage carries keep these reasons
+    # off unless the item carries their damage stat.
+    role = (getattr(champion, "role", "") or "").lower()
+    carry = role in ("mage", "marksman", "assassin")
+    carry_stat = stats is not None and float(getattr(stats, "ap", 0) or 0) + float(
+        getattr(stats, "ad", 0) or 0) > 0
+    if own_sustain >= 0.4 and amp and (not carry or carry_stat):
         # Owner 24/11: Swain/Maokai/Zac -> Spirit Visage beats another MR item.
         # Visible enemy Grievous Wounds halve that value.
         cut = int(e.get("anti_heal_items") or 0) >= 2
@@ -1118,7 +1134,7 @@ def _item_context(item, champion, enemy: dict, allies: dict, fate: set,
             reasons.append((1.0, "heavy enemy crowd control"))
     a = allies or {}
     if (a.get("known") and a.get("frontline", 1) == 0 and "health" in props
-            and props & {"armor", "magic_resist"}):
+            and props & {"armor", "magic_resist"} and not carry):
         reasons.append((1.0, "allies lack frontline"))
     if not reasons:
         return 0.0, None
@@ -1531,9 +1547,17 @@ def _mark_replaced(alternatives, plan, owned, item, props, name) -> None:
     def defensive(iid):
         return bool(props(iid) & DEFENSIVE_PROPS) and item_archetype(item(iid)) is None
 
+    def pen(iid):
+        return bool(props(iid) & {"magic_pen", "armor_pen"})
+
     for alt in alternatives:
         same = [(n, i) for n, i in late if defensive(i) == defensive(alt["id"])]
-        slot, out = (same or late)[-1]
+        pool = same or late
+        # Owner 15/12 (Lux): every swap took out Void Staff, the build's only
+        # penetration item; keep it unless the alternative brings pen too.
+        if not pen(alt["id"]) and sum(pen(i) for i in plan) <= 1:
+            pool = [t for t in pool if not pen(t[1])] or pool
+        slot, out = pool[-1]
         alt.update(replaces=out, replaces_name=name(out), replaces_slot=slot + 1)
 
 
@@ -3316,7 +3340,9 @@ def _anvil_offer_payload(state: GameState, result) -> dict | None:
         ratings = estimated
     return {"epoch": state.anvil_epoch, "tier": offer.tier,
             "tier_source": offer.tier_source, "count": len(offer.shards),
-            "stat_order": _anvil_stat_order(result, taken),
+            "stat_order": _anvil_stat_order(result, taken, _augment_anvil_boost(
+                getattr(getattr(result, "build_state", None), "chosen_augments", None),
+                static_data)),
             "cards": ratings if ratings else [
                 {"anvil_id": s.id, "anvil_name": s.title, "tier": s.tier,
                  "stats": dict(s.stats), "score": None, "modelled": False}
@@ -3337,7 +3363,7 @@ def _anvil_taken_stats(state: GameState) -> dict[str, int]:
     return taken
 
 
-def _anvil_stat_order(result, taken: dict) -> list[str]:
+def _anvil_stat_order(result, taken: dict, boost: dict | None = None) -> list[str]:
     """Owner 15/12: the stats that help this champion most right now."""
     from backend.tierdb.anvil_stats import stat_order
     build_state = getattr(result, "build_state", None)
@@ -3348,7 +3374,7 @@ def _anvil_stat_order(result, taken: dict) -> list[str]:
         demand = (tier_service.provider.items(str(champion_id)) or {}).get("stat_demand") or {}
     except Exception:
         return []
-    return stat_order(demand, taken) if demand else []
+    return stat_order(demand, taken, boost=boost) if demand else []
 
 
 def _anvil_offer_estimates(offer, result, taken: dict | None = None) -> list[dict]:

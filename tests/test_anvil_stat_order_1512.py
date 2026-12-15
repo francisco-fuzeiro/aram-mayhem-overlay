@@ -34,3 +34,18 @@ def test_stats_already_taken_lose_value():
 def test_stat_order_lists_only_stats_the_build_uses():
     assert stat_order(LUX) == ["ap", "ah", "mpen"]
     assert stat_order(LUX, {"ap": 4})[0] == "ah"
+
+
+def test_jeweled_gauntlet_makes_the_crit_shard_worth_taking():
+    """Owner 15/12: "a não ser que tenha Jeweled Gauntlet"."""
+    ranked = rank_anvil_options(_shards("crit", "as", "mr"), LUX, augment_stats={"crit": 1.0})
+    assert ranked[0]["id"] == "crit" and ranked[0]["reason"] == "fits your augments"
+    assert "crit" in stat_order(LUX, boost={"crit": 1.0})
+
+
+def test_jeweled_gauntlet_is_read_by_name():
+    from types import SimpleNamespace
+    from backend.api.server import _augment_anvil_boost
+    sd = SimpleNamespace(get_augment=lambda i: SimpleNamespace(name="Jeweled Gauntlet",
+                                                               contribution=None))
+    assert _augment_anvil_boost(["x"], sd)["crit"] == 1.0

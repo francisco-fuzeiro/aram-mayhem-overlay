@@ -219,9 +219,15 @@ def stat_value(stat: str, demand: dict[str, float], taken: dict | None = None) -
     return share * TAKEN_DECAY ** int((taken or {}).get(stat, 0))
 
 
-def stat_order(demand: dict[str, float], taken: dict | None = None, n: int = 4) -> list[str]:
-    """Stats in the order they help now (owner 15/12), off-build ones left out."""
+def stat_order(demand: dict[str, float], taken: dict | None = None, n: int = 4,
+               boost: dict | None = None) -> list[str]:
+    """Stats in the order they help now (owner 15/12), off-build ones left out.
+    ``boost``: stats the chosen augments use (0-1, in units of the top stat)."""
     peak = max(demand.values()) if demand else 1.0
+    if boost:
+        demand = {s: demand.get(s, 0.0) + peak * max(0.0, min(float(v), 1.0))
+                  for s, v in {**demand, **boost}.items()}
+        peak = max(demand.values())
     wanted = [s for s in demand if peak > 0 and demand[s] / peak >= OFF_BUILD_SHARE]
     return sorted(wanted, key=lambda s: (-stat_value(s, demand, taken), s))[:n]
 
