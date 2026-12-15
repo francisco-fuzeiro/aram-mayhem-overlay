@@ -23,6 +23,8 @@ from backend.tierdb.augment_tiers import TIER_ORDER  # noqa: E402
 from backend.tierdb.runtime import DEFAULT_EXPORT_FILE, TierListProvider  # noqa: E402
 
 GOLD_FILE = Path(__file__).resolve().parent.parent / "data" / "augments" / "owner_gold.json"
+# Owner 15/12 (site matrix R1): second gold set from arammayhem.com combo tags.
+SECOND_GOLD_FILE = GOLD_FILE.with_name("arammayhem_gold.json")
 GOOD_AT_LEAST = "A"
 BAD_AT_MOST = "C"
 
@@ -58,8 +60,21 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--export", type=Path, default=DEFAULT_EXPORT_FILE)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--gold", type=Path, default=GOLD_FILE,
+                        help="gold file (owner_gold.json or arammayhem_gold.json)")
+    parser.add_argument("--both", action="store_true",
+                        help="print the totals of the owner set and the arammayhem set")
     args = parser.parse_args(argv)
-    report = evaluate(args.export)
+    if args.both:
+        for gold in (GOLD_FILE, SECOND_GOLD_FILE):
+            r = evaluate(args.export, gold)
+            good = [x for x in r["rows"] if x["label"] == "good" and x["ok"] is not None]
+            bad = [x for x in r["rows"] if x["label"] == "bad" and x["ok"] is not None]
+            print(f"{gold.name}: agreed {r['agree']}/{r['labelled']} "
+                  f"(good in A+ {sum(x['ok'] for x in good)}/{len(good)}, "
+                  f"bad in C- {sum(x['ok'] for x in bad)}/{len(bad)})")
+        return 0
+    report = evaluate(args.export, args.gold)
     if args.json:
         print(json.dumps(report, indent=1))
         return 0

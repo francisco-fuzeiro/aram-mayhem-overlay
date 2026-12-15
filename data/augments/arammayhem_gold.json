@@ -1,0 +1,1266 @@
+{
+ "version": "arammayhem_gold_2026-12-15",
+ "status": "Owner 15/12 (site matrix R1): second gold set from the arammayhem.com combo tags (god/strong = good, trap = bad). It agreed with the owner's labels on 26 of 26 shared pairs. Same scoring as owner_gold.json. Data: arammayhem.com (https://arammayhem.com/data/), CC BY 4.0.",
+ "pairs": [
+  {
+   "champion": "brand",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "brand",
+   "augment": "Magic Missile",
+   "augment_id": "1133",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "ryze",
+   "augment": "ADAPt",
+   "augment_id": "1205",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "ryze",
+   "augment": "Mind to Matter",
+   "augment_id": "1056",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "graves",
+   "augment": "Back to Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "aurelionsol",
+   "augment": "Ice Cold",
+   "augment_id": "1044",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "rell",
+   "augment": "Cruelty",
+   "augment_id": "1323",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "rell",
+   "augment": "Courage of the Colossus",
+   "augment_id": "1018",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "lillia",
+   "augment": "Spin To Win",
+   "augment_id": "1214",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "kayle",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "kayn",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "tristana",
+   "augment": "Draw Your Sword",
+   "augment_id": "1134",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "aurora",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "aurora",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "ekko",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "gangplank",
+   "augment": "Back to Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "gangplank",
+   "augment": "Don't Blink",
+   "augment_id": "1026",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "yunara",
+   "augment": "Master of Duality",
+   "augment_id": "1054",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "yunara",
+   "augment": "Tap Dancer",
+   "augment_id": "1081",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "sylas",
+   "augment": "Marksmage",
+   "augment_id": "1129",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "aphelios",
+   "augment": "Back to Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "jhin",
+   "augment": "Back to Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "pantheon",
+   "augment": "Back to Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "ambessa",
+   "augment": "Back to Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "maokai",
+   "augment": "Circle of Death",
+   "augment_id": "1015",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "naafiri",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "naafiri",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "draven",
+   "augment": "Spin To Win",
+   "augment_id": "1214",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "zac",
+   "augment": "Circle of Death",
+   "augment_id": "1015",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "akshan",
+   "augment": "Dual Wield",
+   "augment_id": "1225",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "elise",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "azir",
+   "augment": "Magic Missile",
+   "augment_id": "1133",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "graves",
+   "augment": "Draw Your Sword",
+   "augment_id": "1134",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "vayne",
+   "augment": "Dual Wield",
+   "augment_id": "1225",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "ryze",
+   "augment": "Overflow",
+   "augment_id": "1311",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "aurelionsol",
+   "augment": "Stackosaurus Rex",
+   "augment_id": "1204",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "corki",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "renata",
+   "augment": "Slap Around",
+   "augment_id": "1136",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "renata",
+   "augment": "Cruelty",
+   "augment_id": "1323",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "samira",
+   "augment": "Draw Your Sword",
+   "augment_id": "1134",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "hecarim",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "gwen",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "masteryi",
+   "augment": "Mystic Punch",
+   "augment_id": "1058",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "lucian",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "twitch",
+   "augment": "Fey Magic",
+   "augment_id": "1194",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "udyr",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "azir",
+   "augment": "Marksmage",
+   "augment_id": "1129",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "shaco",
+   "augment": "Clown College",
+   "augment_id": "1310",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "jarvaniv",
+   "augment": "Dive Bomber",
+   "augment_id": "1025",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "mel",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "yone",
+   "augment": "Critical Healing",
+   "augment_id": "1118",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "vladimir",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "karthus",
+   "augment": "Clown College",
+   "augment_id": "1310",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "rumble",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "senna",
+   "augment": "Stackosaurus Rex",
+   "augment_id": "1204",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "samira",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "jayce",
+   "augment": "Purist - Caster",
+   "augment_id": "2018",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "evelynn",
+   "augment": "Bread And Butter",
+   "augment_id": "1103",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "karthus",
+   "augment": "Ultimate Revolution",
+   "augment_id": "1088",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "karthus",
+   "augment": "Infinite Recursion",
+   "augment_id": "1388",
+   "label": "good",
+   "source": "arammayhem.com combo tag god"
+  },
+  {
+   "champion": "shyvana",
+   "augment": "Marksmage",
+   "augment_id": "1129",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Draw Your Sword",
+   "augment_id": "1134",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "mel",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "twistedfate",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "garen",
+   "augment": "Deft",
+   "augment_id": "1022",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "darius",
+   "augment": "Blade Waltz",
+   "augment_id": "1006",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "viktor",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "ambessa",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "ambessa",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "twitch",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "twitch",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "sivir",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "riven",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "pyke",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "heimerdinger",
+   "augment": "It's Killing Time",
+   "augment_id": "1211",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "fiddlesticks",
+   "augment": "Light 'em Up!",
+   "augment_id": "1051",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "thresh",
+   "augment": "Cruelty",
+   "augment_id": "1323",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "nunu",
+   "augment": "Overflow",
+   "augment_id": "1311",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "azir",
+   "augment": "Minionmancer",
+   "augment_id": "1104",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "azir",
+   "augment": "Scopiest Weapons",
+   "augment_id": "1115",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "bard",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "kayle",
+   "augment": "Draw Your Sword",
+   "augment_id": "1134",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "samira",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "neeko",
+   "augment": "From Beginning to End",
+   "augment_id": "1038",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "garen",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "sivir",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "drmundo",
+   "augment": "Protein Shake",
+   "augment_id": "1324",
+   "label": "bad",
+   "source": "arammayhem.com combo tag trap"
+  },
+  {
+   "champion": "morgana",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "fizz",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "lillia",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "veigar",
+   "augment": "Eureka",
+   "augment_id": "1030",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Scopiest Weapons",
+   "augment_id": "1115",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Scoped Weapons",
+   "augment_id": "1170",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "lucian",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "ornn",
+   "augment": "Fey Magic",
+   "augment_id": "1194",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "malzahar",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "jax",
+   "augment": "Upgrade Sheen",
+   "augment_id": "1996",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "kaisa",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "singed",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "missfortune",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "corki",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "garen",
+   "augment": "Blade Waltz",
+   "augment_id": "1006",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "hwei",
+   "augment": "Cruelty",
+   "augment_id": "1323",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "kalista",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "rumble",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "hecarim",
+   "augment": "Ultimate Awakening",
+   "augment_id": "1349",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "sylas",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "sylas",
+   "augment": "Final Form",
+   "augment_id": "1344",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "sylas",
+   "augment": "Ultimate Awakening",
+   "augment_id": "1349",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "seraphine",
+   "augment": "Slap Around",
+   "augment_id": "1136",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "senna",
+   "augment": "Dual Wield",
+   "augment_id": "1225",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "mordekaiser",
+   "augment": "Protein Shake",
+   "augment_id": "1324",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "lux",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "kindred",
+   "augment": "Back to Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "kindred",
+   "augment": "Stackosaurus Rex",
+   "augment_id": "1204",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "rengar",
+   "augment": "Scopiest Weapons",
+   "augment_id": "1115",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "rengar",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "rengar",
+   "augment": "Scoped Weapons",
+   "augment_id": "1170",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "talon",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "ezreal",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "viego",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "urgot",
+   "augment": "Blade Waltz",
+   "augment_id": "1006",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "swain",
+   "augment": "Slap Around",
+   "augment_id": "1136",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "swain",
+   "augment": "Cruelty",
+   "augment_id": "1323",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "aatrox",
+   "augment": "Slap Around",
+   "augment_id": "1136",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "fiddlesticks",
+   "augment": "Clown College",
+   "augment_id": "1310",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "katarina",
+   "augment": "Master of Duality",
+   "augment_id": "1054",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "katarina",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "udyr",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "briar",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "samira",
+   "augment": "Blade Waltz",
+   "augment_id": "1006",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "illaoi",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "illaoi",
+   "augment": "Glass Cannon",
+   "augment_id": "1325",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "gragas",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "kennen",
+   "augment": "Clown College",
+   "augment_id": "1310",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "yorick",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "lissandra",
+   "augment": "Don't Blink",
+   "augment_id": "1026",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "rammus",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "zeri",
+   "augment": "Fey Magic",
+   "augment_id": "1194",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "leblanc",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "nunu",
+   "augment": "Circle of Death",
+   "augment_id": "1015",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "yuumi",
+   "augment": "Circle of Death",
+   "augment_id": "1015",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "sivir",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "kalista",
+   "augment": "Shadow Runner",
+   "augment_id": "1073",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "senna",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "braum",
+   "augment": "Blade Waltz",
+   "augment_id": "1006",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "fizz",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "gangplank",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "zeri",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "monkeyking",
+   "augment": "Blade Waltz",
+   "augment_id": "1006",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "katarina",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "fiddlesticks",
+   "augment": "Blade Waltz",
+   "augment_id": "1006",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "samira",
+   "augment": "Clown College",
+   "augment_id": "1310",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "xinzhao",
+   "augment": "Master of Duality",
+   "augment_id": "1054",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "fiddlesticks",
+   "augment": "Upgrade Zhonya's",
+   "augment_id": "1318",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "leona",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "nautilus",
+   "augment": "Courage of the Colossus",
+   "augment_id": "1018",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "malphite",
+   "augment": "Ultimate Revolution",
+   "augment_id": "1088",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "sett",
+   "augment": "Clown College",
+   "augment_id": "1310",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "illaoi",
+   "augment": "Blade Waltz",
+   "augment_id": "1006",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "sett",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "yasuo",
+   "augment": "Swift and Safe",
+   "augment_id": "1315",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "syndra",
+   "augment": "Cruelty",
+   "augment_id": "1323",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "udyr",
+   "augment": "Scopiest Weapons",
+   "augment_id": "1115",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "diana",
+   "augment": "Critical Healing",
+   "augment_id": "1118",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "zaahen",
+   "augment": "Blade Waltz",
+   "augment_id": "1006",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "sett",
+   "augment": "Back to Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "shaco",
+   "augment": "Back to Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "shaco",
+   "augment": "Don't Blink",
+   "augment_id": "1026",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "morgana",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "janna",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "drmundo",
+   "augment": "Heavy Hitter",
+   "augment_id": "1181",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "senna",
+   "augment": "Draw Your Sword",
+   "augment_id": "1134",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "karthus",
+   "augment": "Eureka",
+   "augment_id": "1030",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "kayle",
+   "augment": "Marksmage",
+   "augment_id": "1129",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "teemo",
+   "augment": "Marksmage",
+   "augment_id": "1129",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "twitch",
+   "augment": "Marksmage",
+   "augment_id": "1129",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  },
+  {
+   "champion": "zyra",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "arammayhem.com combo tag strong"
+  }
+ ]
+}
