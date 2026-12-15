@@ -2,12 +2,12 @@ name: Windows installer
 
 # Builds "ARAM-Oracle-v1.0.<run>-setup.exe" (PyInstaller + Inno Setup).
 # - push to feat/windows-installer or manual run: installer as a run artifact.
-# - push of a tag "release-*" (any branch): also published as the latest
+# - push to branch installer-release, or a tag "release-*": also published as the latest
 #   GitHub Release, which installed copies offer as an update at start-up.
 #   Tags work from unmerged branches, unlike workflow_dispatch.
 on:
   push:
-    branches: [feat/windows-installer]
+    branches: [feat/windows-installer, installer-release]
     tags: ['release-*']
   workflow_dispatch:
 
@@ -64,7 +64,7 @@ jobs:
           path: dist-installer/*.exe
           retention-days: 14
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/release-')
+        if: github.ref == 'refs/heads/installer-release' || startsWith(github.ref, 'refs/tags/release-')
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
