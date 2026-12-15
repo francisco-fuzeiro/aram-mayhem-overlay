@@ -120,6 +120,7 @@ img { display: block; }
 .alt img { width: calc(38 * var(--u)); height: calc(38 * var(--u)); border-radius: calc(6 * var(--u)); }
 .alt b { display: block; font-weight: 700; font-size: calc(18 * var(--u)); line-height: 1.1; }
 .alt span { font-family: var(--font-text); font-size: calc(14 * var(--u)); color: var(--ov-dim); }
+.alt span.swap { display: block; color: var(--ov-gold); }
 .anv { display: flex; flex-wrap: wrap; align-items: center; gap: calc(12 * var(--u));
     font-weight: 600; font-size: calc(16 * var(--u)); }
 .anv span { display: inline-flex; align-items: center; gap: calc(5 * var(--u)); }

@@ -242,6 +242,9 @@
             parts.push('<div class="sec">Or, against this team</div><div class="alts">' +
                 model.alternatives.map((a) => '<div class="alt">' + icon("item", a.id, "", a.name) +
                     "<div><b>" + esc(a.name) + "</b>" + (a.reason ? "<span>" + esc(a.reason) + "</span>" : "") +
+                    // Owner 15/12 (B1): which planned item the option swaps out.
+                    (a.replaces ? '<span class="swap">swap ' + esc(a.replaces.name) +
+                        (a.replaces.slot ? " (item " + a.replaces.slot + ")" : "") + "</span>" : "") +
                     "</div></div>").join("") + "</div>");
         }
         if (model.anvils.length) {

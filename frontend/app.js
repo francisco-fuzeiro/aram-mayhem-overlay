@@ -1179,7 +1179,9 @@
             build,
             alternatives: (Array.isArray(mb.alternatives) ? mb.alternatives : []).slice(0, 3)
                 .filter((a) => a && (a.id || a.name))
-                .map((a) => ({id: a.id ? String(a.id) : null, name: a.name || String(a.id), reason: a.reason || null})),
+                .map((a) => ({id: a.id ? String(a.id) : null, name: a.name || String(a.id), reason: a.reason || null,
+                    replaces: a.replaces ? {id: String(a.replaces), name: a.replaces_name || String(a.replaces),
+                        slot: Number(a.replaces_slot) || null} : null})),
             anvils: (Array.isArray(mb.anvil_stats) ? mb.anvil_stats : []).slice(0, 3)
                 .filter((a) => a && typeof a.stat === "string")
                 .map((a) => ({stat: a.stat, label: ANVIL_STAT_TEXT[a.stat] || a.stat})),
@@ -1499,7 +1501,9 @@
             // Owner 24/11: options to the next item, each with its reason.
             line("Alternatives:", "aug-explain aug-tier");
             for (const a of alts) {
-                line((a.name || a.id) + (a.reason ? " — " + a.reason : ""));
+                line((a.name || a.id) + (a.reason ? " — " + a.reason : "") +
+                    (a.replaces ? " (swap " + (a.replaces_name || a.replaces) +
+                        (a.replaces_slot ? ", item " + a.replaces_slot : "") + ")" : ""));
             }
         }
         const swaps = Array.isArray(mb.swaps) ? mb.swaps : [];

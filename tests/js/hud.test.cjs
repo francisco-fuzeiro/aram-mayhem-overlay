@@ -80,3 +80,10 @@ test("Field 14/12: a flagged weak card shows a Reroll chip", () => {
         adjust: 0, best: true}, {champion: {name: "Sett"}});
     assert.doesNotMatch(plain, /reroll-chip/);
 });
+
+test("Owner 15/12 (B1): an alternative names the planned item it swaps", () => {
+    const html = hud.drawerHtml({champion: {name: "Sett"}, build: [], next: null, anvils: [], enemies: [], threats: [],
+        alternatives: [{id: "3075", name: "Thornmail", reason: "kills healers",
+            replaces: {id: "3065", name: "Spirit Visage", slot: 5}}]});
+    assert.match(html, /swap Spirit Visage \(item 5\)/);
+});

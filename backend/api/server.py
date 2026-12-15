@@ -1466,7 +1466,32 @@ def _next_item_alternatives(plan, owned, finals, strength, context, conflicts,
             break
         rank = (finals.get(iid) or {}).get("rank")
         add(iid, f"also strong on this champion (#{rank})" if rank else "another option")
+    _mark_replaced(chosen[:limit], plan, owned, item, props, name)
     return chosen[:limit]
+
+
+DEFENSIVE_PROPS = {"armor", "magic_resist", "health"}
+
+
+def _mark_replaced(alternatives, plan, owned, item, props, name) -> None:
+    """Owner 15/12 (site matrix B1): each alternative says which planned item
+    it swaps out. Only the late slots (4-6) not bought yet are swapped; a
+    defensive option takes a defensive slot when there is one, otherwise the
+    last open late slot. Nothing is marked while slots 4-6 are all bought."""
+    from backend.tierdb.build_adapt import item_archetype
+
+    owned = set(owned)
+    late = [(n, i) for n, i in enumerate(plan) if n >= 3 and i not in owned]
+    if not late:
+        return
+
+    def defensive(iid):
+        return bool(props(iid) & DEFENSIVE_PROPS) and item_archetype(item(iid)) is None
+
+    for alt in alternatives:
+        same = [(n, i) for n, i in late if defensive(i) == defensive(alt["id"])]
+        slot, out = (same or late)[-1]
+        alt.update(replaces=out, replaces_name=name(out), replaces_slot=slot + 1)
 
 
 TEAR_ID = "3070"
