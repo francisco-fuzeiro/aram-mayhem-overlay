@@ -98,7 +98,8 @@ available at https://www.apache.org/licenses/LICENSE-2.0.
 ### League of Legends Wiki — champion kit conversions
 
 Source: champion pages on https://wiki.leagueoflegends.com (Pyke, Vladimir,
-Rammus, Galio, Malphite, Jhin, Yasuo, Yone, Senna, Tryndamere), checked
+Rammus, Galio, Malphite, Jhin, Yasuo, Yone, Senna, Tryndamere, Zeri) and stat
+pages (Critical strike, Health, Armor, Magic resistance, Attack speed, Mana), checked
 2026-12-15, CC BY-SA 3.0. Attribution: League of Legends Wiki contributors.
 `data/champions/stat_conversions.json` paraphrases the conversion rules and is
 shared under CC BY-SA 3.0, separately from the rest of this repository.

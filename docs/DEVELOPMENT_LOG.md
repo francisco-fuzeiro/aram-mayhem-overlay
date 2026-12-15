@@ -4,6 +4,7 @@
 
 - Owner 15/12 ("na wiki podes confirmar ... para nao ter que apontar tudo"): `data/champions/stat_conversions.json` lists kit conversions checked on the League wiki, with the shard math. `anvil_stats.with_crit_room` applies them (replaces the Yasuo/Yone/Jhin constants): Pyke health -> AD (0.75 of an AD shard), Vladimir health <-> AP, Rammus armor/MR -> AD, Galio MR -> AP, Malphite armor -> AP, Jhin AS -> AD, Yasuo/Yone/Senna crit past the cap -> AD/life steal, Tryndamere crit counted with full Fury (+50%).
 - Checked, no change: Ashe, Nilah, Kalista, Kog'Maw, Ryze (no mana shard).
+- Full pass through the wiki stat pages (Critical strike, Health, Health/Scaling, Armor, Magic resistance, Attack speed, Mana): Zeri added (60% of bonus attack speed past her 1.5 cap becomes AD, `as_cap`); health/armor/MR scalers have no ratios on those pages and already rank defence first in the measured demand, so no change.
 - Stat order changes on the PC export: Pyke ad>hp>lethality>ah; Malphite ap>armor>hp>ah; Galio mr before armor; Jhin ad>as>crit>lethality; Senna/Tryndamere at full crit drop crit. Augment gold sets unchanged by construction (Anvils only).
 
 ## 2026-12-15 — Crit shard worth the crit still missing

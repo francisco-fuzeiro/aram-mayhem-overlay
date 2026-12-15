@@ -39,3 +39,10 @@ def test_wiki_conversions_pyke_vladimir_rammus_tryndamere():
     assert tryn["crit"] < 0.3 * 0.1                      # 50% + 50% Fury = full
     other, _ = with_crit_room(demand, None, {"critChance": 0.5}, "Garen")
     assert abs(other["crit"] - 0.15) < 1e-9
+
+
+def test_zeri_attack_speed_turns_into_ad_only_past_her_cap():
+    demand = {"ad": 0.4, "as": 0.3}
+    low, _ = with_crit_room(demand, None, {"attackSpeed": 1.2}, "Zeri")
+    high, _ = with_crit_room(demand, None, {"attackSpeed": 1.6}, "Zeri")
+    assert low["as"] == 0.3 and abs(high["as"] - (0.3 + 0.6 * 0.4)) < 1e-9

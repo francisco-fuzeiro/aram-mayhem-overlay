@@ -304,6 +304,11 @@ def with_crit_room(demand: dict, boost: dict | None, live_stats,
         worth = factor * float(base.get(dst, 0.0))
         if not src or worth <= 0 or (row.get("past_cap") and not capped):
             continue
+        as_cap = row.get("as_cap")
+        if as_cap is not None:
+            speed = (stats or {}).get("attackSpeed")
+            if not isinstance(speed, (int, float)) or speed < float(as_cap):
+                continue
         if row.get("replace") or row.get("past_cap"):
             demand[src] = max(float(demand.get(src, 0.0)), worth)
         else:
