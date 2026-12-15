@@ -24,4 +24,18 @@ def test_yasuo_keeps_crit_worth_as_ad_past_the_cap_and_jhin_values_attack_speed(
     lux, _ = with_crit_room(demand, None, {"critChance": 1.0}, "Lux")
     assert lux["crit"] < 0.05
     jhin, _ = with_crit_room(demand, None, None, "Jhin")
-    assert abs(jhin["as"] - 0.8 * 0.35) < 1e-9
+    assert abs(jhin["as"] - (0.05 + 0.8 * 0.35)) < 1e-9
+
+
+def test_wiki_conversions_pyke_vladimir_rammus_tryndamere():
+    demand = {"ad": 0.4, "ap": 0.4, "hp": 0.1, "armor": 0.1, "mr": 0.1, "crit": 0.3}
+    pyke, _ = with_crit_room(demand, None, None, "Pyke")
+    assert abs(pyke["hp"] - 0.75 * 0.4) < 1e-9          # health is AD for Pyke
+    vlad, _ = with_crit_room(demand, None, None, "Vladimir")
+    assert vlad["hp"] > demand["hp"] and vlad["ap"] > demand["ap"]
+    rammus, _ = with_crit_room(demand, None, None, "Rammus")
+    assert rammus["armor"] > demand["armor"] and rammus["mr"] > demand["mr"]
+    tryn, _ = with_crit_room(demand, None, {"critChance": 0.5}, "Tryndamere")
+    assert tryn["crit"] < 0.3 * 0.1                      # 50% + 50% Fury = full
+    other, _ = with_crit_room(demand, None, {"critChance": 0.5}, "Garen")
+    assert abs(other["crit"] - 0.15) < 1e-9

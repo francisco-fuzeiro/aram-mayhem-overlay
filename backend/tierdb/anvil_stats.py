@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from functools import lru_cache
 
 # 14 Anvil/item stats. The augment StatVector (12 dims) lacks armor, MR,
 # movement speed, tenacity, omnivamp and heal/shield power, so Anvils use
@@ -254,34 +255,60 @@ def crit_room(live_stats) -> float | None:
     return max(CRIT_FLOOR, 1.0 - crit)
 
 
-# Wiki (Way of the Wanderer / Way of the Hunter, checked 15/12): crit is
-# doubled and every 1% over 100% becomes 0.5 bonus AD. A silver Crit shard
-# (8%) is then 16% -> 8 AD, against 11 AD from an AD shard: 0.73 of it.
-CRIT_EXCESS_TO_AD = {"yasuo": 0.73, "yone": 0.73}
-# Wiki (Jhin, Every Moment Matters): +0.3% total AD per 1% bonus attack
-# speed, and Jhin's attack speed itself barely moves. A silver AS shard (11%)
-# is ~3.3% AD, about 10 AD on a late Jhin vs 11 from an AD shard.
-AS_TO_AD = {"jhin": 0.8}
+# Owner 15/12: kit conversions checked on the wiki (data/champions/
+# stat_conversions.json): a shard of one stat is also worth another.
+CONVERSIONS_PATH = Path(__file__).resolve().parents[2] / "data" / "champions" / "stat_conversions.json"
 
 
 def _key(champion_id) -> str:
     return "".join(ch for ch in str(champion_id or "").lower() if ch.isalnum())
 
 
+@lru_cache(maxsize=1)
+def _conversions() -> tuple[dict, dict]:
+    try:
+        raw = json.loads(CONVERSIONS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, {}
+    rows: dict[str, list] = {}
+    for row in raw.get("conversions") or []:
+        rows.setdefault(_key(row.get("champion")), []).append(row)
+    innate = {_key(k): float((v or {}).get("crit", 0.0))
+              for k, v in (raw.get("innate_crit") or {}).items()}
+    return rows, innate
+
+
 def with_crit_room(demand: dict, boost: dict | None, live_stats,
                    champion_id=None) -> tuple[dict, dict | None]:
-    """Owner 15/12 (Yasuo/Yone: IE + one crit item = 100%): a Crit shard is
-    worth the crit still missing, so demand and boost for crit shrink. On
-    champions that convert the excess (Yasuo, Yone) it keeps its AD worth;
-    Jhin's attack speed is worth its AD."""
+    """Owner 15/12: a Crit shard is worth the crit still missing to the cap
+    (Yasuo/Yone reach it with two items), and kit conversions checked on
+    the wiki add what a shard turns into (Pyke health -> AD, Vladimir
+    health <-> AP, Rammus resistances -> AD, Jhin attack speed -> AD...)."""
+    rows, innate = _conversions()
     key = _key(champion_id)
     demand = dict(demand)
-    ad = float(demand.get("ad", 0.0))
-    if key in AS_TO_AD and ad > 0:
-        demand["as"] = max(float(demand.get("as", 0.0)), AS_TO_AD[key] * ad)
-    room = crit_room(live_stats)
-    if room is None or room >= 1.0:
-        return demand, boost
+    base = dict(demand)
+    stats = dict(live_stats) if isinstance(live_stats, dict) else None
+    if stats is not None and key in innate and isinstance(stats.get("critChance"), (int, float)):
+        crit = float(stats["critChance"])
+        crit = crit / 100.0 if crit > 1.0 else crit
+        stats["critChance"] = crit + innate[key]
+    room = crit_room(stats)
+    capped = room is not None and room < 1.0
+    if capped and "crit" in demand:
+        demand["crit"] = demand["crit"] * room
+    if capped and boost and "crit" in boost:
+        boost = {**boost, "crit": boost["crit"] * room}
+    for row in rows.get(key, ()):
+        src, dst, factor = row.get("from"), row.get("to"), float(row.get("factor") or 0.0)
+        worth = factor * float(base.get(dst, 0.0))
+        if not src or worth <= 0 or (row.get("past_cap") and not capped):
+            continue
+        if row.get("replace") or row.get("past_cap"):
+            demand[src] = max(float(demand.get(src, 0.0)), worth)
+        else:
+            demand[src] = float(demand.get(src, 0.0)) + worth
+    return demand, boost
     if "crit" in demand:
         demand["crit"] = demand["crit"] * room
         if key in CRIT_EXCESS_TO_AD and ad > 0:

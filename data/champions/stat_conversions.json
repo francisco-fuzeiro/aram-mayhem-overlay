@@ -1,0 +1,43 @@
+{
+  "version": "stat_conversions_2026-12-15",
+  "status": "Owner 15/12 ('na wiki podes confirmar'): kit conversions read on the League wiki (CC BY-SA 3.0), checked 15/12. Factor = what one shard of 'from' is worth in shards of 'to' (same tier, gold shard amounts unless noted). Used by the Anvil estimates only.",
+  "conversions": [
+    {"champion": "Pyke", "from": "hp", "to": "ad", "factor": 0.75, "replace": true,
+     "wiki": "Gift of the Drowned Ones: 1 bonus AD per 14 bonus health; bonus health does not raise his maximum health",
+     "math": "375 HP / 14 = 26.8 AD vs 35 AD (gold); 110 / 14 = 7.9 vs 11 (silver)"},
+    {"champion": "Vladimir", "from": "hp", "to": "ap", "factor": 0.25,
+     "wiki": "Crimson Pact: 3.333% bonus health as AP", "math": "375 x 3.333% = 12.5 AP vs 50 AP"},
+    {"champion": "Vladimir", "from": "ap", "to": "hp", "factor": 0.21,
+     "wiki": "Crimson Pact: 160% AP as bonus health", "math": "50 AP x 1.6 = 80 HP vs 375 HP"},
+    {"champion": "Rammus", "from": "armor", "to": "ad", "factor": 0.19,
+     "wiki": "Spiked Shell: bonus AD = 15% total armor + 15% total MR", "math": "45 x 15% = 6.75 AD vs 35 AD"},
+    {"champion": "Rammus", "from": "mr", "to": "ad", "factor": 0.19,
+     "wiki": "Spiked Shell: bonus AD = 15% total armor + 15% total MR", "math": "45 x 15% = 6.75 AD vs 35 AD"},
+    {"champion": "Galio", "from": "mr", "to": "ap", "factor": 0.5,
+     "wiki": "Colossal Smash +60% bonus MR (vs 40% AP); Shield of Durand +4%/+8% reduction per 100 bonus MR",
+     "math": "45 MR x 60% = 27 vs 50 AP x 40% = 20 on the passive; kept at 0.5 since AP scales every ability"},
+    {"champion": "Malphite", "from": "armor", "to": "ap", "factor": 0.6,
+     "wiki": "Ground Slam +40% armor (+60% AP); Thunderclap +15% armor (+20-30% AP)",
+     "math": "Ground Slam: 45 x 40% = 18 vs 50 x 60% = 30"},
+    {"champion": "Jhin", "from": "as", "to": "ad", "factor": 0.8,
+     "wiki": "Every Moment Matters: +0.3% total AD per 1% bonus attack speed; attack speed itself barely moves",
+     "math": "35% AS -> 10.5% AD, ~30 AD on a late Jhin vs 35 AD"},
+    {"champion": "Yasuo", "from": "crit", "to": "ad", "factor": 0.73, "past_cap": true,
+     "wiki": "Way of the Wanderer: crit doubled; every 1% over 100% = 0.5 bonus AD", "math": "8% -> 16% -> 8 AD vs 11 AD (silver)"},
+    {"champion": "Yone", "from": "crit", "to": "ad", "factor": 0.73, "past_cap": true,
+     "wiki": "Way of the Hunter: crit doubled; every 1% over 100% = 0.5 bonus AD", "math": "8% -> 16% -> 8 AD vs 11 AD (silver)"},
+    {"champion": "Senna", "from": "crit", "to": "omnivamp", "factor": 0.4, "past_cap": true,
+     "wiki": "Absolution: every 1% crit over 100% = 0.35% life steal", "math": "25% -> 8.75% life steal vs 20% omnivamp (prismatic)"}
+  ],
+  "innate_crit": {
+    "Tryndamere": {"crit": 0.5, "wiki": "Battle Fury: 0-50% crit chance from Fury (counted at full Fury)"}
+  },
+  "checked_no_change": {
+    "Ashe": "Frost Shot: crits add no damage but crit chance and crit damage raise her attacks: crit keeps its value",
+    "Nilah": "crit chance gives armor pen, healing and Formless Blade damage: crit keeps its value up to the cap",
+    "Kalista": "no stat conversion (windup only reduced 0.75% per 1% AS)",
+    "Kog'Maw": "no stat conversion or cap in the kit",
+    "Ryze": "AP -> bonus mana and abilities scale with bonus mana; no mana Anvil exists",
+    "Cassiopeia": "cannot buy boots (handled in the build)"
+  }
+}

@@ -1,5 +1,11 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Kit conversions from the wiki in the Anvils
+
+- Owner 15/12 ("na wiki podes confirmar ... para nao ter que apontar tudo"): `data/champions/stat_conversions.json` lists kit conversions checked on the League wiki, with the shard math. `anvil_stats.with_crit_room` applies them (replaces the Yasuo/Yone/Jhin constants): Pyke health -> AD (0.75 of an AD shard), Vladimir health <-> AP, Rammus armor/MR -> AD, Galio MR -> AP, Malphite armor -> AP, Jhin AS -> AD, Yasuo/Yone/Senna crit past the cap -> AD/life steal, Tryndamere crit counted with full Fury (+50%).
+- Checked, no change: Ashe, Nilah, Kalista, Kog'Maw, Ryze (no mana shard).
+- Stat order changes on the PC export: Pyke ad>hp>lethality>ah; Malphite ap>armor>hp>ah; Galio mr before armor; Jhin ad>as>crit>lethality; Senna/Tryndamere at full crit drop crit. Augment gold sets unchanged by construction (Anvils only).
+
 ## 2026-12-15 — Crit shard worth the crit still missing
 
 - Owner 15/12 (Yasuo/Yone: Infinity Edge plus one crit item already reach 100%): a Crit shard is worth the crit still missing to the cap, read from the Live Client `critChance` (Yasuo/Yone show the doubled value). Above 90% it keeps 5% of its value. Applied to the popup estimates, "Stat order" and the build panel, including the Jeweled Gauntlet boost (`anvil_stats.crit_room` / `with_crit_room`).
