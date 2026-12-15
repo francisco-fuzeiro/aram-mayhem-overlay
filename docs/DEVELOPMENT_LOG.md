@@ -1673,3 +1673,7 @@ Owner 15/12 (Lux): the AP package lifted Ominous Pact from C to B and "Best"; "r
 ## 2026-12-15 — Scaling augments and flat AP (owner)
 
 Owner 15/12: augments that keep growing (permanent stacks, % amps, quests) end up broken; flat static AP gains less. Rules SCALE_AP (Phenomenal Evil, ADAPt, No Mana No Problem, Wooglet's Witchcap; build with 3+ AP items), SCALE_HP (Tank Engine, Stay Resolute, Steel Your Heart; 2+ health items), SCALE_MANA (Double Time; a mana item), +1 situational step inside the cap. AP package: Witchful Thinking, Lich Brain and Heavy Is The Crown vote 0.5. Gold sets unchanged (owner 164/179, arammayhem 123/180, holdout tau 0.609, top-5 4.46): the 8 labelled pairs with these augments were already right.
+
+## 2026-12-15 — Champion AP ratios, Back to Basics blocks every ultimate augment
+
+`scripts/import_champion_ratios.py` -> `data/champions/scaling_ratios.json` (ability/passive scaling coefficients from DeepARAM's parse of Riot game data, MIT; China block dropped). AP_RATIO_HIGH list (AP share >= 0.8, per-cast AP ratio >= 2.0, 49 champions): SCALE_AP_HIGH gives the full step, other champions half (SCALE_AP vote 0.5). Stat Anvils: ratios add 0.25 of the top stat by scaling share, only to stats the build already uses. Back to Basics: M9/S44b now cover every augment whose wiki text names the ultimate (+ Ultimate Recursion, Arcane Axiom, Jeweled Bracelet, Mosh Monster, Pentakill: DOOM, RISE, Stuck in Here With Me). Gold sets and holdout unchanged (164/179, 123/180, 0.609, 4.46); full suite no new failures.

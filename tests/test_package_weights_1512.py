@@ -19,7 +19,7 @@ def test_scaling_augments_rise_on_a_build_that_feeds_them():
     table = load_table()
     mage = SynergyContext(champion_id="lux", role="Mage", build_tags={"SpellDamage": 5})
     step, reason, rule = table.evaluate("Phenomenal Evil", mage)
-    assert step == 1 and rule == "SCALE_AP"
+    assert step == 1 and rule in ("SCALE_AP", "SCALE_AP_HIGH")
     tank = SynergyContext(champion_id="chogath", role="Tank", build_tags={"Health": 4})
     assert table.evaluate("Tank Engine", tank)[2] == "SCALE_HP"
     adc = SynergyContext(champion_id="jinx", role="Marksman", build_tags={"Damage": 5})
@@ -29,3 +29,33 @@ def test_scaling_augments_rise_on_a_build_that_feeds_them():
 def test_flat_ap_gains_half_a_step_from_the_ap_package():
     table = load_table()
     assert table.vote_scale("PK_AP_SCALING:Witchful Thinking") == 0.5
+
+
+def test_back_to_basics_blocks_every_ultimate_augment():
+    """Owner 15/12: no R after Back to Basics, so no R augments."""
+    from backend.engine.augment_synergies import BLOCK, SynergyContext
+    table = load_table()
+    ctx = SynergyContext(champion_id="lux", chosen=frozenset({"backtobasics"}))
+    for name in ("Ultimate Recursion", "It's Killing Time", "Can't Touch This",
+                 "Arcane Axiom", "Pentakill: DOOM", "RISE"):
+        assert table.evaluate(name, ctx)[0] == BLOCK, name
+    ctx = SynergyContext(champion_id="lux", chosen=frozenset({"ultimaterecursion"}))
+    assert table.evaluate("Back to Basics", ctx)[0] == BLOCK
+
+
+def test_high_ap_ratio_mage_gets_the_full_scaling_step():
+    from backend.engine.augment_synergies import SynergyContext
+    table = load_table()
+    lux = SynergyContext(champion_id="lux", build_tags={"SpellDamage": 4})
+    step, _reason, rule = table.evaluate("Phenomenal Evil", lux)
+    assert (step, rule) == (1, "SCALE_AP_HIGH") and table.vote_scale(rule) == 1.0
+    yasuo = SynergyContext(champion_id="yasuo", build_tags={"SpellDamage": 4})
+    assert table.vote_scale(table.evaluate("Phenomenal Evil", yasuo)[2]) == 0.5
+
+
+def test_ratios_reorder_only_stats_the_build_uses():
+    from backend.tierdb.anvil_stats import with_ratios
+    demand = {"ap": 0.5, "ah": 0.2, "mpen": 0.15, "ad": 0.01}
+    out = with_ratios(demand, "Lux")
+    assert out["ap"] > 0.5 and out["ad"] == 0.01
+    assert with_ratios(demand, "nobody") == demand

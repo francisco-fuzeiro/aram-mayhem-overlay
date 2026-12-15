@@ -20,7 +20,9 @@ known stat abstains ("unmodelled").
 """
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 # 14 Anvil/item stats. The augment StatVector (12 dims) lacks armor, MR,
 # movement speed, tenacity, omnivamp and heal/shield power, so Anvils use
@@ -209,6 +211,31 @@ STAT_LABELS = {"ad": "Attack Damage", "ap": "Ability Power", "as": "Attack Speed
                "ah": "Ability Haste", "crit": "Crit", "ms": "Move Speed",
                "lethality": "Lethality", "mpen": "Magic Pen", "omnivamp": "Omnivamp",
                "tenacity": "Tenacity", "heal_shield": "Heal and Shield Power"}
+
+
+RATIO_WEIGHT = 0.25
+RATIO_FILE = Path(__file__).resolve().parents[2] / "data" / "champions" / "scaling_ratios.json"
+
+
+def _ratio_table() -> dict:
+    try:
+        return json.loads(RATIO_FILE.read_text(encoding="utf-8")).get("champions") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def with_ratios(demand: dict[str, float], champion_id) -> dict[str, float]:
+    """Owner 15/12: the champion's own ability ratios reorder the stats its
+    build already uses (share of scaling x RATIO_WEIGHT of the top stat).
+    A stat the build ignores is never brought in by the ratios alone."""
+    key = "".join(ch for ch in str(champion_id or "").lower() if ch.isalnum())
+    share = (_ratio_table().get(key) or {}).get("share") or {}
+    peak = max(demand.values()) if demand else 0.0
+    if not share or peak <= 0:
+        return dict(demand)
+    return {s: v + (RATIO_WEIGHT * peak * float(share.get(s, 0.0))
+                    if v / peak >= OFF_BUILD_SHARE else 0.0)
+            for s, v in demand.items()}
 
 
 def stat_value(stat: str, demand: dict[str, float], taken: dict | None = None) -> float:

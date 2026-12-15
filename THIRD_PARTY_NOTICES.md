@@ -151,6 +151,8 @@ Augment pair rules, kit interactions and item slot counts imported from
 https://github.com/nicothomas02/DeepARAM (commit 2ffb6c3) by
 scripts/import_deeparam.py; skill max orders (data/skills/skill_orders.json,
 wins dropped) by scripts/import_skill_orders.py; elixir and Stat Bonus values (data/shop/elixir_values.json);
+ability scaling ratios per champion (data/champions/scaling_ratios.json, from
+simulator/data/champions.json; its 101.qq.com block dropped) by scripts/import_champion_ratios.py;
 the simulator run by
 scripts/build_sim_prior.py; and the Stat Anvil stat-jump reader ported in
 backend/collectors/anvil_stats_watch.py (from apps/desktop/src-tauri/src/anvil.rs).

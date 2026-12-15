@@ -510,6 +510,57 @@
     "ULT_ALREADY_CRITS": [
       "Miss Fortune",
       "Jhin"
+    ],
+    "AP_RATIO_HIGH": [
+      "Ahri",
+      "Alistar",
+      "Anivia",
+      "Annie",
+      "Azir",
+      "Bard",
+      "Brand",
+      "Cassiopeia",
+      "Cho'Gath",
+      "Diana",
+      "Ekko",
+      "Fiddlesticks",
+      "Fizz",
+      "Gragas",
+      "Heimerdinger",
+      "Hwei",
+      "Ivern",
+      "Janna",
+      "Karma",
+      "Kassadin",
+      "Kennen",
+      "LeBlanc",
+      "Lissandra",
+      "Lux",
+      "Malphite",
+      "Mel",
+      "Milio",
+      "Morgana",
+      "Nami",
+      "Nautilus",
+      "Neeko",
+      "Orianna",
+      "Rakan",
+      "Rumble",
+      "Ryze",
+      "Sejuani",
+      "Swain",
+      "Syndra",
+      "Tahm Kench",
+      "Taliyah",
+      "Thresh",
+      "Veigar",
+      "Vel'Koz",
+      "Vex",
+      "Xerath",
+      "Zac",
+      "Ziggs",
+      "Zoe",
+      "Zyra"
     ]
   },
   "rules": [
@@ -590,7 +641,14 @@
           "Ultimate Unstoppable",
           "Final Form",
           "It's Killing Time",
-          "Fey Magic"
+          "Fey Magic",
+          "Ultimate Recursion",
+          "Arcane Axiom",
+          "Jeweled Bracelet",
+          "Mosh Monster",
+          "Pentakill: DOOM",
+          "RISE",
+          "Stuck in Here With Me"
         ]
       },
       "evidence": "wiki: Back To Basics locks the ultimate; these augments trigger on casting it (R9 15/12)"
@@ -2699,7 +2757,14 @@
         "Ultimate Unstoppable",
         "Final Form",
         "It's Killing Time",
-        "Fey Magic"
+        "Fey Magic",
+        "Ultimate Recursion",
+        "Arcane Axiom",
+        "Jeweled Bracelet",
+        "Mosh Monster",
+        "Pentakill: DOOM",
+        "RISE",
+        "Stuck in Here With Me"
       ],
       "effect": "block",
       "reason": "Back To Basics removed your ultimate",
@@ -2710,7 +2775,7 @@
           "Back To Basics"
         ]
       },
-      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12; owner 15/12 (Lux): every ultimate augment (wiki text names the ultimate)"
     },
     {
       "id": "M13",
@@ -2747,6 +2812,27 @@
       "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
     },
     {
+      "id": "SCALE_AP_HIGH",
+      "augments": [
+        "Phenomenal Evil",
+        "ADAPt",
+        "No Mana, No Problem",
+        "Quest: Wooglet's Witchcap"
+      ],
+      "effect": 1,
+      "reason": "keeps scaling your Ability Power; your abilities have high AP ratios",
+      "confidence": "certo",
+      "evidence": "wiki: permanent AP stacks / +15% AP / Wooglet's Witchcap; AP ratios from data/champions/scaling_ratios.json (Riot game data via DeepARAM, MIT)",
+      "use": "situational",
+      "when": {
+        "champ": "@AP_RATIO_HIGH",
+        "build_tag_min": {
+          "SpellDamage": 3
+        }
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+    },
+    {
       "id": "SCALE_AP",
       "augments": [
         "Phenomenal Evil",
@@ -2764,7 +2850,8 @@
           "SpellDamage": 3
         }
       },
-      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale",
+      "vote_scale": 0.5
     },
     {
       "id": "SCALE_HP",

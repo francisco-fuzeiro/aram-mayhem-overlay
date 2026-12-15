@@ -3403,7 +3403,8 @@ def _anvil_stat_order(result, taken: dict, boost: dict | None = None) -> list[st
         demand = (tier_service.provider.items(str(champion_id)) or {}).get("stat_demand") or {}
     except Exception:
         return []
-    return stat_order(demand, taken, boost=boost) if demand else []
+    from backend.tierdb.anvil_stats import with_ratios
+    return stat_order(with_ratios(demand, champion_id), taken, boost=boost) if demand else []
 
 
 def _anvil_offer_estimates(offer, result, taken: dict | None = None) -> list[dict]:
@@ -3417,7 +3418,8 @@ def _anvil_offer_estimates(offer, result, taken: dict | None = None) -> list[dic
         data = tier_service.provider.items(str(champion_id)) or {}
     except Exception:
         return []
-    demand = data.get("stat_demand") or {}
+    from backend.tierdb.anvil_stats import with_ratios
+    demand = with_ratios(data.get("stat_demand") or {}, champion_id)
     if not demand:
         return []
     sd = static_data
