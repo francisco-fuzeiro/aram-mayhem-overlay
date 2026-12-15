@@ -1,5 +1,11 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — OP comes from the list, not from context
+
+- Context bonuses (build fit, synergy, affinity, combos) could raise an S augment to OP, giving 6-13 OP per champion (median 8). Now an augment is shown as OP only when its list tier is OP; owner picks keep their tier (`_cap_context_op`, diagnostic `tierdb.op_cap`).
+- Measured with `scripts/evaluate_all_together.py`: owner gold 164/179 and arammayhem 123/180 unchanged, holdout τ 0.609 / top-5 4.46 unchanged; OP per champion 6-9 (median 7) over 30 champions.
+- Top-8 overlap with OP.GG (Teemo, Ezreal, Katarina, Lux) is 10/30 at a93f291, today and with no context, so context bonuses are not the source of the gap. Raising the popularity weight to 2 gives 15/30 and gold 166 but holdout τ 0.576; left to the owner.
+
 ## 2026-12-15 — Site matrix: arammayhem.com combos, mechanic pairs, swap slots
 
 - Owner 15/12 chose all site-matrix rules R1-R14 + B1. Only CC BY / permitted data is used: arammayhem.com's `/data/v1/latest/*.json` (CC BY 4.0, pick rates, combos, items). Their page win rates, tiers and builds are not under the licence and are not used.

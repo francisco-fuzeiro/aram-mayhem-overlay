@@ -41,6 +41,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "items.reference_build": (True, "Server attached reference + adapted build"),
     "items.build_render": (True, "Overlay drew reference/adapted build and Anvil estimates"),
     "tierdb.context_adjust": (False, "In-match ±1 tier context adjustment of offered augments"),
+    "tierdb.op_cap": (False, "Context-raised OP capped to S unless the list tier is OP"),
     "augment.postgame_reconcile": (False, "Live augment picks checked against the match history"),
     "tierdb.impact_holdout": (False, "Local-history holdout verdict for the impact metric"),
     "tierdb.situational_calibration": (False, "Own-games recalibration of the situational augment weights"),
@@ -161,6 +162,7 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "tierdb.context_adjust": frozenset((
         ("ok", "adjusted"), ("ok", "unchanged"), ("skipped", "no_context"),
     )),
+    "tierdb.op_cap": frozenset((("ok", "context_op_capped"),)),
     "augment.postgame_reconcile": frozenset((
         ("ok", "agreed"), ("ok", "corrected"), ("ok", "unmatched"),
         ("skipped", "history_off"), ("skipped", "history_unavailable"),

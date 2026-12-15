@@ -1039,6 +1039,9 @@ def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
             tiers[aid]["signal"], tiers[aid]["signal_reason"] = (sign, reason if sign else None)
             _apply_affinity(tiers[aid], entry, adjust, aid)
             _apply_combo(tiers[aid], entry, adjust, aid)
+    capped = _cap_context_op(tiers)
+    if capped:
+        record("tierdb.op_cap", "ok", "context_op_capped", capped)
     if tiers:
         if adjust is None:
             record("tierdb.context_adjust", "skipped", "no_context")
@@ -1052,6 +1055,21 @@ def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
     else:
         record("tierdb.offer_tiers", "failed", "champion_not_in_tierlist")
     return {"tiers_enabled": True, "augment_tiers": tiers}
+
+
+def _cap_context_op(tiers: dict) -> int:
+    """OP is earned in the list, not by context: an augment whose list tier is
+    not OP is shown at most as S (owner picks keep their tier). Keeps the OP
+    count per champion close to the list's top 5% instead of 6-13."""
+    capped = 0
+    for t in tiers.values():
+        if (t.get("adjusted_tier") == "OP" and t.get("tier") != "OP"
+                and not t.get("owner_pick")):
+            t["adjusted_tier"] = "S"
+            if t.get("tier") == "S":
+                t["adjust"], t["adjust_reason"] = 0, None
+            capped += 1
+    return capped
 
 
 def _annotate_champion_candidates(result: dict) -> dict:
