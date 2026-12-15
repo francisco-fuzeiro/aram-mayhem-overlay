@@ -71,6 +71,19 @@ derives tiers and ranks; win rates and sample sizes are never displayed. If
 the application becomes commercial, this source must be removed or
 authorised in writing; `ingest_aramhex(app_mode="commercial")` refuses it.
 
+### arammayhem.com — ARAM: Mayhem open dataset
+
+Source: https://arammayhem.com/data/ — licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/). Attribution: "Data: arammayhem.com".
+Only the published dataset is used (pick rates, combo catalogue with editorial
+tags, item catalogue); win rates, tiers and builds shown on the site's pages
+are not part of it and are not used. `data/augments/arammayhem_combos.json` is
+a derived subset (single-augment combos with a god/strong/trap tag, names
+mapped to the Mayhem catalogue); the desktop app refreshes it from a local
+per-patch snapshot (`backend/tierdb/arammayhem.py`). arammayhem.com is not
+endorsed by Riot Games and does not endorse this project.
+
 ### PP-OCRv4 text recognition model (PaddleOCR / RapidOCR)
 
 The optional OCR engine uses the PP-OCRv4 recognition model

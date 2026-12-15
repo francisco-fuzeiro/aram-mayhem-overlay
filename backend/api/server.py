@@ -592,8 +592,10 @@ def _arammeta_snapshot(champion) -> None:
     if key in _ARAMMETA_ASKED:
         return
     _ARAMMETA_ASKED.add(key)
-    from backend.tierdb import arammeta
+    from backend.tierdb import arammayhem, arammeta
     arammeta.snapshot_in_background(champion or None)
+    if len(_ARAMMETA_ASKED) == 1:   # once per session: CC BY dataset (owner 15/12)
+        arammayhem.snapshot_in_background()
 
 
 async def _refresh_impact_gate() -> None:
@@ -791,8 +793,16 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
         """Owner 14/12 (proposal 2): champion x stat affinity, +1 tier at most."""
         name = getattr(get_aug(str(aid)), "name", None)
         return affinities.evaluate(name, champion_id) if name else (0, None)
+    from backend.engine.augment_combos import load_combos_table
+    combos = load_combos_table()
+
+    def combo(aid, level=None):
+        """Owner 15/12 (R3-R4): arammayhem.com combo tags, one step at most."""
+        name = getattr(get_aug(str(aid)), "name", None)
+        return combos.evaluate(name, champion_id, level) if name else (0, None)
     adjust.situational = situational
     adjust.affinity = affinity
+    adjust.combo = combo
     return adjust
 
 
@@ -858,6 +868,31 @@ def _apply_affinity(out: dict, entry: dict, adjust, aid) -> None:
                                if out.get("adjust_reason") == reason else "signal_only")
 
 
+def _apply_combo(out: dict, entry: dict, adjust, aid) -> None:
+    """Owner 15/12 (R3-R4): an arammayhem.com "trap" tag lowers the shown
+    tier one step; a "god"/"strong" tag lifts a few-data augment one step
+    past its cap. Blocks skip this; the credit goes in the reason."""
+    from backend.tierdb.augment_tiers import TIER_ORDER
+    from backend.tierdb.context_adjust import shift_tier
+
+    combo = getattr(adjust, "combo", None)
+    base = entry.get("tier")
+    if combo is None or base not in TIER_ORDER or out.get("adjusted_tier") == "E" and base != "E":
+        return
+    step, reason = combo(aid, entry.get("level"))
+    if not step or not reason:
+        return
+    current = out.get("adjusted_tier") or base
+    level = "champion" if step > 0 else entry.get("level")
+    target = shift_tier(current, step, level)
+    if target == "E":   # E stays reserved for blocks and no data
+        target = current
+    if target != current:
+        out["adjusted_tier"], out["adjust"], out["adjust_reason"] = target, step, reason
+    out["signal"], out["signal_reason"] = step, reason
+    feature_diagnostics.record("tierdb.combo", "ok", "lowered" if step < 0 else "raised")
+
+
 def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
     """Tiers of the visible augments. ``adjust(aid) -> (step, reason)`` adds the
     in-match context adjustment (±1 tier, owner decision 23/11); ranks stay."""
@@ -905,6 +940,7 @@ def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
                 if _situational_entry(tiers[aid], entry, champion_id, result):
                     if not result.get("block"):
                         _apply_affinity(tiers[aid], entry, adjust, aid)
+                        _apply_combo(tiers[aid], entry, adjust, aid)
                     continue
             step, reason = (0, None)
             if adjust is not None and entry.get("tier"):
@@ -923,6 +959,7 @@ def _augment_tier_payload(champion_id, augment_ids, adjust=None) -> dict:
             sign = (1 if step > 0 else -1) if step and reason else 0
             tiers[aid]["signal"], tiers[aid]["signal_reason"] = (sign, reason if sign else None)
             _apply_affinity(tiers[aid], entry, adjust, aid)
+            _apply_combo(tiers[aid], entry, adjust, aid)
     if tiers:
         if adjust is None:
             record("tierdb.context_adjust", "skipped", "no_context")
@@ -1861,6 +1898,8 @@ def _browse_sources(champion_id: str | None = None) -> list[dict]:
     out.append({"label": "AramMeta", "url": (
         f"https://arammeta.com/en/champions/{slug}/{ARAMMETA_REF}" if slug
         else f"https://arammeta.com/{ARAMMETA_REF}")})
+    # Owner 15/12: combo tags from the arammayhem.com CC BY 4.0 dataset.
+    out.append({"label": "arammayhem.com", "url": "https://arammayhem.com/data/"})
     return out
 
 
@@ -1897,12 +1936,16 @@ async def tierlist_browse_champion(champion_id: str):
     rows = tier_service.provider.augment_list(cid)
     if entry is None and not rows:
         raise HTTPException(status_code=404, detail="champion not in tier list")
+    from backend.engine.augment_combos import load_combos_table
+    combos = load_combos_table()
     augments = []
     for r in rows:
         aug = static_data.get_augment(r["augment_id"])
-        augments.append({"id": r["augment_id"], "name": aug.name if aug else r["augment_id"],
+        name = aug.name if aug else r["augment_id"]
+        augments.append({"id": r["augment_id"], "name": name,
                          "rarity": r["rarity"], "tier": r["tier"],
-                         "owner_pick": r["owner_pick"], "few_data": r["few_data"]})
+                         "owner_pick": r["owner_pick"], "few_data": r["few_data"],
+                         "combo": combos.tag(name, cid)})
     return {
         "enabled": True,
         "champion": {"id": cid, "name": _champion_name(cid),

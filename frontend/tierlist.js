@@ -74,7 +74,11 @@
 
     function augmentRowHtml(a) {
         const marks = (a.owner_pick ? '<span class="tl-mark owner">Owner\'s pick</span>' : "") +
-            (a.few_data && !a.owner_pick ? '<span class="tl-mark few">Few data</span>' : "");
+            (a.few_data && !a.owner_pick ? '<span class="tl-mark few">Few data</span>' : "") +
+            // Owner 15/12: arammayhem.com combo tags (CC BY 4.0), credited below.
+            (a.combo === "trap" ? '<span class="tl-mark trap" title="Data: arammayhem.com">Trap combo</span>'
+                : (a.combo === "god" || a.combo === "strong")
+                    ? '<span class="tl-mark combo" title="Data: arammayhem.com">Combo</span>' : "");
         const rarity = ["prismatic", "gold", "silver"].includes(a.rarity) ? a.rarity : "";
         return '<div class="tl-aug">' + icon("augment", a) +
             '<span class="tl-rarity ' + rarity + '" title="' + esc(rarity) + '"></span>' +

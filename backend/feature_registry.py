@@ -33,6 +33,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "tierdb.owner_pick": (False, "Owner's own tier shown for an offered augment"),
     "items.augment_pull": (False, "Chosen augment pulls its items forward in the build"),
     "tierdb.affinity": (False, "Champion x stat affinity raised an offered augment"),
+    "tierdb.combo": (False, "arammayhem.com combo tag moved an offered augment"),
     "tierdb.champselect_tiers": (True, "Server attached strength/potential in champ select"),
     "tierdb.champselect_render": (True, "Overlay drew strength/potential in champ select"),
     "items.reference_build": (True, "Server attached reference + adapted build"),
@@ -133,6 +134,7 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "tierdb.owner_pick": frozenset((("ok", "applied"), ("ok", "blocked"))),
     "items.augment_pull": frozenset((("ok", "pulled"), ("skipped", "no_rule_item"))),
     "tierdb.affinity": frozenset((("ok", "raised"), ("ok", "signal_only"))),
+    "tierdb.combo": frozenset((("ok", "raised"), ("ok", "lowered"))),
     "tierdb.champselect_tiers": frozenset((
         ("ok", "annotated"), ("skipped", "tiers_off"), ("skipped", "no_candidates"),
         ("failed", "export_missing"), ("failed", "no_candidate_in_tierlist"),

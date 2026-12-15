@@ -172,3 +172,20 @@ def test_affinity_lifts_a_few_data_augment_past_its_cap(tiers):
     adjust.affinity = lambda aid: (1, "scales with mana")
     t = server._augment_tier_payload("ahri", ["900"], adjust=adjust)["augment_tiers"]["900"]
     assert t["tier"] == "C" and t["adjusted_tier"] == "B"
+
+
+def test_arammayhem_trap_lowers_one_tier_and_never_beats_a_block(tiers):
+    # Owner 15/12 (R3): a "trap" combo tag moves the shown tier down one step,
+    # never into E, and always shows the conflict arrow with the credit.
+    adjust = _adjuster({})
+    adjust.affinity = lambda aid: (0, None)
+    adjust.combo = lambda aid, level=None: ((-1, "known trap combo (Data: arammayhem.com)")
+                                            if aid == "130" else (0, None))
+    t = server._augment_tier_payload("ahri", ["130"], adjust=adjust)["augment_tiers"]["130"]
+    assert t["tier"] == "D" and t["adjusted_tier"] == "D"   # E is for blocks only
+    assert t["signal"] == -1 and "arammayhem" in t["signal_reason"]
+    blocked = _adjuster({}, block="needs mana")
+    blocked.affinity = adjust.affinity
+    blocked.combo = lambda aid, level=None: (1, "known strong combo (Data: arammayhem.com)")
+    t = server._augment_tier_payload("ahri", ["130"], adjust=blocked)["augment_tiers"]["130"]
+    assert t["adjusted_tier"] == "E"

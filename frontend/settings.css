@@ -265,6 +265,8 @@ kbd { color: var(--text); border-radius: 4px; padding: 2px 7px; border: 1px soli
 .tl-mark { font-size: 11px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
 .tl-mark.owner { color: #0b101c; background: var(--cyan); font-weight: 700; }
 .tl-mark.few { color: var(--muted); border: 1px dashed var(--faint); }
+.tl-mark.combo { color: var(--cyan); border: 1px solid var(--cyan); }
+.tl-mark.trap { color: #ff8a8a; border: 1px solid #ff8a8a; }
 .tl-potential { color: var(--faint); font-size: 12px; }
 .tl-credit { color: var(--faint); font-size: 11px; margin: 4px 0 0; }
 .tl-builds { display: grid; gap: 8px; margin-bottom: 10px; }

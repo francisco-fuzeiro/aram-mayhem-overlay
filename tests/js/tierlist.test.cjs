@@ -58,3 +58,12 @@ test("builds show share, core items and no win rate", () => {
     assert.ok(!/win/i.test(html));
     assert.equal(tl.buildsHtml([]), "");
 });
+
+test("arammayhem combo tags show as marks with the credit (owner 15/12)", () => {
+    const html = tl.augmentsHtml(tl.groupByTier([
+        {id: "1", name: "Infernal Conduit", tier: "OP", rarity: "prismatic", combo: "god"},
+        {id: "2", name: "Minionmancer", tier: "B", rarity: "gold", combo: "trap"},
+    ], ""));
+    assert.ok(html.includes(">Combo<") && html.includes(">Trap combo<"));
+    assert.ok(html.includes('title="Data: arammayhem.com"'));
+});
