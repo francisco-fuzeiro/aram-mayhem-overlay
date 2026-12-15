@@ -3,9 +3,9 @@
 `ARAM-Oracle-v1.0.<N>-setup.exe` installs ARAM Oracle for the current Windows
 user (no admin, no Git, no Python). It is built only by GitHub Actions:
 
-1. Actions → **Windows installer** → *Run workflow* on the branch to ship.
-2. `publish = false`: the installer is an artifact of the run (for a test).
-   `publish = true`: it also becomes the latest GitHub Release.
+1. Push to `feat/windows-installer`: the installer is an artifact of the run (test).
+2. Push a tag `release-<anything>` on the commit to ship (any branch): it also
+   becomes the latest GitHub Release `v1.0.<run>`.
 3. Installed copies check the latest release at start-up and offer the
    update; it installs silently and reopens the app.
 
