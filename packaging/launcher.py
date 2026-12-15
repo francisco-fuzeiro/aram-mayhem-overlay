@@ -32,6 +32,33 @@ def _redirect_output() -> None:
     sys.stderr = sys.stderr or stream
 
 
+CREATE_NO_WINDOW = 0x08000000
+
+
+def _hide_child_consoles() -> None:
+    """Start every child process (tesseract.exe, PowerShell) without a console.
+
+    The installed app has no console of its own, so each OCR call would get a
+    fresh console window. pytesseract only asks for SW_HIDE, which Windows 11
+    ignores when Windows Terminal is the default console host: a window flashed
+    several times per second and pulled the fullscreen game out of focus
+    (field report 15/12, v1.0.3). CREATE_NO_WINDOW creates no window at all.
+    """
+    if sys.platform != "win32":
+        return
+    import subprocess
+    original = subprocess.Popen.__init__
+    if getattr(original, "_aram_no_window", False):
+        return
+
+    def init(self, *args, **kwargs):
+        kwargs["creationflags"] = int(kwargs.get("creationflags") or 0) | CREATE_NO_WINDOW
+        original(self, *args, **kwargs)
+
+    init._aram_no_window = True
+    subprocess.Popen.__init__ = init
+
+
 def _use_bundled_tesseract() -> None:
     exe = _app_dir() / "tesseract" / "tesseract.exe"
     if exe.is_file() and not os.environ.get("TESSERACT_PATH"):
@@ -55,19 +82,23 @@ def _self_test(target: str) -> int:
         report["tesseract"] = str(pytesseract.get_tesseract_version())
     except Exception as error:
         report["tesseract"] = f"{type(error).__name__}: {error}"
+    import subprocess
+    report["no_window_children"] = bool(
+        sys.platform != "win32" or getattr(subprocess.Popen.__init__, "_aram_no_window", False))
     from backend.build_info import build_info
     from backend.feature_diagnostics import code_version
     report["build_info"] = build_info()
     report["running_code"] = code_version()
     Path(target).write_text(json.dumps(report, indent=2), encoding="utf-8")
     ok = all(v == "ok" for k, v in report.items() if k.startswith(("backend.", "PyQt6", "onnx")))
-    return 0 if ok and report["running_code"] and "Error" not in report["tesseract"] else 1
+    return 0 if ok and report["no_window_children"] and report["running_code"] and "Error" not in report["tesseract"] else 1
 
 
 def main() -> int:
     import multiprocessing
     multiprocessing.freeze_support()
     _redirect_output()
+    _hide_child_consoles()
     _use_bundled_tesseract()
     if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
         return _self_test(sys.argv[2])
