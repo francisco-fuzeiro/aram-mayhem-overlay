@@ -593,6 +593,13 @@
       "Ziggs",
       "Zoe",
       "Zyra"
+    ],
+    "MIXED_RANGE": [
+      "Nidalee",
+      "Elise",
+      "Jayce",
+      "Gnar",
+      "Kayle"
     ]
   },
   "rules": [

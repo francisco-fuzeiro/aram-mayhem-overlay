@@ -152,6 +152,11 @@ class SynergyTable:
                 return None
             return ctx.hard_cc >= value if key == "hard_cc_min" else ctx.hard_cc <= value
         if key in ("range_lt", "range_gte"):
+            # Owner 15/12: champions with a melee and a ranged form (Nidalee,
+            # Elise, Jayce, Gnar, Kayle before 6) are neither melee-only nor
+            # ranged-only, whatever form the live attack range shows now.
+            if champ in self._champs("@MIXED_RANGE"):
+                return False
             if ctx.attack_range is None:
                 return None
             return ctx.attack_range < value if key == "range_lt" else ctx.attack_range >= value

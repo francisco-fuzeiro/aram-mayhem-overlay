@@ -41,3 +41,15 @@ def test_form_probe_records_only_slot_changes(monkeypatch):
 def test_cassiopeia_never_gets_boots():
     from backend.api import server
     assert "cassiopeia" in server.NO_BOOTS
+
+
+def test_mixed_range_champions_are_neither_melee_nor_ranged_only():
+    from backend.engine.augment_synergies import SynergyContext, load_table
+    table = load_table()
+    for champ in ("Nidalee", "Elise", "Jayce", "Gnar", "Kayle"):
+        step, _reason, _rule = table.evaluate(
+            "Draw Your Sword", SynergyContext(champion_id=champ, attack_range=125.0))
+        assert step != "block", champ
+    step, _reason, _rule = table.evaluate(
+        "Draw Your Sword", SynergyContext(champion_id="Garen", attack_range=175.0))
+    assert step == "block"

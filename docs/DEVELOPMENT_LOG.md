@@ -1,5 +1,10 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Melee + ranged champions
+
+- Owner 15/12: Nidalee, Elise, Jayce, Gnar and Kayle (melee before 6) have a melee and a ranged form, so range rules must not read them as one or the other from the live attack range. New list MIXED_RANGE in synergies.json; `range_lt`/`range_gte` are false for them (Draw Your Sword is no longer blocked when the live range shows the melee form).
+- Range review: the only range-based rules are S50 (Draw Your Sword, live attack range) and the Serpent's Fang weight by role (mage/marksman). Glass Cannon S29r, Skilled Sniper and From Downtown use curated poke lists (Jayce, Nidalee kept: they poke in ranged form). Thornmail rules depend on enemy healing/auto-attacks, not on our range.
+
 ## 2026-12-15 — Kayn form from the items bought; Cassiopeia without boots
 
 - Owner 15/12 ("sim"): a permanent form that changes the build is read from the finished items bought (`data/champions/forms.json`, `backend/engine/champion_forms.py`). Kayn: Black Cleaver, Sterak's, Sundered Sky, Spirit Visage, hydras... -> Rhaast (reference Sundered Sky > Black Cleaver > Sterak's > Death's Dance > Spirit Visage > Maw; bruiser stat demand for Anvils); lethality items -> Shadow Assassin (measured data kept). Ties and no markers: no guess. Overlay line "Form: Rhaast (from your items)"; diagnostic `build.champion_form`.
