@@ -276,6 +276,10 @@ class TierListService:
                         progress=self._set_progress)
                     self.last_error = None
                     diag.record("tierdb.update", "ok", "updated")
+                    # Owner 15/12: without this line the console stopped at
+                    # "building the tier lists" and looked stuck for hours.
+                    logger.info("Tier list update: done (patch %s), tier lists ready",
+                                self.last_update.get("patch"))
                 except Exception as exc:  # reported, never raised into the API
                     logger.warning("Tier list update failed: %s", exc)
                     self.last_error = f"{type(exc).__name__}: {exc}"
