@@ -95,6 +95,14 @@ user runs that script, and verifies its SHA-256. The model binary is not
 redistributed in this repository. A copy of the Apache License 2.0 is
 available at https://www.apache.org/licenses/LICENSE-2.0.
 
+### League of Legends Wiki — champion kit conversions
+
+Source: champion pages on https://wiki.leagueoflegends.com (Pyke, Vladimir,
+Rammus, Galio, Malphite, Jhin, Yasuo, Yone, Senna, Tryndamere), checked
+2026-12-15, CC BY-SA 3.0. Attribution: League of Legends Wiki contributors.
+`data/champions/stat_conversions.json` paraphrases the conversion rules and is
+shared under CC BY-SA 3.0, separately from the rest of this repository.
+
 ### League of Legends Wiki — ARAM: Mayhem augment list
 
 Source: https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments —
