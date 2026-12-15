@@ -1,6 +1,6 @@
 {
-  "version": "kit_synergies_2026-11-25",
-  "status": "Decidido 25/11 (owner): S1-S70 + K1-K34; champion/role-only rules are priors used only when the augment tier does not come from champion games; situational rules share the ±3 pp cap. Corrections to S from AramHex 16.23 applied.",
+  "version": "kit_synergies_2026-12-15",
+  "status": "Decidido 25/11 (owner): S1-S70 + K1-K34; champion/role-only rules are priors used only when the augment tier does not come from champion games; situational rules share the ±3 pp cap. Corrections to S from AramHex 16.23 applied. 15/12 (owner, P1 card): augment packages (same mechanic) - a chosen member raises the others one step; members from the augment descriptions, YOUR.GG pair lists only used to spot the gap.",
   "source": "research/REGRAS_ITEMIZACAO_SITUACIONAL_2026-11-24.md, Part 2 (S1-S70); effects from the LoL wiki MayhemAugmentData module K rules and S corrections: research/SINERGIAS_KIT_AUGMENTS_2026-11-25.md (AramHex 16.23, League wiki).",
   "settings": {
     "enabled": true,
@@ -2937,6 +2937,113 @@
           "3143"
         ]
       }
+    }
+  ],
+  "packages": [
+    {
+      "id": "PK_TANK_HP",
+      "reason": "health package: scales with max Health",
+      "confidence": "certo",
+      "augments": [
+        "Steel Your Heart",
+        "Goliath",
+        "Tank Engine",
+        "Heavy Hitter",
+        "Celestial Body",
+        "Upgrade Immolate",
+        "Slow Cooker",
+        "Circle of Death"
+      ]
+    },
+    {
+      "id": "PK_ON_HIT",
+      "reason": "on-hit package: attacks and on-hit effects",
+      "confidence": "certo",
+      "augments": [
+        "Twice Thrice",
+        "Typhoon",
+        "Dual Wield",
+        "Firebrand",
+        "Light 'Em Up!",
+        "Tap Dancer",
+        "Deft",
+        "Lightning Strikes",
+        "Mystic Punch",
+        "Ethereal Weapon"
+      ]
+    },
+    {
+      "id": "PK_CRIT",
+      "reason": "crit package: more crit chance or more things that crit",
+      "confidence": "certo",
+      "augments": [
+        "Jeweled Gauntlet",
+        "Vulnerability",
+        "It's Critical",
+        "Upgrade Infinity Edge",
+        "Critical Rhythm",
+        "Critical Missile"
+      ]
+    },
+    {
+      "id": "PK_HASTE",
+      "reason": "ability haste package",
+      "confidence": "certo",
+      "augments": [
+        "Recursion",
+        "Infinite Recursion",
+        "Eureka",
+        "With Haste"
+      ]
+    },
+    {
+      "id": "PK_MANA",
+      "reason": "max mana package",
+      "confidence": "certo",
+      "augments": [
+        "Overflow",
+        "Mind to Matter"
+      ]
+    },
+    {
+      "id": "PK_HEAL_SHIELD",
+      "reason": "heal and shield package",
+      "confidence": "certo",
+      "augments": [
+        "All For You",
+        "Sonic Boom",
+        "First-Aid Kit",
+        "Holy Fire",
+        "Windspeaker's Blessing",
+        "Sound Barrier",
+        "Enchanting Butterflies",
+        "Empowered By The Faithful",
+        "Spirit Bomb",
+        "Group Hug"
+      ]
+    },
+    {
+      "id": "PK_BURN",
+      "reason": "burn package: burns stack and Infernal Conduit cuts cooldowns",
+      "confidence": "certo",
+      "augments": [
+        "Firebrand",
+        "Infernal Conduit",
+        "Slow Cooker",
+        "Tormentor",
+        "Holy Fire",
+        "Feel the Burn"
+      ]
+    },
+    {
+      "id": "PK_AP_SCALING",
+      "reason": "ability power scaling package",
+      "confidence": "certo",
+      "augments": [
+        "Phenomenal Evil",
+        "Eureka",
+        "Big Brain"
+      ]
     }
   ]
 }

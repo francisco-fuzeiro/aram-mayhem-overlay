@@ -1592,3 +1592,10 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Owner: BONK! was not recommended on Nasus. The data is right: Nasus BONK! is OP, #2 of 164 (gold), and the in-match adjustment keeps it OP. The strict title matcher needed ratio >= 90; OCR often reads "!" as I, 1, l or |, and "bonki" vs "bonk" is 89, so the card was never identified and got no tier. Probable cause (the logs do not keep OCR text).
 - `slot_title_ocr.strict_match_title`: a run of 1/l/| glued to an all-caps word is read as "!" letters, catalog titles with "!" get an "i" alias of the same augment, and the margin compares against the best other augment. Covers BONK!, BEES!!!, Stats!.
 - Tests `tests/test_bang_titles_1512.py` (10). Python 2549 passed, same 7 local failures.
+
+## 2026-12-15 — Augment packages (owner P1 after the YOUR.GG comparison)
+
+- Comparison with YOUR.GG (50 champions, EUW, read on its public pages; nothing copied): augment top 10 overlap 6.8/10, owner gold list ties (ours 86/167 good pairs in the top 10, theirs 82). Their "best augment synergies" are global co-occurrence lists; only 2 of their 583 pairs existed as our chosen-augment rules.
+- Owner chose P1: `synergies.json` gains `packages` (tank/HP, on-hit, crit, haste, mana, heal/shield, burn, AP scaling). Members come from the augment descriptions. `SynergyTable` expands each package into a situational rule: once one member is chosen, the others move +1 step (same cap; blocks still win; `settings.packages_enabled` switch).
+- Tests: 2 new in `tests/test_augment_synergies.py`. Full suite: same 104 local failures/errors as before the change (network to ddragon/CDragon blocked here, missing local files), no new ones.
+- Not validated on data: AramHex has no augment-pair counts, so the +1 cannot be measured on a holdout; it needs the owner's local history or a pair dataset. Native match NOT TESTED.

@@ -149,3 +149,34 @@ def test_synergy_arrow_survives_when_the_tier_cannot_move(monkeypatch):
     assert t["signal"] == 1 and t["signal_reason"] == "your damage comes from Q"
     out = server._augment_tier_payload("sett", ["1"], adjust=lambda a: (0, None))
     assert out["augment_tiers"]["1"]["signal"] == 0
+
+
+def test_packages_raise_augments_of_the_chosen_package():
+    """Owner 15/12 (P1): a chosen augment raises the other members of its
+    package by one step. Packages come from the augment mechanics, not from
+    any third-party pair list."""
+    table = load_table()
+    data = json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))
+    packages = data["packages"]
+    assert {p["id"] for p in packages} >= {"PK_TANK_HP", "PK_ON_HIT", "PK_CRIT", "PK_HASTE",
+                                           "PK_MANA", "PK_HEAL_SHIELD", "PK_BURN"}
+    for pack in packages:
+        assert len(pack["augments"]) >= 2 and pack["reason"] and pack["confidence"] == "certo"
+    tank = ctx(chosen=frozenset({"goliath"}))
+    step, _reason, rule_id = table.evaluate("Heavy Hitter", tank)
+    assert step == 1 and rule_id == "PK_TANK_HP"
+    assert table.evaluate("Heavy Hitter", ctx())[0] == 0
+    assert table.evaluate("Eureka", ctx(chosen=frozenset({"recursion"})))[2] == "PK_HASTE"
+    assert table.evaluate("Jeweled Gauntlet", ctx(chosen=frozenset({"vulnerability"})))[0] == 1
+    # A package never lifts a blocked augment (Overflow without mana).
+    mana_pick = ctx(chosen=frozenset({"mindtomatter"}), resource="energy")
+    assert table.evaluate("Overflow", mana_pick)[0] == BLOCK
+    # Packages are situational (chosen augments), so they also apply at champion level.
+    assert table.evaluate("Heavy Hitter", tank, champion_level=True)[0] == 1
+
+
+def test_packages_can_be_switched_off():
+    data = json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))
+    data["settings"] = {**data["settings"], "packages_enabled": False}
+    table = SynergyTable(data)
+    assert table.evaluate("Heavy Hitter", ctx(chosen=frozenset({"goliath"})))[0] == 0

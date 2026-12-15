@@ -67,7 +67,7 @@ def _builtin_lists() -> dict[str, frozenset[str]]:
 
 class SynergyTable:
     def __init__(self, data: dict):
-        self.settings = {"enabled": True, "certo_enabled": True,
+        self.settings = {"enabled": True, "certo_enabled": True, "packages_enabled": True,
                          "provavel_needs_history": True, "history_min_games": 30,
                          **(data.get("settings") or {})}
         self.lists = dict(_builtin_lists())
@@ -79,6 +79,28 @@ class SynergyTable:
                 continue
             for aug in rule.get("augments") or []:
                 self.by_augment.setdefault(_norm(aug), []).append(rule)
+        if self.settings.get("packages_enabled", True):
+            for rule in self._package_rules(data.get("packages") or []):
+                for aug in rule["augments"]:
+                    self.by_augment.setdefault(_norm(aug), []).append(rule)
+
+    @staticmethod
+    def _package_rules(packages) -> list[dict]:
+        """Owner 15/12 (P1): a package is a set of augments built on the same
+        mechanic. Once one member is chosen, every other member moves one
+        step (situational, inside the usual cap). Members are defined from
+        the augment descriptions, never from third-party pair lists."""
+        rules = []
+        for pack in packages:
+            if not isinstance(pack, dict) or len(pack.get("augments") or ()) < 2:
+                continue
+            members = list(pack["augments"])
+            rules.append({"id": pack.get("id"), "augments": members,
+                          "effect": int(pack.get("effect", 1)),
+                          "reason": pack.get("reason"),
+                          "confidence": pack.get("confidence", "certo"),
+                          "when": {"chosen_any": members}, "package": True})
+        return rules
 
     def uses_allies(self, rule_id) -> bool:
         """True when the rule depends on the allied team (allies signal)."""
