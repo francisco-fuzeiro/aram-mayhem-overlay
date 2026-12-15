@@ -49,13 +49,16 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "augment.pick_inferred": (False, "Cards vanished; pick read from the card under the cursor"),
     "anvil.pick_inferred": (False, "Shards vanished; pick read from the card under the cursor"),
     "anvil.shard_from_stats": (False, "Stat jump names the shard taken (DeepARAM D4)"),
+    "build.skill_order": (False, "Most used skill max order shown for the build style (DeepARAM D9)"),
+    "items.skill_order_render": (False, "Overlay drew the skill max order line"),
     "augment.presence_probe": (False, "OCR-free card probe while an offer is read (cue changes)"),
     "augment.ocr_absence_close": (False, "Offer closed because OCR saw no cards for 3 ticks"),
 }
 # Only actual browser/overlay rendering may ACK these IDs.
 UI_FEATURES = frozenset(("build.next_item_render", "anvil.offer_render",
                          "tierdb.offer_render", "tierdb.champselect_render",
-                         "items.build_render", "tierdb.offer_shown"))
+                         "items.build_render", "tierdb.offer_shown",
+                         "items.skill_order_render"))
 STATUSES = ("ok", "failed", "skipped")
 FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "build.item_pool": frozenset((
@@ -181,6 +184,10 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     )),
     "anvil.pick_inferred": frozenset((
         ("ok", "cursor_slot"), ("skipped", "cursor_ambiguous"),
+    )),
+    "items.skill_order_render": frozenset((("ok", "rendered"),)),
+    "build.skill_order": frozenset((
+        ("ok", "style"), ("ok", "all_styles"), ("skipped", "no_data"),
     )),
     "anvil.shard_from_stats": frozenset((
         ("ok", "shop_anvil_bought"), ("ok", "matches_cursor"), ("ok", "corrected_cursor"),

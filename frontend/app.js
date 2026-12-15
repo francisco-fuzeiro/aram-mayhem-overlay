@@ -50,6 +50,7 @@
     const buildList = $("build-list");
     const mayhemBuild = $("mayhem-build");
     const buildNext = $("build-next");
+    const skillOrderEl = $("skill-order");
     const dueHint = $("augment-due-hint");
     const augmentRecover = $("augment-recover");
     const offerActionStatus = $("augment-action-status");
@@ -242,6 +243,7 @@
         if (goldEl) goldEl.textContent = "--";
         phaseEl.textContent = "---";
         buildNext.textContent = "Next: unavailable";
+        if (skillOrderEl) { skillOrderEl.textContent = ""; skillOrderEl.classList.add("hidden"); }
         dueHint.classList.add("hidden");
         offerActionStatus.classList.add("hidden");
         buildList.classList.add("hidden");
@@ -1522,7 +1524,29 @@
             reason: "rendered", count: 1});
     }
 
+    // DeepARAM D9: most used skill max order for this build style. Player
+    // count only; never a win rate.
+    function skillOrderText(so) {
+        if (!so || typeof so.max !== "string" || so.max.length !== 3) return "";
+        const order = so.max.split("").join(" > ");
+        const players = Number(so.players);
+        return `Skills: ${order}, R when you can` +
+            (Number.isFinite(players) && players > 0 ? ` (${players} players)` : "");
+    }
+
+    function renderSkillOrder(bs) {
+        if (!skillOrderEl) return;
+        const text = skillOrderText(bs && bs.skill_order);
+        skillOrderEl.textContent = text;
+        skillOrderEl.classList.toggle("hidden", !text);
+        if (text) {
+            wsSend({type: "feature_ack", feature: "items.skill_order_render", status: "ok",
+                reason: "rendered", count: 1});
+        }
+    }
+
     function renderBuild(bs) {
+        renderSkillOrder(bs);
         const nextName = bs && (bs.next_item_name || bs.next_item_id);
         // IDs backed by the observed inventory, including canonicalized
         // explicitly recognized upgrades, are the only evidence of ownership.

@@ -4642,6 +4642,21 @@ def _strip_augment_win_stats(value):
     return value
 
 
+def _skill_order_payload(build_state, sd) -> dict | None:
+    """Most used skill max order for this champion and build style (DeepARAM D9)."""
+    from backend.engine.skill_orders import build_style, skill_order
+    champion = getattr(build_state, "champion_id", None)
+    if not champion:
+        return None
+    items = list(getattr(build_state, "full_build", None) or []) or \
+        list(getattr(build_state, "purchased_items", None) or [])
+    style = build_style(items, getattr(sd, "get_item", lambda _i: None))
+    order = skill_order(champion, style)
+    feature_diagnostics.record("build.skill_order", "ok" if order else "skipped",
+                               ("style" if order.get("style") else "all_styles") if order else "no_data")
+    return order
+
+
 def _serialize_result(
     result: PipelineResult, sd: StaticData, snapshot: GameSnapshot | None = None,
 ) -> dict:
@@ -4703,6 +4718,7 @@ def _serialize_result(
             },
             "reasons": result.build_state.reasons,
             "selected_style": result.build_state.selected_style,
+            "skill_order": _skill_order_payload(result.build_state, sd),
             "data_version": result.build_state.data_version,
             "build_unavailable_reason": result.build_state.build_unavailable_reason,
             "boot_replacement": (

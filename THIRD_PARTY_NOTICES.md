@@ -145,11 +145,15 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-## DeepARAM data (data/augments/deeparam.json)
+## DeepARAM data and code (data/augments/deeparam.json, data/skills/, ports)
 
 Augment pair rules, kit interactions and item slot counts imported from
 https://github.com/nicothomas02/DeepARAM (commit 2ffb6c3) by
-scripts/import_deeparam.py. Only the author's own files are used.
+scripts/import_deeparam.py; skill max orders (data/skills/skill_orders.json,
+wins dropped) by scripts/import_skill_orders.py; the simulator run by
+scripts/build_sim_prior.py; and the Stat Anvil stat-jump reader ported in
+backend/collectors/anvil_stats_watch.py (from apps/desktop/src-tauri/src/anvil.rs).
+Only the author's own files are used.
 
 MIT License
 
