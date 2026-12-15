@@ -1649,6 +1649,37 @@ def _boots_swap(plan, owned_ids, finals, by_share, kind, sd, name) -> dict | Non
             "reason": "move speed and more power" if pick in fast else "more power"}
 
 
+def _finished(iid, sd) -> bool:
+    item = sd.get_item(iid) if iid else None
+    if item is None or str(iid) == "1001":
+        return False
+    return bool(getattr(item, "final", False)) or getattr(item, "item_class", None) in {
+        "final", "legendary", "boots_tier2"}
+
+
+def _full_inventory_sell(owned, plan, candidate, urgent, sd) -> str | None:
+    """With six finished items owned, the one item to sell for ``candidate``.
+
+    A counter (urgent alternative) sells the planned item it replaces; a
+    plan item sells an owned finished item the plan does not hold. Boots
+    only make way for boots. Components never count as finished.
+    """
+    done = sorted(i for i in owned if _finished(i, sd))
+    if len(done) < 6 or not candidate:
+        return None
+    boots = lambda i: bool(getattr(sd.get_item(i), "boots", False))  # noqa: E731
+    if urgent and urgent.get("id") == candidate and urgent.get("replaces") in done:
+        return urgent["replaces"]
+    off_plan = [i for i in done if i not in plan and boots(i) == boots(candidate)]
+    if off_plan:
+        return off_plan[0]
+    same = [i for i in done if boots(i) == boots(candidate)]
+    # every owned item is in the plan (a counter with no named slot): the
+    # last planned one of the same kind gives way
+    in_plan = [i for i in plan if i in same]
+    return in_plan[-1] if in_plan else None
+
+
 def _align_next_with_mayhem_build(build_state: dict, mayhem: dict | None,
                                   current_gold, sd) -> dict:
     """Make Next follow the tier list build shown beside it.
@@ -1715,6 +1746,13 @@ def _align_next_with_mayhem_build(build_state: dict, mayhem: dict | None,
     if candidate is None:
         swap = _boots_swap_next(out, mayhem, current_gold, sd)
         return swap if swap is not None else out
+    # Owner 15/12: a full inventory of finished items keeps getting advice:
+    # Next becomes a swap (sell the owned item the plan or counter replaces).
+    sell = _full_inventory_sell(owned, plan, candidate, urgent, sd)
+    if sell is not None:
+        out["sell_item_id"] = sell
+        out["sell_item_name"] = getattr(sd.get_item(sell), "name", None) or sell
+        feature_diagnostics.record("build.full_swap", "ok", "swap_named")
     if engine_next and canonical(engine_next) == candidate:
         return out
     item = sd.get_item(candidate)

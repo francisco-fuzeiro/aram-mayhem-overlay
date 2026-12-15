@@ -1545,6 +1545,14 @@
         }
     }
 
+    // Owner 15/12: with a full build, which stats to look for on Stat Anvils.
+    function anvilHint(bs) {
+        const pri = bs && Array.isArray(bs.anvil_stat_priorities) ? bs.anvil_stat_priorities : [];
+        if (!pri.length) return "";
+        return " · Anvils: " + pri.slice(0, 3).map((a) =>
+            ANVIL_STAT_TEXT[a.stat] || a.stat).join(" > ");
+    }
+
     function renderBuild(bs) {
         renderSkillOrder(bs);
         const nextName = bs && (bs.next_item_name || bs.next_item_id);
@@ -1560,9 +1568,12 @@
             buildNext.textContent = "Inventory full — free a slot";
         } else if (nextName) {
             const cost = Number(bs.gold_to_next);
-            buildNext.textContent = "Next: " + nextName +
-                (bs.gold_to_next == null || !Number.isFinite(cost) || cost < 0 ? ""
+            const gold = (bs.gold_to_next == null || !Number.isFinite(cost) || cost < 0 ? ""
                     : cost === 0 ? " (ready to buy)" : " (" + cost + "g more)");
+            // Owner 15/12: six finished items keep getting advice as a swap.
+            buildNext.textContent = (bs.sell_item_name
+                ? "Swap: sell " + bs.sell_item_name + " → buy " + nextName
+                : "Next: " + nextName) + gold + anvilHint(bs);
         } else if (bs && !bs.build_unavailable_reason &&
                 Array.isArray(bs.full_build) && bs.full_build.length === 6 &&
                 new Set(bs.full_build).size === 6 &&
@@ -1572,7 +1583,8 @@
             // DeepARAM D7: Stat Bonus or an elixir once the build is done.
             const extra = bs.shop_extra && typeof bs.shop_extra.name === "string"
                 ? bs.shop_extra.name : "";
-            buildNext.textContent = extra ? "Build complete · Buy: " + extra : "Build complete";
+            buildNext.textContent = (extra ? "Build complete · Buy: " + extra : "Build complete")
+                + anvilHint(bs);
         } else {
             // Do not conflate missing shop catalog proof with an unknown
             // inventory or an unverified recipe. Only emit known backend
