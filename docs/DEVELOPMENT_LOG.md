@@ -1,5 +1,10 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Journal says why an augment offer was not drawn
+
+- Field 15/12 (Shaco, level 7): the server read the three cards and attached tiers (one owner pick) but the page sent no `tierdb.offer_shown` at all, so the journal could not say why nothing was drawn. Cause not proven.
+- The page now reports `tierdb.ui_error failed parse|render|hud` when a server message cannot be parsed or rendering throws, and `tierdb.offer_shown skipped no_active_offer` when the scan window is open but the latest ledger offer is not visible.
+
 ## 2026-12-15 — Anvil overlay no longer sticks after the pick
 
 - Cause (PC logs, 15/12 evening): with no card background on screen the anvil ScreenWatcher returns "unchanged" (stage `cards_absent`), and `run_anvil_check` handed back the previous popup's shard ids. The server read that as `titles_matched`, reset the absent counter or reopened the offer, so the anvil panel stayed up for minutes.

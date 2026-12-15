@@ -29,6 +29,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "tierdb.offer_tiers": (True, "Server attached tiers to the visible augment offer"),
     "tierdb.offer_render": (True, "Overlay drew tier lines on the offer cards"),
     "tierdb.offer_shown": (False, "Why the page drew or hid the open augment offer"),
+    "tierdb.ui_error": (False, "Overlay page dropped or failed on a server message"),
     "augment.four_slot_unread": (False, "Which card (1-4) of a four-card offer is still unread"),
     "tierdb.owner_pick": (False, "Owner's own tier shown for an offered augment"),
     "items.augment_pull": (False, "Chosen augment pulls its items forward in the build"),
@@ -63,7 +64,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
 UI_FEATURES = frozenset(("build.next_item_render", "anvil.offer_render",
                          "tierdb.offer_render", "tierdb.champselect_render",
                          "items.build_render", "tierdb.offer_shown",
-                         "items.skill_order_render"))
+                         "items.skill_order_render", "tierdb.ui_error"))
 STATUSES = ("ok", "failed", "skipped")
 FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "build.item_pool": frozenset((
@@ -138,7 +139,10 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "tierdb.offer_shown": frozenset((
         ("ok", "rendered"), ("skipped", "ocr_mismatch"), ("skipped", "not_visible"),
         ("skipped", "epoch_mismatch"), ("skipped", "stale"), ("skipped", "not_detected"),
-        ("skipped", "no_named_slot"),
+        ("skipped", "no_named_slot"), ("skipped", "no_active_offer"),
+    )),
+    "tierdb.ui_error": frozenset((
+        ("failed", "parse"), ("failed", "render"), ("failed", "hud"),
     )),
     # Owner 14/12 (proposal 2): champion x stat affinity table.
     "augment.four_slot_unread": frozenset((("skipped", "slot_unread"),)),
