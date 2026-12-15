@@ -41,6 +41,14 @@ def _cos(a: dict, b: dict) -> float | None:
     return sum(float(a.get(k, 0.0)) * float(b.get(k, 0.0)) for k in keys) / (na * nb)
 
 
+def _all_bought(aug: dict, demand: dict, share: float = 0.1) -> bool:
+    """Owner 15/12 (Apex Inventor on Lux, haste on a mage): a one-stat augment
+    whose stat the build does buy is never "not used", even when another stat
+    dominates the build (cosine of a single stat = its share of the build)."""
+    peak = max(demand.values(), default=0.0)
+    return peak > 0 and all(demand.get(k, 0.0) >= share * peak for k in aug)
+
+
 def _clean(vec: dict | None) -> dict:
     return {k: float(v) for k, v in (vec or {}).items()
             if isinstance(v, (int, float)) and v > 0}
@@ -69,7 +77,7 @@ def context_votes(
         if c is not None:
             if c >= config.fit_up:
                 votes["build"] = (1.0, "fits your build")
-            elif c <= config.fit_down:
+            elif c <= config.fit_down and not _all_bought(aug, _clean(demand)):
                 votes["build"] = (-1.0, "your build does not use these stats")
             else:
                 votes["build"] = (0.0, None)

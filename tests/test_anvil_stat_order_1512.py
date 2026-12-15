@@ -49,3 +49,22 @@ def test_jeweled_gauntlet_is_read_by_name():
     sd = SimpleNamespace(get_augment=lambda i: SimpleNamespace(name="Jeweled Gauntlet",
                                                                contribution=None))
     assert _augment_anvil_boost(["x"], sd)["crit"] == 1.0
+
+
+def test_lich_bane_makes_attack_speed_count():
+    """Owner 15/12: "imagina que faço Lich Bane para dar proc na passiva"."""
+    from backend.api.server import _item_anvil_boost
+    boost = _item_anvil_boost(["3100"])
+    ranked = rank_anvil_options(_shards("crit", "as", "mr"), LUX, augment_stats=boost)
+    assert ranked[0]["id"] == "as"
+    assert "as" in stat_order(LUX, boost=boost)
+    assert _item_anvil_boost(["6655"]) == {}
+
+
+def test_a_bought_stat_is_never_called_unused():
+    from backend.tierdb.context_adjust import context_votes
+    demand = {"ap": 1.0, "cdr": 0.4}
+    votes = context_votes({"cdr": 0.7}, demand=demand)
+    assert votes["build"][0] >= 0          # Apex Inventor on a mage
+    votes = context_votes({"crit": 0.7}, demand=demand)
+    assert votes["build"][0] == -1.0

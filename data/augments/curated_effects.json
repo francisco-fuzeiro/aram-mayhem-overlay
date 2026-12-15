@@ -10,6 +10,10 @@
    "heal_power": 0.5,
    "shield": 0.4
   },
+  "Marksmage": {
+   "attack_speed": 0.5,
+   "ap": 0.3
+  },
   "Apex Inventor": {
    "cdr": 0.7
   },

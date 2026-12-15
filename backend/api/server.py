@@ -659,6 +659,26 @@ def _visible_augment_ids(recommendations, offers) -> list[str]:
     return ids
 
 
+# Owner 15/12 (Lux + Lich Bane): items that make attacks count on a caster.
+# Spellblade (Sheen, Lich Bane, Trinity Force, Iceborn Gauntlet, Essence
+# Reaver) and on-hit (Nashor's Tooth): attack speed then helps.
+ATTACK_ITEMS = {"3057": 0.5, "3100": 0.5, "3078": 0.5, "6662": 0.5, "3508": 0.5,
+                "3115": 1.0}
+
+
+def _anvil_boost(result) -> dict[str, float]:
+    """Stats the chosen augments and the items bought make worth taking."""
+    bs = getattr(result, "build_state", None)
+    owned = list(getattr(bs, "purchased_items", None) or [])
+    return {**_item_anvil_boost(owned),
+            **_augment_anvil_boost(getattr(bs, "chosen_augments", None), static_data)}
+
+
+def _item_anvil_boost(owned) -> dict[str, float]:
+    attack = max((ATTACK_ITEMS.get(str(i), 0.0) for i in owned or ()), default=0.0)
+    return {"as": attack} if attack else {}
+
+
 # Owner 15/12 (Lux Gold Anvil): "unless I have Jeweled Gauntlet" -- augments
 # that make a stat worth taking whatever the build says.
 AUGMENT_ANVIL_STATS = {"jeweledgauntlet": {"crit": 1.0}}
@@ -716,9 +736,16 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
     demand: dict = {}
     champion = sd.get_champion(champion_id) if hasattr(sd, "get_champion") else None
     items = [e.get("id") for e in ((mayhem or {}).get("adapted") or [])]
-    for source in [champion] + [sd.get_item(i) for i in items if i]:
+    bought = [i for i in (getattr(live, "purchased_items", None) or []) if i not in items]
+    for source in [champion] + [sd.get_item(i) for i in items + bought if i]:
         for k, v in (vec(source) or {}).items():
             demand[k] = demand.get(k, 0.0) + v
+    # Owner 15/12 ("imagina que faço Lich Bane"): Spellblade / on-hit items
+    # bought make attacks part of the build, whatever the usual build says.
+    attack = max((ATTACK_ITEMS.get(str(i), 0.0) for i in bought), default=0.0)
+    if attack:
+        peak = max(demand.values(), default=1.0) or 1.0
+        demand["attack_speed"] = demand.get("attack_speed", 0.0) + attack * peak
     get_aug = getattr(sd, "get_augment", lambda _a: None)
     chosen = [v for v in (vec(get_aug(str(a))) for a in (chosen_augments or [])) if v]
     try:
@@ -1330,9 +1357,12 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
     if not demand:
         record("anvil.stat_estimate", "skipped", "no_demand")
         return payload
-    boost = _augment_anvil_boost(chosen, sd)
+    boost = {**_item_anvil_boost(owned_ids), **_augment_anvil_boost(chosen, sd)}
     ranked = rank_anvil_options([{"id": s, "stat": s} for s in ANVIL_STATS], demand,
                                 enemy=enemy, allies=allies, augment_stats=boost)
+    # Owner 15/12: the panel lists stats the champion uses, not survival fillers.
+    ranked = [r for r in ranked if not str(r.get("reason") or "").startswith(
+        ("survival", "this champion's build does not use"))] or ranked
     payload["anvil_stats"] = [{"stat": r["stat"], "tier": r["tier"], "level": r["level"],
                                "reason": r["reason"]} for r in ranked[:3]]
     record("anvil.stat_estimate", "ok", "estimated", len(payload["anvil_stats"]))
@@ -3340,9 +3370,7 @@ def _anvil_offer_payload(state: GameState, result) -> dict | None:
         ratings = estimated
     return {"epoch": state.anvil_epoch, "tier": offer.tier,
             "tier_source": offer.tier_source, "count": len(offer.shards),
-            "stat_order": _anvil_stat_order(result, taken, _augment_anvil_boost(
-                getattr(getattr(result, "build_state", None), "chosen_augments", None),
-                static_data)),
+            "stat_order": _anvil_stat_order(result, taken, _anvil_boost(result)),
             "cards": ratings if ratings else [
                 {"anvil_id": s.id, "anvil_name": s.title, "tier": s.tier,
                  "stats": dict(s.stats), "score": None, "modelled": False}
@@ -3399,7 +3427,7 @@ def _anvil_offer_estimates(offer, result, taken: dict | None = None) -> list[dic
     ranked = rank_anvil_options(
         shards, demand, enemy=getattr(result, "enemy_analysis", None) or {},
         allies=getattr(result, "ally_analysis", None) or {},
-        augment_stats=_augment_anvil_boost(getattr(build_state, "chosen_augments", None), sd),
+        augment_stats=_anvil_boost(result),
         reference=reference, taken=taken)
     by_id = {s.id: s for s in offer.shards}
     slot_of = {s.id: i for i, s in enumerate(offer.shards)}

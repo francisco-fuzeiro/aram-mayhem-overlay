@@ -1661,3 +1661,7 @@ Owner PC log (15:00-15:07 UTC): Silver offer read at 15:00:40, pick inferred fro
 ## 2026-12-15 — Lux build swaps and Jeweled Gauntlet crit shard
 
 Owner Lux match: every swap took out Void Staff (the plan's only penetration item); Spirit Visage ("amplifies your healing and shields", her W shield as own sustain) and Kaenic Rookern ("allies lack frontline") were offered to an AP mage. Now a swap keeps the only pen item unless the alternative brings pen, and mages/marksmen/assassins get the heal-amp and frontline reasons only from items with their damage stat. In a custom game no enemy is known, so the "enemies stack resistances" pen rule cannot fire. Stat Anvils: Jeweled Gauntlet makes the Crit shard worth taking (owner: "a não ser que tenha Jeweled Gauntlet"), also in the stat order.
+
+## 2026-12-15 — Augment fit uses items bought (owner Lux match)
+
+Apex Inventor on Lux showed "your build does not use these stats" (cosine of a one-stat augment is just that stat's share; haste is 40 % of the top stat on Lux): a stat the build buys (>= 10 % of the top stat) is never called unused. Marksmage had no curated vector (AP parsed from its text, so "fits your build" on Lux): now attack speed 0.5 + AP 0.3. The fit demand adds the items bought, and Spellblade / on-hit items bought (Lich Bane, Nashor's...) make attack speed count, for augments and Stat Anvils. Full suite: no new failures.
