@@ -2281,6 +2281,20 @@
     {
       "id": "K11b",
       "augments": [
+        "No Mana, No Problem"
+      ],
+      "effect": -1,
+      "reason": "your abilities scale with bonus mana, which it turns into AP",
+      "confidence": "certo",
+      "use": "situational",
+      "evidence": "wiki (Mana page, champion pages): Ryze, Kassadin and others scale with bonus/maximum mana; the augment converts item mana into AP (field 15/12, Ryze)",
+      "when": {
+        "champ": "@MANA_SCALERS"
+      }
+    },
+    {
+      "id": "K11m",
+      "augments": [
         "Overflow",
         "Mind to Matter",
         "Double Time",
@@ -2869,7 +2883,6 @@
       "augments": [
         "Phenomenal Evil",
         "ADAPt",
-        "No Mana, No Problem",
         "Quest: Wooglet's Witchcap"
       ],
       "effect": 1,
@@ -2886,11 +2899,29 @@
       "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
     },
     {
+      "id": "SCALE_AP_HIGH_NM",
+      "augments": [
+        "No Mana, No Problem"
+      ],
+      "effect": 1,
+      "reason": "keeps scaling your Ability Power; your abilities have high AP ratios",
+      "confidence": "certo",
+      "evidence": "wiki: permanent AP stacks / +15% AP / Wooglet's Witchcap; AP ratios from data/champions/scaling_ratios.json (Riot game data via DeepARAM, MIT)",
+      "use": "situational",
+      "when": {
+        "champ": "@AP_RATIO_HIGH",
+        "build_tag_min": {
+          "SpellDamage": 3
+        },
+        "champ_not": "@MANA_SCALERS"
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+    },
+    {
       "id": "SCALE_AP",
       "augments": [
         "Phenomenal Evil",
         "ADAPt",
-        "No Mana, No Problem",
         "Quest: Wooglet's Witchcap"
       ],
       "effect": 1,
@@ -2902,6 +2933,25 @@
         "build_tag_min": {
           "SpellDamage": 3
         }
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale",
+      "vote_scale": 0.5
+    },
+    {
+      "id": "SCALE_AP_NM",
+      "augments": [
+        "No Mana, No Problem"
+      ],
+      "effect": 1,
+      "reason": "keeps scaling your Ability Power",
+      "confidence": "certo",
+      "evidence": "wiki: permanent AP stacks / +15% AP / Wooglet's Witchcap",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "SpellDamage": 3
+        },
+        "champ_not": "@MANA_SCALERS"
       },
       "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale",
       "vote_scale": 0.5

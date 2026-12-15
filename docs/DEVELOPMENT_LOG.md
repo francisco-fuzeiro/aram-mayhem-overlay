@@ -1,5 +1,9 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — No Mana, No Problem on mana scalers
+
+- Field 15/12 (Ryze): No Mana, No Problem rose to A ("keeps scaling your AP") on a champion whose abilities scale with bonus mana (wiki Mana page). New rule K11m (-1 on @MANA_SCALERS) and the AP-scaling rules for this augment now skip those champions (SCALE_AP_NM, SCALE_AP_HIGH_NM). Lich Brain (flat AP + per level) stays S on Ryze (measured). Gold 166/179, arammayhem 122/180, holdout 0.577.
+
 ## 2026-12-15 — Shred is never "does not use these stats"
 
 - Field 15/12 (Ryze): Erosion (armor and MR shred) read "your build does not use these stats" because its parsed vector was lethality + pen and Ryze buys no pen items. Curated Erosion = pen 0.7, and a pen-only augment never gets the negative build-fit vote (shred helps any damage dealer). Gold 166/179, arammayhem 122/180, holdout unchanged.
