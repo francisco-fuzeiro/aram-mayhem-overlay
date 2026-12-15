@@ -72,5 +72,48 @@ def main(path: str) -> None:
     print(f"{len(out)} champions -> {OUT}")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) == 2:
     main(sys.argv[1])
+
+
+TYPICAL = {"const": 1.0, "ap": 300.0, "bonus_ad": 200.0, "bonus_hp": 1500.0, "max_hp": 1500.0,
+           "bonus_armor": 150.0, "bonus_mr": 100.0, "crit_x_bonus_ad": 200.0,
+           "crit_x_ap": 300.0, "lethality": 30.0}
+
+
+def key_abilities(champ: dict) -> dict:
+    """Owner 15/12 ("marcar as key abilities"): per-cast damage of each slot
+    at typical late-game stats, its share of the kit, and the key slot."""
+    burst: dict[str, float] = {}
+    for ability in champ.get("abilities") or []:
+        total = 0.0
+        for hit in ability.get("hits") or []:
+            if hit.get("alt") or hit.get("target") != "flat":
+                continue
+            total += sum(float(c) * TYPICAL.get(k, 0.0)
+                         for k, c in (hit.get("scaling") or {}).items()
+                         if isinstance(c, (int, float)))
+        burst[ability.get("slot")] = burst.get(ability.get("slot"), 0.0) + total
+    kit = sum(burst.values())
+    if kit <= 0:
+        return {}
+    share = {s: round(v / kit, 3) for s, v in sorted(burst.items())}
+    return {"key": max(share, key=share.get), "share": share}
+
+
+def main_keys(path: str) -> None:
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    out = {_norm(c["id"]): key_abilities(c) for c in doc["champions"]}
+    target = OUT.parent / "key_abilities.json"
+    target.write_text(json.dumps({
+        "source": "DeepARAM simulator/data/champions.json (MIT), parsed from Riot game data",
+        "patch": (doc.get("meta") or {}).get("game_version"),
+        "note": "share = per-cast damage of each slot at typical late-game stats "
+                "(300 AP, 200 bonus AD, 1500 bonus HP); key = largest",
+        "champions": {k: v for k, v in out.items() if v}}, indent=1, sort_keys=True) + "\n",
+        encoding="utf-8")
+    print(f"{len(out)} champions -> {target}")
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "--keys":
+    main_keys(sys.argv[1])

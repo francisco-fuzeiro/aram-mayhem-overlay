@@ -59,3 +59,12 @@ def test_ratios_reorder_only_stats_the_build_uses():
     out = with_ratios(demand, "Lux")
     assert out["ap"] > 0.5 and out["ad"] == 0.01
     assert with_ratios(demand, "nobody") == demand
+
+
+def test_katarina_resets_make_basic_haste_worse():
+    """Owner 15/12: Katarina's passive resets cooldowns, haste is not that interesting."""
+    from backend.engine.augment_synergies import SynergyContext
+    table = load_table()
+    kata = SynergyContext(champion_id="katarina")
+    assert table.evaluate("Recursion", kata)[0] == -1
+    assert table.evaluate("Recursion", SynergyContext(champion_id="lux"))[0] != -1

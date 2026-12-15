@@ -2888,6 +2888,28 @@
         }
       },
       "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+    },
+    {
+      "id": "RESET_HASTE",
+      "augments": [
+        "Recursion",
+        "Apex Inventor",
+        "Bread and Butter",
+        "Bread and Cheese",
+        "Bread and Jam"
+      ],
+      "effect": -1,
+      "reason": "takedown resets already refresh your abilities",
+      "confidence": "certo",
+      "evidence": "kit: Katarina passive / Master Yi passive reset cooldowns on takedown",
+      "use": "situational",
+      "when": {
+        "champ": [
+          "Katarina",
+          "Master Yi"
+        ]
+      },
+      "source": "owner 15/12: Katarina's passive resets cooldowns, haste is not that interesting"
     }
   ],
   "packages": [
