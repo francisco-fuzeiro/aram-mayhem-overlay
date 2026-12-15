@@ -88,6 +88,47 @@ def cards_gone(trail: Sequence[Probe]) -> bool:
     return seen and len(trail) - start >= ABSENT_PROBES_TO_CLOSE
 
 
+# Field 15/12 (Ryze, level 3): after the pick the bands read "absent" once
+# and then "mixed" for 8 s, so two consecutive absent probes never came and
+# the player had to press Alt+N. Cards that were present, then read absent
+# at least once and never present again for FADE_S, are gone too (not while
+# the shop covers them: the caller passes shop_open).
+FADE_S = 4.0
+
+
+def _last_present(trail: Sequence[Probe]) -> int:
+    for i in range(len(trail) - 1, -1, -1):
+        if trail[i].cue == "present":
+            return i
+    return -1
+
+
+def cards_faded(trail: Sequence[Probe], shop_open: bool = False) -> bool:
+    """Present, then >= 1 absent and no present for FADE_S (mixed tail)."""
+    if shop_open:
+        return False
+    last = _last_present(trail)
+    if last < 0 or last == len(trail) - 1:
+        return False
+    after = trail[last + 1:]
+    return (any(p.cue == "absent" for p in after)
+            and trail[-1].t - trail[last].t >= FADE_S)
+
+
+def infer_pick_faded(trail: Sequence[Probe]) -> str | None:
+    """Cursor card in the second before the cards stopped reading present."""
+    last = _last_present(trail)
+    if last < 0:
+        return None
+    anchor = trail[last].t
+    for probe in reversed(trail[:last + 1]):
+        if probe.t < anchor - PICK_WINDOW_S:
+            break
+        if probe.slot is not None:
+            return probe.slot
+    return None
+
+
 def infer_pick(trail: Sequence[Probe]) -> str | None:
     """The card under the cursor last, within PICK_WINDOW_S before vanishing.
 

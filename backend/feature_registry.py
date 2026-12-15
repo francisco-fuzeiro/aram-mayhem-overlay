@@ -205,7 +205,8 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
         ("ok", "stats_only"), ("skipped", "elixir"), ("skipped", "no_catalog"),
     )),
     "augment.presence_probe": frozenset((
-        ("ok", "present"), ("ok", "absent"), ("ok", "mixed"), ("skipped", "unavailable"),
+        ("ok", "present"), ("ok", "absent"), ("ok", "mixed"), ("ok", "faded"),
+        ("skipped", "unavailable"),
     )),
     "augment.ocr_absence_close": frozenset((("ok", "cards_absent"),)),
 }

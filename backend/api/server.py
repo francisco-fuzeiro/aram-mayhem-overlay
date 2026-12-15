@@ -3849,9 +3849,13 @@ async def _presence_step(state: GameState, probe, now: float) -> str | None:
                                    cue if cue in ("present", "absent", "mixed") else "unavailable")
         trail.append(probe)
         del trail[:-card_presence.TRAIL_LEN]
-        if not card_presence.cards_gone(trail):
+        if card_presence.cards_gone(trail):
+            slot = card_presence.infer_pick(trail)
+        elif card_presence.cards_faded(trail, shop_open=bool(state.shop_open)):
+            slot = card_presence.infer_pick_faded(trail)
+            feature_diagnostics.record("augment.presence_probe", "ok", "faded")
+        else:
             return None
-        slot = card_presence.infer_pick(trail)
         trail.clear()
         closed = target
         if target == "anvil":

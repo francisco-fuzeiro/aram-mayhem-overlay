@@ -1,5 +1,9 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Pick inferred when the cards fade through "mixed"
+
+- Field 15/12 (Ryze, first pick): after the click the title bands read "absent" once and then "mixed" for 8 s, so the two consecutive absent probes never came and Alt+N was needed (same as the Lux "Pick not seen"). Now cards that were present, then read absent at least once and never present again for 4 s (`FADE_S`) also close the offer; the pick is the card under the cursor in the second before the last "present" probe. Not while the shop is open (it covers the cards). Diagnostic `augment.presence_probe ok faded`.
+
 ## 2026-12-15 — Kit conversions from the wiki in the Anvils
 
 - Owner 15/12 ("na wiki podes confirmar ... para nao ter que apontar tudo"): `data/champions/stat_conversions.json` lists kit conversions checked on the League wiki, with the shard math. `anvil_stats.with_crit_room` applies them (replaces the Yasuo/Yone/Jhin constants): Pyke health -> AD (0.75 of an AD shard), Vladimir health <-> AP, Rammus armor/MR -> AD, Galio MR -> AP, Malphite armor -> AP, Jhin AS -> AD, Yasuo/Yone/Senna crit past the cap -> AD/life steal, Tryndamere crit counted with full Fury (+50%).
