@@ -527,15 +527,20 @@ tier_service = TierListService()
 impact_gate = ImpactGate()
 
 
-POSTGAME_RECONCILE_DELAYS_S = (20.0, 40.0, 60.0)
+# Gaps between tries, ~5.5 min in all (pattern from Yhprum/mayhem-tracker,
+# MIT): the by-id endpoint can miss for a while as the match is written.
+POSTGAME_RECONCILE_DELAYS_S = (2.0, 5.0, 15.0, 60.0, 120.0, 120.0)
 
 
-async def _postgame_reconcile(ledger, champion_id, delays=POSTGAME_RECONCILE_DELAYS_S) -> None:
+async def _postgame_reconcile(ledger, champion_id, game_id=None,
+                              delays=POSTGAME_RECONCILE_DELAYS_S) -> None:
     """Plan v2 layer 3: check the live picks against the match history.
 
-    Only with the history switch on (local LCU, own games). Retries while the
-    client has not published the game yet; then imports the finished game so
-    personal records and the impact holdout include it.
+    Only with the history switch on (local LCU, own games). With the game id
+    from the gameflow the finished game is fetched (and imported) directly,
+    because the client's match list stays cached for the whole session;
+    without it, the newest game of that list is the fallback. Retries while
+    the client has not published the game yet.
     """
     record = feature_diagnostics.record
     if not _history_import_allowed():
@@ -546,8 +551,12 @@ async def _postgame_reconcile(ledger, champion_id, delays=POSTGAME_RECONCILE_DEL
     for delay in delays:
         await asyncio.sleep(delay)
         try:
-            final = await asyncio.to_thread(history_import.fetch_latest_own_augments,
-                                            champion_id)
+            if game_id:
+                final = await asyncio.to_thread(history_import.import_game_by_id,
+                                                game_id, champion_id)
+            else:
+                final = await asyncio.to_thread(history_import.fetch_latest_own_augments,
+                                                champion_id)
         except Exception:  # optional, never breaks the server
             logger.exception("Post-game reconciliation failed")
             final = None
@@ -555,11 +564,12 @@ async def _postgame_reconcile(ledger, champion_id, delays=POSTGAME_RECONCILE_DEL
             break
     if not final:
         record("augment.postgame_reconcile", "skipped", "history_unavailable")
-        return
-    counts = ledger.reconcile(final)
-    reason = "corrected" if counts["corrected"] else "agreed" if counts["agreed"] else "unmatched"
-    record("augment.postgame_reconcile", "ok", reason,
-           counts["corrected"] or counts["agreed"] or None)
+    elif ledger is not None:
+        counts = ledger.reconcile(final)
+        reason = ("corrected" if counts["corrected"] else "agreed" if counts["agreed"]
+                  else "unmatched")
+        record("augment.postgame_reconcile", "ok", reason,
+               counts["corrected"] or counts["agreed"] or None)
     try:
         await asyncio.to_thread(history_import.sync_recent_mayhem_games, 5)
         await _refresh_impact_gate()
@@ -2924,12 +2934,15 @@ def _status_message(state: GameState, status: str) -> str:
 def _finish_match(state: GameState, now: float) -> None:
     """Called under the state lock; one end transition, no 300s timeout."""
     ended_ledger, ended_champion = state.offer_ledger, state._last_champion_id
+    match_id = str(state.match_id or "")
+    ended_game = match_id.removeprefix("lcu:") if match_id.startswith("lcu:") else None
     if not ended_ledger.offers:
         feature_diagnostics.record("augment.postgame_reconcile", "skipped", "no_offers")
-    else:
+    if ended_ledger.offers or ended_game:
+        # Without offers the game is still imported (by id) for the history.
         try:
-            asyncio.get_running_loop().create_task(
-                _postgame_reconcile(ended_ledger, ended_champion))
+            asyncio.get_running_loop().create_task(_postgame_reconcile(
+                ended_ledger if ended_ledger.offers else None, ended_champion, ended_game))
         except RuntimeError:  # no loop (sync tests): nothing to reconcile with
             pass
     state.reset()

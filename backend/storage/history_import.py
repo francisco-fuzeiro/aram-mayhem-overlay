@@ -1,7 +1,10 @@
 """Read-only import of the player's own finished ARAM Mayhem matches.
 
 Adapted conceptually from zp96-cmd/mayhem-overlay/src/main/history.js
-(MIT-declared; credit in THIRD_PARTY_NOTICES.md). No account identifiers,
+(MIT-declared; credit in THIRD_PARTY_NOTICES.md). Fetching the game that
+just ended by its id, instead of through the client's match list, is ported
+from Yhprum/mayhem-tracker src/main/lcu.ts (MIT; credit in
+THIRD_PARTY_NOTICES.md): the list is cached for the whole client session. No account identifiers,
 tokens or raw match data are returned by this module or sent externally.
 """
 import logging
@@ -17,7 +20,16 @@ from backend.storage.db import (
 
 logger = logging.getLogger("aram-oracle.history")
 
-MAYHEM_QUEUE_ID = 2400
+MAYHEM_QUEUE_ID = 2400  # 2450 "Mayhem Classic" is a separate mode: excluded
+
+
+def is_mayhem(game: dict) -> bool:
+    """ARAM Mayhem (queue 2400) only. The gameMode fallback applies only when
+    the queue id is missing, so 2450 never leaks into the tiers."""
+    queue = game.get("queueId") if isinstance(game, dict) else None
+    if isinstance(queue, int) and not isinstance(queue, bool):
+        return queue == MAYHEM_QUEUE_ID
+    return str((game or {}).get("gameMode", "")).upper() == "MAYHEM"
 _AUGMENT_KEY = re.compile(r"^playerAugment(\d+)$", re.IGNORECASE)
 
 
@@ -79,6 +91,8 @@ def extract_participants(detail: dict, aliases: dict, own_puuid: str | None) -> 
             "heal_shield": None if heals is None and shields is None
             else (heals or 0) + (shields or 0),
             "heal_total": _int_or_none(stats.get("totalHeal")),
+            "damage_taken": _int_or_none(stats.get("totalDamageTaken")),
+            "damage_mitigated": _int_or_none(stats.get("damageSelfMitigated")),
             "kills": _int_or_none(stats.get("kills")),
             "deaths": _int_or_none(stats.get("deaths")),
             "assists": _int_or_none(stats.get("assists")),
@@ -149,6 +163,42 @@ def _list_matches(session, max_games: int, pause: float) -> list[dict] | None:
     return out[:max_games]
 
 
+def _store_detail(detail: dict, game_id: int, aliases: dict, puuid: str,
+                  own_done: bool, fallback_duration: int = 0) -> bool:
+    """Store all players and, if new, our own game; True when our game was added."""
+    duration = int(detail.get("gameDuration") or fallback_duration or 0)
+    record_participants(str(game_id), duration,
+                        extract_participants(detail, aliases, puuid))
+    if own_done:
+        return False
+    participant = _own_participant(detail, puuid)
+    if participant is None:
+        return False
+    champion_id = aliases.get(str(participant.get("championId", 0)))
+    stats = participant.get("stats") or {}
+    if not champion_id or not isinstance(stats, dict):
+        return False
+    win = stats.get("win")
+    if not isinstance(win, (bool, int)) or int(win) not in (0, 1):
+        return False
+    record_game(
+        game_id=str(game_id),
+        champion_id=champion_id,
+        augments=extract_augments(stats),
+        items=extract_items(stats),
+        win=bool(win),
+        game_time_secs=duration,
+        kda={k: stats.get(k, 0) for k in ("kills", "deaths", "assists")},
+    )
+    return True
+
+
+def _own_puuid(session) -> str | None:
+    summoner = _get_json(session, "/lol-summoner/v1/current-summoner")
+    puuid = summoner.get("puuid") if summoner else None
+    return puuid if isinstance(puuid, str) and puuid else None
+
+
 def sync_recent_mayhem_games(max_games: int = 40, pause: float = PAGE_PAUSE_SECS) -> dict:
     """Import up to max_games (<= 1000) recent games, using local LCU data only.
 
@@ -164,9 +214,8 @@ def sync_recent_mayhem_games(max_games: int = 40, pause: float = PAGE_PAUSE_SECS
     inspected = 0
     listed = 0
     with session:
-        summoner = _get_json(session, "/lol-summoner/v1/current-summoner")
-        puuid = summoner.get("puuid") if summoner else None
-        if not isinstance(puuid, str) or not puuid:
+        puuid = _own_puuid(session)
+        if puuid is None:
             return {"status": "identity_unavailable", "imported": 0, "inspected": 0}
 
         matches = _list_matches(session, max_games, pause)
@@ -176,11 +225,7 @@ def sync_recent_mayhem_games(max_games: int = 40, pause: float = PAGE_PAUSE_SECS
         aliases = get_champion_id_map(session)
 
         for summary in matches:
-            if not isinstance(summary, dict):
-                continue
-            if summary.get("queueId") != MAYHEM_QUEUE_ID and str(
-                summary.get("gameMode", "")
-            ).upper() != "MAYHEM":
+            if not isinstance(summary, dict) or not is_mayhem(summary):
                 continue
             inspected += 1
             game_id = summary.get("gameId")
@@ -193,59 +238,70 @@ def sync_recent_mayhem_games(max_games: int = 40, pause: float = PAGE_PAUSE_SECS
             if not detail:
                 logger.debug("Game details missing for an otherwise eligible match")
                 continue
-            duration = int(detail.get("gameDuration") or summary.get("gameDuration") or 0)
-            record_participants(str(game_id), duration,
-                                extract_participants(detail, aliases, puuid))
-            if own_done:
-                continue
-            participant = _own_participant(detail, puuid)
-            if participant is None:
-                continue
-
-            champion_id = aliases.get(str(participant.get("championId", 0)))
-            stats = participant.get("stats") or {}
-            if not champion_id or not isinstance(stats, dict):
-                continue
-            win = stats.get("win")
-            if not isinstance(win, (bool, int)) or int(win) not in (0, 1):
-                continue
-
-            record_game(
-                game_id=str(game_id),
-                champion_id=champion_id,
-                augments=extract_augments(stats),
-                items=extract_items(stats),
-                win=bool(win),
-                game_time_secs=duration,
-                kda={k: stats.get(k, 0) for k in ("kills", "deaths", "assists")},
-            )
-            imported += 1
+            if _store_detail(detail, game_id, aliases, puuid, own_done,
+                             int(summary.get("gameDuration") or 0)):
+                imported += 1
 
     return {"status": "ok", "imported": imported, "inspected": inspected,
             "listed": listed}
+
+
+def import_game_by_id(game_id, champion_id: str | None = None) -> list[str] | None:
+    """Import one finished game straight by id and return our augment ids.
+
+    The client's match list is cached for its whole session and can miss the
+    game that just ended for hours; the by-id endpoint does not go through
+    that cache. None while the game is not published yet, or when it is not
+    an ARAM Mayhem game, has no own participant, or was on another champion.
+    Never returns ids of players or games.
+    """
+    try:
+        gid = int(str(game_id).removeprefix("lcu:"))
+    except (TypeError, ValueError):
+        return None
+    if gid <= 0:
+        return None
+    session = get_lcu_session()
+    if session is None:
+        return None
+    with session:
+        puuid = _own_puuid(session)
+        if puuid is None:
+            return None
+        detail = _get_json(session, f"/lol-match-history/v1/games/{gid}")
+        if not detail or not is_mayhem(detail):
+            return None
+        participant = _own_participant(detail, puuid)
+        if participant is None:
+            return None
+        aliases = get_champion_id_map(session)
+        played = aliases.get(str(participant.get("championId", 0)))
+        if champion_id and played and played.lower() != str(champion_id).lower():
+            return None
+        own_done = game_exists(str(gid))
+        if not (own_done and participants_exist(str(gid))):
+            _store_detail(detail, gid, aliases, puuid, own_done)
+        return extract_augments(participant.get("stats") or {})
 
 
 def fetch_latest_own_augments(champion_id: str | None = None,
                               pause: float = PAGE_PAUSE_SECS) -> list[str] | None:
     """Augment ids of our most recent Mayhem game, from the local LCU only.
 
-    For post-game reconciliation. None when the client, the identity or the
-    game is unavailable, or when that game was on another champion (the
-    history may not have the match that just ended yet). Never returns ids
-    of players or games.
+    Fallback for post-game reconciliation when the game id is unknown. None
+    when the client, the identity or the game is unavailable, or when that
+    game was on another champion (the cached list may not have the match that
+    just ended yet). Never returns ids of players or games.
     """
     session = get_lcu_session()
     if session is None:
         return None
     with session:
-        summoner = _get_json(session, "/lol-summoner/v1/current-summoner")
-        puuid = summoner.get("puuid") if summoner else None
-        if not isinstance(puuid, str) or not puuid:
+        puuid = _own_puuid(session)
+        if puuid is None:
             return None
         matches = _list_matches(session, 5, pause) or []
-        latest = next((m for m in matches if isinstance(m, dict) and (
-            m.get("queueId") == MAYHEM_QUEUE_ID
-            or str(m.get("gameMode", "")).upper() == "MAYHEM")), None)
+        latest = next((m for m in matches if isinstance(m, dict) and is_mayhem(m)), None)
         game_id = latest.get("gameId") if latest else None
         if not isinstance(game_id, int) or game_id <= 0:
             return None

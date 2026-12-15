@@ -95,3 +95,38 @@ content and is therefore shared under CC BY-SA 3.0, separately from the rest of
 this repository. It is used only to validate the augment catalog, never as a
 tier or win-rate source. League of Legends and its augment names are
 trademarks of Riot Games, Inc.
+
+## Mayhem Tracker — Ryan Murphy (Yhprum) (MIT)
+
+Upstream: https://github.com/Yhprum/mayhem-tracker (inspected at commit
+06b7f71, December 15, 2026). These ideas were adapted into Python; no source
+was copied verbatim:
+
+- Fetching the game that just ended by its gameflow game id through
+  `/lol-match-history/v1/games/{id}` instead of the client's cached match
+  list, retried for about five and a half minutes
+  (backend/storage/history_import.py, backend/api/server.py).
+- Storing damage taken per participant; ARAM Mayhem as queue 2400 only, with
+  2450 ("Mayhem Classic") kept apart.
+
+MIT License
+
+Copyright (c) 2026 Ryan Murphy (Yhprum)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

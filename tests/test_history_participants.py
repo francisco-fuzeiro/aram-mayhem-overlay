@@ -20,7 +20,8 @@ DETAIL = {
                    "kills": i, "deaths": 1, "assists": 2,
                    "totalDamageDealtToChampions": 1000 * i,
                    "totalHealsOnTeammates": 10 * i,
-                   "totalDamageShieldedOnTeammates": 5 * i}}
+                   "totalDamageShieldedOnTeammates": 5 * i,
+                   "totalDamageTaken": 2000 * i, "damageSelfMitigated": 700 * i}}
         for i in range(1, 11)],
 }
 ALIASES = {str(100 + i): f"champ{i}" for i in range(1, 11)}
@@ -35,6 +36,7 @@ def test_extract_participants_keeps_stats_and_drops_identity():
     assert third["augments"] == ["1003"] and third["items"] == ["3003"]
     assert third["damage_to_champions"] == 3000
     assert third["heal_shield"] == 45
+    assert (third["damage_taken"], third["damage_mitigated"]) == (6000, 2100)
     assert (third["kills"], third["deaths"], third["assists"]) == (3, 1, 2)
     text = json.dumps(rows)
     for secret in ("puuid", "Name3", "EUW", "1003\"", "summoner"):
@@ -63,6 +65,20 @@ def test_participants_are_stored_once_and_remakes_skipped(tmp_path):
     assert len(stored) == 10
     assert set(stored[0]) == {
         "game", "duration", "team", "champion_id", "win", "augments", "items",
-        "damage_to_champions", "heal_shield", "heal_total", "kills", "deaths",
-        "assists", "is_self"}
+        "damage_to_champions", "heal_shield", "heal_total", "damage_taken",
+        "damage_mitigated", "kills", "deaths", "assists", "is_self"}
+    assert (stored[2]["damage_taken"], stored[2]["damage_mitigated"]) == (6000, 2100)
     assert stored[0]["game"] != "g1"  # local key, not the match id
+
+
+def test_old_database_gains_the_soak_columns(tmp_path):
+    import sqlite3
+    path = tmp_path / "old.db"
+    old = db.SCHEMA.replace("    damage_taken        INTEGER,\n", "").replace(
+        "    damage_mitigated    INTEGER,\n", "")
+    assert "damage_taken" not in old
+    with sqlite3.connect(path) as con:
+        con.executescript(old)
+    rows = history_import.extract_participants(DETAIL, ALIASES, own_puuid=None)
+    assert db.record_participants("g1", 1200, rows, db_path=path) == 10
+    assert db.get_participants(db_path=path)[0]["damage_mitigated"] == 700

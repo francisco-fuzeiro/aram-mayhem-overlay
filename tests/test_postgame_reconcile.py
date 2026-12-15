@@ -66,3 +66,42 @@ def test_server_reconciles_only_with_history_on(monkeypatch):
     asyncio.run(server._postgame_reconcile(ledger, "garen", delays=(0,)))
     assert ("augment.postgame_reconcile", "ok", "corrected") in seen
     assert ledger.offers[0].picked_id == "3" and synced == [5]
+
+
+def test_server_reconciles_by_game_id_when_known(monkeypatch):
+    from backend.api import server
+    from backend.storage import history_import
+    seen, asked = [], []
+    monkeypatch.setattr(server.feature_diagnostics, "record",
+                        lambda *a, **k: seen.append(a[:3]))
+    monkeypatch.setattr(server, "_history_import_allowed", lambda: True)
+    monkeypatch.setattr(history_import, "fetch_latest_own_augments",
+                        lambda c: (_ for _ in ()).throw(AssertionError("cached list")))
+    tries = iter([None, ["3"]])  # not published on the first try
+    monkeypatch.setattr(history_import, "import_game_by_id",
+                        lambda gid, c: asked.append(gid) or next(tries))
+    monkeypatch.setattr(history_import, "sync_recent_mayhem_games", lambda n: {})
+    monkeypatch.setattr(server.impact_gate, "_rows_source", lambda: [])
+    ledger = _ledger((1,))
+    _show(ledger, ledger.offers[0], ["1", "2", "3"])
+    asyncio.run(server._postgame_reconcile(ledger, "garen", "555", delays=(0, 0, 0)))
+    assert asked == ["555", "555"]
+    assert ("augment.postgame_reconcile", "ok", "corrected") in seen
+
+
+def test_game_without_offers_is_still_imported_by_id(monkeypatch):
+    from backend.api import server
+    from backend.storage import history_import
+    asked = []
+    monkeypatch.setattr(server, "_history_import_allowed", lambda: True)
+    monkeypatch.setattr(history_import, "import_game_by_id",
+                        lambda gid, c: asked.append(gid) or ["3"])
+    monkeypatch.setattr(history_import, "sync_recent_mayhem_games", lambda n: {})
+    monkeypatch.setattr(server.impact_gate, "_rows_source", lambda: [])
+    asyncio.run(server._postgame_reconcile(None, "garen", "555", delays=(0,)))
+    assert asked == ["555"]
+
+
+def test_reconcile_retries_for_about_five_minutes():
+    from backend.api import server
+    assert 300 <= sum(server.POSTGAME_RECONCILE_DELAYS_S) <= 360
