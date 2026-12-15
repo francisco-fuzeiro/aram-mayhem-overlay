@@ -48,6 +48,7 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "anvil.offer_rating": (False, "Own 0-10 heuristic scores for the visible shards"),
     "augment.pick_inferred": (False, "Cards vanished; pick read from the card under the cursor"),
     "anvil.pick_inferred": (False, "Shards vanished; pick read from the card under the cursor"),
+    "anvil.shard_from_stats": (False, "Stat jump names the shard taken (DeepARAM D4)"),
     "augment.presence_probe": (False, "OCR-free card probe while an offer is read (cue changes)"),
     "augment.ocr_absence_close": (False, "Offer closed because OCR saw no cards for 3 ticks"),
 }
@@ -180,6 +181,10 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     )),
     "anvil.pick_inferred": frozenset((
         ("ok", "cursor_slot"), ("skipped", "cursor_ambiguous"),
+    )),
+    "anvil.shard_from_stats": frozenset((
+        ("ok", "shop_anvil_bought"), ("ok", "matches_cursor"), ("ok", "corrected_cursor"),
+        ("ok", "stats_only"), ("skipped", "elixir"), ("skipped", "no_catalog"),
     )),
     "augment.presence_probe": frozenset((
         ("ok", "present"), ("ok", "absent"), ("ok", "mixed"), ("skipped", "unavailable"),

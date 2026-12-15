@@ -21,6 +21,7 @@ from backend.workflow.pipeline import Pipeline
 from backend.collectors.lcda import LCDAResult, get_raw_game_data, parse_game_snapshot
 from backend.collectors.anvil_voucher import AnvilVoucherPurchaseObserver
 from backend.collectors import anvil_popup
+from backend.collectors import anvil_stats_watch
 from backend.collectors import card_presence
 from backend.engine.stat_anvil_offer import resolve_offer as resolve_anvil_offer, title_catalog as anvil_title_catalog
 from backend.collectors.lcu import read_champ_select, read_gameflow
@@ -164,6 +165,9 @@ class GameState:
         self.anvil_absent_ticks: int = 0
         self.anvil_prev_counts: dict | None = None
         self.anvil_picked_ids: list[str] = []  # shards picked (cursor-inferred)
+        # Shards confirmed from stat jumps (DeepARAM D4); None until the catalogue loads
+        self.anvil_stats_watch = None
+        self.anvil_stats_picks: list[str] = []
         # Field fix: OCR-free card presence trail (cue + card under cursor).
         # Positions are reduced to a slot name and never leave memory.
         self.presence_trail: list = []
@@ -288,6 +292,8 @@ class GameState:
         self.anvil_absent_ticks = 0
         self.anvil_prev_counts = None
         self.anvil_picked_ids = []
+        self.anvil_stats_watch = None
+        self.anvil_stats_picks = []
         self.presence_trail = []
         self.offer_ledger = OfferLedger(AUGMENT_PICK_LEVELS_SORTED)
         screen_watcher.reset()
@@ -3330,6 +3336,52 @@ ANVIL_CHECK_IN_AUGMENT_WINDOW_S = 3.0
 ANVIL_FOLLOWUP_S = 15.0
 
 
+
+def _anvil_stats_tick(state: GameState, snapshot, deps: SimpleNamespace, now: float) -> None:
+    """Confirm or correct the Stat Anvil pick from the stat jump (DeepARAM D4).
+
+    Never opens a popup or rates anything: it only names the shard the
+    numbers say was taken, while an anvil screen can be up.
+    """
+    stats = getattr(snapshot, "champion_stats", None)
+    if not isinstance(stats, dict) or not stats:
+        return
+    if state.anvil_stats_watch is None:
+        try:
+            catalog = deps.static_data.stat_anvil_catalog()
+        except Exception:  # noqa: BLE001 - no catalogue, no confirmation
+            catalog = {}
+        if not catalog:
+            feature_diagnostics.record("anvil.shard_from_stats", "skipped", "no_catalog")
+            return
+        state.anvil_stats_watch = anvil_stats_watch.AnvilStatsWatch(
+            anvil_stats_watch.shards_from_catalog(
+                (a.id, a.stat_map()) for a in catalog.values()))
+    open_ = bool(getattr(snapshot, "is_dead", False)) or _anvil_attention(state, now)
+    for seen in state.anvil_stats_watch.tick(
+            getattr(snapshot, "current_gold", 0), getattr(snapshot, "purchased_items", ()),
+            getattr(snapshot, "level", 0), stats, open_):
+        if seen.kind == "bought":
+            # a shop anvil was bought: an anvil screen is about to show
+            state.anvil_window_until = now + anvil_popup.ANVIL_WINDOW_S
+            feature_diagnostics.record("anvil.shard_from_stats", "ok", "shop_anvil_bought")
+        elif seen.kind == "elixir":
+            feature_diagnostics.record("anvil.shard_from_stats", "skipped", "elixir")
+        elif seen.kind == "took":
+            shard = str(seen.value)
+            state.anvil_stats_picks.append(shard)
+            cursor = state.anvil_picked_ids[-1] if state.anvil_picked_ids else None
+            if cursor == shard:
+                feature_diagnostics.record("anvil.shard_from_stats", "ok", "matches_cursor")
+            elif cursor is not None and state.anvil_followup_until is not None \
+                    and now <= state.anvil_followup_until:
+                # the numbers win over the card under the cursor
+                state.anvil_picked_ids[-1] = shard
+                feature_diagnostics.record("anvil.shard_from_stats", "ok", "corrected_cursor")
+            else:
+                state.anvil_picked_ids.append(shard)
+                feature_diagnostics.record("anvil.shard_from_stats", "ok", "stats_only")
+
 def _anvil_attention(state: GameState, now: float) -> bool:
     return bool(state.match_id) and any(
         until is not None and now <= until
@@ -3858,6 +3910,7 @@ async def _poll_tick_once(state: GameState, deps: SimpleNamespace, now: float) -
                         state.anvil_voucher_tier = hint
                 state.anvil_prev_counts = (
                     dict(voucher_counts) if isinstance(voucher_counts, dict) else None)
+                _anvil_stats_tick(state, snapshot, deps, now)
                 _record_items_outside_pool(state, raw, deps.static_data)
                 # -- Scan window management --
                 #
