@@ -38,9 +38,9 @@ def test_blocks_need_the_data_and_come_first():
     assert table.evaluate("Overflow", energy)[:2] == (BLOCK, "needs mana")
     assert table.evaluate("Overflow", ctx(champion_id="ryze", resource="mana"))[0] == 0
     no_mark = ctx(spells=frozenset({"flash", "heal"}))
-    assert table.evaluate("Snowball Upgrade", no_mark)[0] == BLOCK
+    assert table.evaluate("Biggest Snowball Ever", no_mark)[0] == BLOCK
     assert table.evaluate("Flashy", no_mark)[0] == 0
-    assert table.evaluate("Snowball Upgrade", ctx(spells=frozenset({"mark", "flash"})))[0] == 0
+    assert table.evaluate("Biggest Snowball Ever", ctx(spells=frozenset({"mark", "flash"})))[0] == 0
 
 
 def test_data_rules_apply_now():
@@ -52,11 +52,8 @@ def test_data_rules_apply_now():
     assert table.evaluate("Courage of the Colossus", ctx(hard_cc=2))[0] == 1
     assert table.evaluate("Courage of the Colossus", ctx(hard_cc=0))[0] == -1
     assert table.evaluate("Courage of the Colossus", ctx(hard_cc=1))[0] == 0
-    assert table.evaluate("Frost Wraith", ctx(chosen=frozenset({"cruelty"})))[0] == 1
-    # Lightning Strikes: +1 with two attack-speed augments, -1 otherwise.
-    two = ctx(chosen=frozenset({"deft", "tapdancer"}))
-    assert table.evaluate("Lightning Strikes", two)[0] == 1
-    assert table.evaluate("Lightning Strikes", ctx())[0] == -1
+    # 15/12 (R14): Arena-only augments (Frost Wraith...) are gone from the table.
+    assert table.evaluate("Frost Wraith", ctx(chosen=frozenset({"cruelty"})))[0] == 0
 
 
 def test_curated_lists_need_confirming_history():
@@ -122,7 +119,7 @@ def test_kit_only_rules_are_priors_skipped_with_champion_games():
     table = load_table()
     rules = {r["id"]: r for r in json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))["rules"]}
     assert SynergyTable.is_prior(rules["S41"]) and not SynergyTable.is_prior(rules["K1"])
-    assert not SynergyTable.is_prior(rules["S21"])           # depends on chosen augments
+    assert not SynergyTable.is_prior(rules["M5"])           # depends on chosen augments
     garen = ctx(champion_id="garen")
     assert table.evaluate("Spin To Win", garen, (20, 30), 0.5)[0] == 1
     assert table.evaluate("Spin To Win", garen, (20, 30), 0.5, champion_level=True)[0] == 0
@@ -199,3 +196,34 @@ def test_package_members_are_mayhem_augments():
     table = load_table()
     assert table.evaluate("Cruelty", ctx(chosen=frozenset({"souleater"})))[2] == "PK_CC_TRIGGER"
     assert table.evaluate("Goliath", ctx(chosen=frozenset({"queststeelyourheart"})))[0] == 1
+
+
+def test_site_matrix_rules_15_12():
+    """Owner 15/12 (site matrix R5-R9, R13, packages): mechanic-confirmed pairs."""
+    table = load_table()
+    def chosen(*names):
+        return ctx(chosen=frozenset(n.lower().replace(" ", "").replace("'", "").replace(":", "") for n in names))
+    assert table.evaluate("Jeweled Bracelet", chosen("Jeweled Gauntlet"))[0] == 1
+    assert table.evaluate("Don't Blink", chosen("Ice Cold"))[0] == 1
+    assert table.evaluate("Goliath", chosen("Glass Cannon"))[0] == BLOCK
+    assert table.evaluate("Glass Cannon", chosen("Tank Engine"))[0] == BLOCK
+    assert table.evaluate("Overflow", ctx(resource="mana", chosen=frozenset({"ominouspact"})))[0] == -1
+    assert table.evaluate("Final Form", chosen("Back To Basics"))[0] == BLOCK
+    assert table.evaluate("Back To Basics", chosen("Fey Magic"))[0] == BLOCK
+    assert table.evaluate("Mystic Punch", chosen("Ethereal Weapon"))[0] == 1
+    assert table.evaluate("Phenomenal Evil", chosen("Shrink Engine"))[0] == 1
+    assert table.evaluate("First-Aid Kit", chosen("Protein Shake"))[0] == 1
+    assert table.evaluate("Zealot", chosen("Master of Duality"))[0] == 1
+
+
+def test_no_arena_names_left():
+    """R14: every augment named in the table exists in the Mayhem catalogue."""
+    catalog = json.loads((SYNERGY_FILE.parent / "mayhem_catalog_wiki.json").read_text(encoding="utf-8"))
+    def n(x):
+        return "".join(c for c in x.lower() if c.isalnum())
+    names = {n(a["name"]) for a in catalog["augments"]}
+    names |= {n(a["name"].replace("Quest: ", "")) for a in catalog["augments"]}
+    data = json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))
+    used = [a for r in data["rules"] for a in r["augments"] + (r.get("when") or {}).get("chosen_any", [])]
+    used += [a for p in data["packages"] for a in p["augments"]]
+    assert [a for a in used if n(a) not in names] == []
