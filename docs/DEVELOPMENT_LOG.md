@@ -1,5 +1,10 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Crit shard worth the crit still missing
+
+- Owner 15/12 (Yasuo/Yone: Infinity Edge plus one crit item already reach 100%): a Crit shard is worth the crit still missing to the cap, read from the Live Client `critChance` (Yasuo/Yone show the doubled value). Above 90% it keeps 5% of its value. Applied to the popup estimates, "Stat order" and the build panel, including the Jeweled Gauntlet boost (`anvil_stats.crit_room` / `with_crit_room`).
+- Pyke (bonus health -> AD) left as is: no owner answer.
+
 ## 2026-12-15 — Melee + ranged champions
 
 - Owner 15/12: Nidalee, Elise, Jayce, Gnar and Kayle (melee before 6) have a melee and a ranged form, so range rules must not read them as one or the other from the live attack range. New list MIXED_RANGE in synergies.json; `range_lt`/`range_gte` are false for them (Draw Your Sword is no longer blocked when the live range shows the melee form).

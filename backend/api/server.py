@@ -1244,7 +1244,7 @@ NO_BOOTS = frozenset({"cassiopeia"})
 
 
 def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies, sd,
-                          enemy_states=None):
+                          enemy_states=None, live_stats=None):
     """Reference build (measured), adapted build (max 3 swaps, >= 0.5) and
     heuristic Stat Anvil priorities for the overlay. No win rates."""
     from backend.tierdb.anvil_stats import ANVIL_STATS, rank_anvil_options
@@ -1389,6 +1389,8 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
         record("anvil.stat_estimate", "skipped", "no_demand")
         return payload
     boost = {**_item_anvil_boost(owned_ids), **_augment_anvil_boost(chosen, sd)}
+    from backend.tierdb.anvil_stats import with_crit_room
+    demand, boost = with_crit_room(demand, boost, live_stats)
     ranked = rank_anvil_options([{"id": s, "stat": s} for s in ANVIL_STATS], demand,
                                 enemy=enemy, allies=allies, augment_stats=boost)
     # Owner 15/12: the panel lists stats the champion uses, not survival fillers.
@@ -3430,14 +3432,15 @@ def _anvil_offer_payload(state: GameState, result) -> dict | None:
     if offer is None:
         return None
     taken = _anvil_taken_stats(state)
-    estimated = _anvil_offer_estimates(offer, result, taken)
+    live_stats = getattr(state, "live_stats", None)
+    estimated = _anvil_offer_estimates(offer, result, taken, live_stats)
     if estimated:
         # Audit 24/11: the popup shows the tier-list estimate (tier capped at
         # A, labelled estimate), not the old model's x/10.
         ratings = estimated
     return {"epoch": state.anvil_epoch, "tier": offer.tier,
             "tier_source": offer.tier_source, "count": len(offer.shards),
-            "stat_order": _anvil_stat_order(result, taken, _anvil_boost(result)),
+            "stat_order": _anvil_stat_order(result, taken, _anvil_boost(result), live_stats),
             "cards": ratings if ratings else [
                 {"anvil_id": s.id, "anvil_name": s.title, "tier": s.tier,
                  "stats": dict(s.stats), "score": None, "modelled": False}
@@ -3458,7 +3461,8 @@ def _anvil_taken_stats(state: GameState) -> dict[str, int]:
     return taken
 
 
-def _anvil_stat_order(result, taken: dict, boost: dict | None = None) -> list[str]:
+def _anvil_stat_order(result, taken: dict, boost: dict | None = None,
+                      live_stats=None) -> list[str]:
     """Owner 15/12: the stats that help this champion most right now."""
     from backend.tierdb.anvil_stats import stat_order
     build_state = getattr(result, "build_state", None)
@@ -3472,11 +3476,15 @@ def _anvil_stat_order(result, taken: dict, boost: dict | None = None) -> list[st
     from backend.engine.champion_forms import apply_form
     data, _form = apply_form(champion_id, data, getattr(build_state, "purchased_items", None))
     demand = (data or {}).get("stat_demand") or {}
-    from backend.tierdb.anvil_stats import with_ratios
-    return stat_order(with_ratios(demand, champion_id), taken, boost=boost) if demand else []
+    from backend.tierdb.anvil_stats import with_crit_room, with_ratios
+    if not demand:
+        return []
+    demand, boost = with_crit_room(with_ratios(demand, champion_id), boost, live_stats)
+    return stat_order(demand, taken, boost=boost)
 
 
-def _anvil_offer_estimates(offer, result, taken: dict | None = None) -> list[dict]:
+def _anvil_offer_estimates(offer, result, taken: dict | None = None,
+                           live_stats=None) -> list[dict]:
     """Rate the popup's shards with the tier list demand; [] when unavailable."""
     from backend.tierdb.anvil_stats import rank_anvil_options
     build_state = getattr(result, "build_state", None)
@@ -3494,6 +3502,8 @@ def _anvil_offer_estimates(offer, result, taken: dict | None = None) -> list[dic
     demand = with_ratios(data.get("stat_demand") or {}, champion_id)
     if not demand:
         return []
+    from backend.tierdb.anvil_stats import with_crit_room
+    demand, boost = with_crit_room(demand, _anvil_boost(result), live_stats)
     sd = static_data
     shards = [{"id": s.id, "tier": s.tier, "stats": dict(s.stats)} for s in offer.shards]
     catalog_fn = getattr(sd, "stat_anvil_catalog", None)
@@ -3502,7 +3512,7 @@ def _anvil_offer_estimates(offer, result, taken: dict | None = None) -> list[dic
     ranked = rank_anvil_options(
         shards, demand, enemy=getattr(result, "enemy_analysis", None) or {},
         allies=getattr(result, "ally_analysis", None) or {},
-        augment_stats=_anvil_boost(result),
+        augment_stats=boost,
         reference=reference, taken=taken)
     by_id = {s.id: s for s in offer.shards}
     slot_of = {s.id: i for i, s in enumerate(offer.shards)}
@@ -4109,6 +4119,7 @@ async def _poll_tick_once(state: GameState, deps: SimpleNamespace, now: float) -
             async with state.lock:
                 _begin_or_continue_match(state, snapshot, raw, flow)
                 _probe_form_abilities(state, snapshot, raw)
+                state.live_stats = dict(getattr(snapshot, "champion_stats", None) or {})
                 # Two observed inventories, same game: detect actual voucher
                 # increments. Do not open a generic 3-slot augment scan:
                 # live Stat Anvil option catalogue/layout is still unknown.
@@ -5017,7 +5028,8 @@ def _serialize_result(
         result.build_state.champion_id, result.build_state.chosen_augments,
         result.build_state.purchased_items, result.enemy_analysis or {},
         result.ally_analysis or {}, sd,
-        enemy_states=getattr(snapshot, "enemy_states", None) if snapshot else None)
+        enemy_states=getattr(snapshot, "enemy_states", None) if snapshot else None,
+        live_stats=getattr(snapshot, "champion_stats", None) if snapshot else None)
     out["build_state"] = _align_next_with_mayhem_build(
         out["build_state"], out["mayhem_build"], out.get("current_gold"), sd)
     four = game_state.four_offer if game_state.scan_window_open else None

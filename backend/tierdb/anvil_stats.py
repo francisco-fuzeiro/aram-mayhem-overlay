@@ -238,6 +238,36 @@ def with_ratios(demand: dict[str, float], champion_id) -> dict[str, float]:
             for s, v in demand.items()}
 
 
+CRIT_FULL = 0.9   # owner 15/12: past ~90% crit a Crit shard is almost wasted
+CRIT_FLOOR = 0.05
+
+
+def crit_room(live_stats) -> float | None:
+    """Share of the crit cap still open, from the Live Client critChance
+    (0-1; Yasuo/Yone already show the doubled value). None when unknown."""
+    crit = (live_stats or {}).get("critChance") if isinstance(live_stats, dict) else None
+    if not isinstance(crit, (int, float)):
+        return None
+    crit = float(crit) / 100.0 if crit > 1.0 else float(crit)
+    if crit >= CRIT_FULL:
+        return CRIT_FLOOR
+    return max(CRIT_FLOOR, 1.0 - crit)
+
+
+def with_crit_room(demand: dict, boost: dict | None, live_stats) -> tuple[dict, dict | None]:
+    """Owner 15/12 (Yasuo/Yone: IE + one crit item = 100%): a Crit shard is
+    worth the crit still missing, so demand and boost for crit shrink."""
+    room = crit_room(live_stats)
+    if room is None or room >= 1.0:
+        return demand, boost
+    demand = dict(demand)
+    if "crit" in demand:
+        demand["crit"] = demand["crit"] * room
+    if boost and "crit" in boost:
+        boost = {**boost, "crit": boost["crit"] * room}
+    return demand, boost
+
+
 def stat_value(stat: str, demand: dict[str, float], taken: dict | None = None) -> float:
     """Worth of one more point of ``stat`` in units of the most wanted stat."""
     peak = max(demand.values()) if demand else 1.0
