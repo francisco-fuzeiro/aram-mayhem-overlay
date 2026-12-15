@@ -15,6 +15,13 @@
       "augment_id": "1113",
       "tier": "S",
       "note": "long poke skillshot Q (owner 14/12)"
+    },
+    {
+      "champion": "Lux",
+      "augment": "Glass Cannon",
+      "augment_id": "1325",
+      "tier": "B",
+      "note": "long-range poke with CC and a shield stays safe behind, so the health cap costs little (owner 15/12)"
     }
   ],
   "item_rules": [

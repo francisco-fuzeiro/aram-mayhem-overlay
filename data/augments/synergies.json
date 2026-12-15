@@ -561,6 +561,38 @@
       "Ziggs",
       "Zoe",
       "Zyra"
+    ],
+    "LONG_RANGE_SELF_PEEL": [
+      "Ashe",
+      "Aurelion Sol",
+      "Brand",
+      "Caitlyn",
+      "Corki",
+      "Ezreal",
+      "Heimerdinger",
+      "Hwei",
+      "Jayce",
+      "Jhin",
+      "Karma",
+      "Lissandra",
+      "Lux",
+      "Mel",
+      "Morgana",
+      "Neeko",
+      "Nidalee",
+      "Orianna",
+      "Senna",
+      "Seraphine",
+      "Smolder",
+      "Syndra",
+      "Taliyah",
+      "Varus",
+      "Vel'Koz",
+      "Viktor",
+      "Xerath",
+      "Ziggs",
+      "Zoe",
+      "Zyra"
     ]
   },
   "rules": [
@@ -1081,6 +1113,20 @@
           "assassin",
           "marksman"
         ]
+      }
+    },
+    {
+      "id": "S29r",
+      "augments": [
+        "Glass Cannon"
+      ],
+      "effect": 1,
+      "reason": "long range and self-peel keep you safe at low health",
+      "confidence": "certo",
+      "evidence": "owner 15/12 (Lux test): long-range champions with self-peel (CC, shield, blink) stay safe behind, so the health cap costs little; Kog'Maw left out (no self-peel)",
+      "use": "situational",
+      "when": {
+        "champ": "@LONG_RANGE_SELF_PEEL"
       }
     },
     {

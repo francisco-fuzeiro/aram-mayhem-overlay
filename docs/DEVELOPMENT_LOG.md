@@ -1,5 +1,10 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Glass Cannon on long-range champions with self-peel
+
+- Owner 15/12: long-range champions with self-peel (CC, shield, blink) stay safe behind, so Glass Cannon's health cap costs little. Rule S29r (+1, situational so it also applies to champions with their own data) on the new list LONG_RANGE_SELF_PEEL (LONG_RANGE_POKE minus Kog'Maw). Owner exception: Lux + Glass Cannon = B.
+- Measured: owner gold 166/179, arammayhem 122/180, holdout τ 0.576 unchanged (no labelled pairs touch Glass Cannon). Shown tier moves D -> C on Ashe, Caitlyn, Ezreal, Heimerdinger, Vel'Koz, Ziggs and C -> B on Jayce, Xerath; the rest stay D (data far below).
+
 ## 2026-12-15 — Popularity weight 2 in the augment list (owner decision)
 
 - `popularity_pp` 1 -> 2 (owner card 15/12). Measured with the OP cap: owner gold 164 -> 166/179, arammayhem 123 -> 122/180, holdout τ 0.609 -> 0.576, top-5 4.46 -> 4.23 pp; top-8 overlap with OP.GG 10 -> 15/30. OP per champion 6-9.
