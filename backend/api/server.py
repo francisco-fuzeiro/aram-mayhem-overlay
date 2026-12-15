@@ -168,6 +168,7 @@ class GameState:
         # Shards confirmed from stat jumps (DeepARAM D4); None until the catalogue loads
         self.anvil_stats_watch = None
         self.anvil_stats_picks: list[str] = []
+        self.elixir_until: dict[str, float] = {}  # kind -> game time it runs out
         # Field fix: OCR-free card presence trail (cue + card under cursor).
         # Positions are reduced to a slot name and never leave memory.
         self.presence_trail: list = []
@@ -294,6 +295,7 @@ class GameState:
         self.anvil_picked_ids = []
         self.anvil_stats_watch = None
         self.anvil_stats_picks = []
+        self.elixir_until = {}
         self.presence_trail = []
         self.offer_ledger = OfferLedger(AUGMENT_PICK_LEVELS_SORTED)
         screen_watcher.reset()
@@ -3367,6 +3369,8 @@ def _anvil_stats_tick(state: GameState, snapshot, deps: SimpleNamespace, now: fl
             feature_diagnostics.record("anvil.shard_from_stats", "ok", "shop_anvil_bought")
         elif seen.kind == "elixir":
             feature_diagnostics.record("anvil.shard_from_stats", "skipped", "elixir")
+            t = float(getattr(snapshot, "game_time", 0.0) or 0.0)
+            state.elixir_until[str(seen.value)] = t + 180.0
         elif seen.kind == "took":
             shard = str(seen.value)
             state.anvil_stats_picks.append(shard)
@@ -4642,6 +4646,24 @@ def _strip_augment_win_stats(value):
     return value
 
 
+def _shop_extra_payload(build_state, snapshot) -> dict | None:
+    """Stat Bonus or an elixir once all six build items are owned (DeepARAM D7)."""
+    from backend.engine.shop_extras import best_extra
+    build = list(getattr(build_state, "full_build", None) or [])
+    owned = set(getattr(build_state, "purchased_items", None) or []) | \
+        set(getattr(build_state, "owned_build_ids", None) or [])
+    if snapshot is None or len(build) != 6 or len(set(build)) != 6 \
+            or not all(i in owned for i in build):
+        return None
+    t = float(getattr(snapshot, "game_time", 0.0) or 0.0)
+    running = {k for k, until in (game_state.elixir_until or {}).items() if until > t}
+    extra = best_extra(getattr(build_state, "champion_id", None), getattr(snapshot, "level", None),
+                       getattr(snapshot, "current_gold", 0), running)
+    feature_diagnostics.record("build.shop_extra", "ok" if extra else "skipped",
+                               "named" if extra else "nothing_worth")
+    return extra
+
+
 def _skill_order_payload(build_state, sd) -> dict | None:
     """Most used skill max order for this champion and build style (DeepARAM D9)."""
     from backend.engine.skill_orders import build_style, skill_order
@@ -4719,6 +4741,7 @@ def _serialize_result(
             "reasons": result.build_state.reasons,
             "selected_style": result.build_state.selected_style,
             "skill_order": _skill_order_payload(result.build_state, sd),
+            "shop_extra": _shop_extra_payload(result.build_state, snapshot),
             "data_version": result.build_state.data_version,
             "build_unavailable_reason": result.build_state.build_unavailable_reason,
             "boot_replacement": (

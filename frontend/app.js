@@ -1569,7 +1569,10 @@
                 bs.full_build.every(itemId => purchased.has(itemId))) {
             // Six physically acquired build finals: no seventh purchase.
             // Absent or ambiguous inventory evidence is never completion.
-            buildNext.textContent = "Build complete";
+            // DeepARAM D7: Stat Bonus or an elixir once the build is done.
+            const extra = bs.shop_extra && typeof bs.shop_extra.name === "string"
+                ? bs.shop_extra.name : "";
+            buildNext.textContent = extra ? "Build complete · Buy: " + extra : "Build complete";
         } else {
             // Do not conflate missing shop catalog proof with an unknown
             // inventory or an unverified recipe. Only emit known backend
