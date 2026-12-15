@@ -90,10 +90,12 @@ def cards_gone(trail: Sequence[Probe]) -> bool:
 
 # Field 15/12 (Ryze, level 3): after the pick the bands read "absent" once
 # and then "mixed" for 8 s, so two consecutive absent probes never came and
-# the player had to press Alt+N. Cards that were present, then read absent
-# at least once and never present again for FADE_S, are gone too (not while
-# the shop covers them: the caller passes shop_open).
-FADE_S = 4.0
+# the player had to press Alt+N. Second pick: only "mixed" for 3 s, no
+# absent at all, and Alt+N again. While the cards are up "mixed" never lasted
+# more than ~0.4 s in that match. Cards that were present and then never
+# present again for FADE_S are gone too (not while the shop covers them: the
+# caller passes shop_open).
+FADE_S = 2.5
 
 
 def _last_present(trail: Sequence[Probe]) -> int:
@@ -104,14 +106,14 @@ def _last_present(trail: Sequence[Probe]) -> int:
 
 
 def cards_faded(trail: Sequence[Probe], shop_open: bool = False) -> bool:
-    """Present, then >= 1 absent and no present for FADE_S (mixed tail)."""
+    """Present, then no present (absent or mixed) for FADE_S."""
     if shop_open:
         return False
     last = _last_present(trail)
     if last < 0 or last == len(trail) - 1:
         return False
     after = trail[last + 1:]
-    return (any(p.cue == "absent" for p in after)
+    return (all(p.cue in ("absent", "mixed") for p in after)
             and trail[-1].t - trail[last].t >= FADE_S)
 
 

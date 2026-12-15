@@ -199,5 +199,13 @@ def test_ryze_1512_one_absent_then_mixed_for_seconds_still_closes():
 def test_brief_absent_while_cards_stay_up_does_not_close():
     trail = _trail((0.0, "present", "left"), (0.3, "absent", None),
                    (0.6, "mixed", None), (0.9, "present", "left"),
-                   (4.0, "mixed", None))
-    assert not cp.cards_faded(trail)          # no absent after the last present
+                   (1.3, "mixed", None), (2.0, "mixed", None))
+    assert not cp.cards_faded(trail)          # only 1.1 s since the last present
+
+
+def test_second_ryze_pick_only_mixed_for_three_seconds_closes():
+    trail = _trail((0.0, "present", "left"), (0.3, "present", "right"),
+                   (0.6, "mixed", None), (1.5, "mixed", None), (3.2, "mixed", None))
+    assert cp.cards_faded(trail) and cp.infer_pick_faded(trail) == "right"
+    assert not cp.cards_faded(_trail((0.0, "present", "left"), (1.0, "unavailable", None),
+                                     (3.0, "mixed", None)))
