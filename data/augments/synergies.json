@@ -2745,6 +2745,62 @@
         ]
       },
       "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "SCALE_AP",
+      "augments": [
+        "Phenomenal Evil",
+        "ADAPt",
+        "No Mana, No Problem",
+        "Quest: Wooglet's Witchcap"
+      ],
+      "effect": 1,
+      "reason": "keeps scaling your Ability Power",
+      "confidence": "certo",
+      "evidence": "wiki: permanent AP stacks / +15% AP / Wooglet's Witchcap",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "SpellDamage": 3
+        }
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+    },
+    {
+      "id": "SCALE_HP",
+      "augments": [
+        "Tank Engine",
+        "Stay Resolute",
+        "Quest: Steel Your Heart"
+      ],
+      "effect": 1,
+      "reason": "stacks without limit",
+      "confidence": "certo",
+      "evidence": "wiki: stacking infinitely / Heartsteel stacks",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "Health": 2
+        }
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+    },
+    {
+      "id": "SCALE_MANA",
+      "augments": [
+        "Double Time"
+      ],
+      "effect": 1,
+      "reason": "permanently grows your mana",
+      "confidence": "certo",
+      "evidence": "wiki: permanently increase your maximum mana",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "Mana": 1
+        }
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
     }
   ],
   "packages": [
@@ -2881,7 +2937,10 @@
         "Upgrade Stormsurge"
       ],
       "weights": {
-        "Ominous Pact": 0.4
+        "Ominous Pact": 0.4,
+        "Witchful Thinking": 0.5,
+        "Lich Brain": 0.5,
+        "Heavy Is The Crown": 0.5
       }
     },
     {

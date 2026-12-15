@@ -1669,3 +1669,7 @@ Apex Inventor on Lux showed "your build does not use these stats" (cosine of a o
 ## 2026-12-15 — Ominous Pact gains less from the AP package
 
 Owner 15/12 (Lux): the AP package lifted Ominous Pact from C to B and "Best"; "reduz o impacto nele, só dá pouco". Packages accept `weights` (0-1 per member); Ominous Pact votes 0.4 of a step. Not measurable on the gold sets (no chosen augments there).
+
+## 2026-12-15 — Scaling augments and flat AP (owner)
+
+Owner 15/12: augments that keep growing (permanent stacks, % amps, quests) end up broken; flat static AP gains less. Rules SCALE_AP (Phenomenal Evil, ADAPt, No Mana No Problem, Wooglet's Witchcap; build with 3+ AP items), SCALE_HP (Tank Engine, Stay Resolute, Steel Your Heart; 2+ health items), SCALE_MANA (Double Time; a mana item), +1 situational step inside the cap. AP package: Witchful Thinking, Lich Brain and Heavy Is The Crown vote 0.5. Gold sets unchanged (owner 164/179, arammayhem 123/180, holdout tau 0.609, top-5 4.46): the 8 labelled pairs with these augments were already right.
