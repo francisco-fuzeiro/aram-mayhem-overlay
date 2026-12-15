@@ -823,8 +823,9 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
                 prev = votes.get(channel, (0.0, None))[0]
                 # The kit/build/augment rule and the stat-cosine vote share
                 # one channel: the stronger one counts, not both.
-                if abs(float(s_step)) >= abs(prev):
-                    votes[channel] = (float(s_step), s_reason)
+                s_vote = float(s_step) * synergies.vote_scale(rule_id)
+                if abs(s_vote) >= abs(prev):
+                    votes[channel] = (s_vote, s_reason)
             # Owner 15/12: DeepARAM augment pairs (flag off by default) share
             # the synergy channel; the stronger vote counts, not both.
             d_vote, d_reason = deeparam.pair_vote(name, syn_ctx.chosen)

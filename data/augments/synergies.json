@@ -2879,7 +2879,10 @@
         "Lich Brain",
         "Heavy Is The Crown",
         "Upgrade Stormsurge"
-      ]
+      ],
+      "weights": {
+        "Ominous Pact": 0.4
+      }
     },
     {
       "id": "PK_AD",

@@ -95,12 +95,31 @@ class SynergyTable:
             if not isinstance(pack, dict) or len(pack.get("augments") or ()) < 2:
                 continue
             members = list(pack["augments"])
-            rules.append({"id": pack.get("id"), "augments": members,
+            # Owner 15/12 (Ominous Pact on Lux): some members gain only a
+            # little from the package; "weights" scales their vote (0-1).
+            weights = {k: float(v) for k, v in (pack.get("weights") or {}).items()}
+            full = [m for m in members if m not in weights]
+            rules.append({"id": pack.get("id"), "augments": full,
                           "effect": int(pack.get("effect", 1)),
                           "reason": pack.get("reason"),
                           "confidence": pack.get("confidence", "certo"),
                           "when": {"chosen_any": members}, "package": True})
+            for name, w in sorted(weights.items()):
+                rules.append({"id": f"{pack.get('id')}:{name}", "augments": [name],
+                              "effect": int(pack.get("effect", 1)),
+                              "reason": pack.get("reason"),
+                              "confidence": pack.get("confidence", "certo"),
+                              "when": {"chosen_any": members}, "package": True,
+                              "vote_scale": max(0.0, min(w, 1.0))})
         return rules
+
+    def vote_scale(self, rule_id) -> float:
+        """Share of a full step this rule's vote carries (packages, owner 15/12)."""
+        for rules in self.by_augment.values():
+            for rule in rules:
+                if rule.get("id") == rule_id:
+                    return float(rule.get("vote_scale", 1.0))
+        return 1.0
 
     def uses_allies(self, rule_id) -> bool:
         """True when the rule depends on the allied team (allies signal)."""
