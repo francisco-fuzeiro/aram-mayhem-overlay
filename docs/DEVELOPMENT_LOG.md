@@ -1,5 +1,9 @@
 # Overlay LoL — Development Log
 
+## 2026-12-15 — Shred is never "does not use these stats"
+
+- Field 15/12 (Ryze): Erosion (armor and MR shred) read "your build does not use these stats" because its parsed vector was lethality + pen and Ryze buys no pen items. Curated Erosion = pen 0.7, and a pen-only augment never gets the negative build-fit vote (shred helps any damage dealer). Gold 166/179, arammayhem 122/180, holdout unchanged.
+
 ## 2026-12-15 — Pick inferred when the cards fade through "mixed"
 
 - Field 15/12 (Ryze, first pick): after the click the title bands read "absent" once and then "mixed" for 8 s, so the two consecutive absent probes never came and Alt+N was needed (same as the Lux "Pick not seen"). Now cards that were present, then read absent at least once and never present again for 4 s (`FADE_S`) also close the offer; the pick is the card under the cursor in the second before the last "present" probe. Not while the shop is open (it covers the cards). Diagnostic `augment.presence_probe ok faded`.

@@ -77,7 +77,10 @@ def context_votes(
         if c is not None:
             if c >= config.fit_up:
                 votes["build"] = (1.0, "fits your build")
-            elif c <= config.fit_down and not _all_bought(aug, _clean(demand)):
+            elif (c <= config.fit_down and not _all_bought(aug, _clean(demand))
+                  and not set(aug) <= {"pen"}):
+                # Field 15/12 (Ryze + Erosion): armor and MR shred helps any
+                # damage dealer; a build without pen items still uses it.
                 votes["build"] = (-1.0, "your build does not use these stats")
             else:
                 votes["build"] = (0.0, None)

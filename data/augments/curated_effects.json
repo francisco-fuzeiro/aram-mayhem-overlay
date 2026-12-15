@@ -210,5 +210,8 @@
   "Vampirism": {
    "heal_power": 0.8
   }
+ },
+ "Erosion": {
+  "pen": 0.7
  }
 }
