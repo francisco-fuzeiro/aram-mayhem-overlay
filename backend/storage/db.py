@@ -69,7 +69,10 @@ _PARTICIPANT_FIELDS = (
     "damage_mitigated", "kills", "deaths", "assists", "is_self",
 )
 # Columns added after the first release; older databases get them on open.
-_PARTICIPANT_ADDED = {"damage_taken": "INTEGER", "damage_mitigated": "INTEGER"}
+# `source`: NULL/'local' = this PC's own client; 'shared' = imported from another
+# install's export file (backend/storage/share.py).
+_PARTICIPANT_ADDED = {"damage_taken": "INTEGER", "damage_mitigated": "INTEGER",
+                      "source": "TEXT"}
 
 
 def _ensure_schema(con: sqlite3.Connection) -> None:
@@ -274,6 +277,12 @@ def record_participants(game_id: str, duration: int, rows: list[dict],
             if con.execute("SELECT 1 FROM participants WHERE game=? LIMIT 1",
                            (key,)).fetchone():
                 return 0
+            # A match already imported from the other PC's file is replaced by
+            # this PC's own copy (same fingerprint, see storage/share.py).
+            from backend.storage.share import fingerprint
+            shared = "s" + fingerprint(int(duration), rows)[:15]
+            con.execute("DELETE FROM participants WHERE game=? AND source='shared'",
+                        (shared,))
             con.executemany(
                 "INSERT INTO participants (game, slot, duration, team, champion_id, win,"
                 " augments, items, damage_to_champions, heal_shield, heal_total,"

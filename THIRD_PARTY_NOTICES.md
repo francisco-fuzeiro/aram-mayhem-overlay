@@ -188,3 +188,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Windows installer build
+
+The installer (`packaging/`) redistributes, unmodified:
+
+- **Tesseract OCR** (Apache-2.0), `tesseract.exe`, its DLLs and `eng`/`osd` data.
+- **PP-OCRv4 recognition model** from `rapidocr-onnxruntime` 1.4.4 (Apache-2.0).
+- **ONNX Runtime** (MIT), **PyQt6 / Qt 6** (GPL-3.0 / LGPL-3.0); the full source
+  of this application is public in this repository.

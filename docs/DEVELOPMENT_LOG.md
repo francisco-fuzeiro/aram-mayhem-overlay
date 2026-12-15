@@ -1734,3 +1734,11 @@ Owner 15/12: augments that keep growing (permanent stacks, % amps, quests) end u
 ## 2026-12-15 — Key abilities and hybrids (owner examples Katarina, Teemo)
 
 `data/champions/key_abilities.json` (per-cast damage share per slot from the same ratios; reference only: widening the "ultimate decides its fights" list with it cost holdout tau 0.609 -> 0.604/0.606 for +1 arammayhem label, so the owner's curated list stays). Ultimate affinity now also covers Arcane Axiom, Jeweled Bracelet, Mosh Monster, Pentakill: DOOM, RISE, Stuck in Here With Me. RESET_HASTE: basic-ability haste augments -1 on Katarina and Master Yi (takedown resets). Quest: Urf's Champion (Golden Spatula) joins the hybrid AD+AP affinity. Owner gold 164/179 -> 164, arammayhem 123 -> 123, holdout tau 0.609 -> 0.608, top-5 4.46 -> 4.46.
+
+## 2026-12-15 — Windows installer + game sharing (branch feat/windows-installer, stacked on #110)
+
+- `packaging/`: PyInstaller spec + launcher (log file, bundled Tesseract, `--self-test`), Inno Setup per-user installer with the pinned PP-OCRv4 model.
+- `.github/workflows/windows-installer.yml`: manual build; `publish=true` creates release `v1.0.<run>`.
+- `backend/build_info.py`: baked commit feeds "Running code" without Git; `backend/desktop/updater.py` offers newer releases at start-up (silent install + relaunch).
+- `backend/storage/share.py` + Settings card: export/import of stored games between two installs (owner decision 15/12: file, no server). Cross-PC dedupe by duration+champions fingerprint; imported rows `source='shared'`, `is_self=0`.
+- Tests: tests/test_updater.py, tests/test_history_share.py; full Linux suite 2632 passed / 58 skipped. Windows build and in-game use NOT TESTED.

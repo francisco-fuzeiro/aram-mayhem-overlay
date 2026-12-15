@@ -18,6 +18,10 @@
     const historyEnabled = $("history-enabled");
     const historyStatus = $("history-status");
     const historyImport = $("history-import");
+    const shareStatus = $("share-status");
+    const shareExport = $("share-export");
+    const shareImport = $("share-import");
+    const shareFile = $("share-file");
     const tierStatus = $("tier-status");
     const tierSources = $("tier-sources");
     const tierUpdate = $("tier-update");
@@ -445,6 +449,42 @@
         }
     }
 
+    async function exportSharedGames() {
+        shareExport.disabled = true;
+        try {
+            const result = await requestJson("/api/history/export", {method: "POST"});
+            message(shareStatus, "Saved " + (Number(result.games) || 0) + " games to " +
+                result.folder + " as " + result.file, "success");
+        } catch (error) {
+            message(shareStatus, "Not exported: " + error.message, "error");
+        } finally {
+            shareExport.disabled = false;
+        }
+    }
+
+    async function importSharedGames() {
+        const file = shareFile.files && shareFile.files[0];
+        shareFile.value = "";
+        if (!file) return;
+        shareImport.disabled = true;
+        message(shareStatus, "Importing " + file.name + "…");
+        try {
+            const result = await requestJson("/api/history/share-import", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: await file.text(),
+            });
+            message(shareStatus, "Added " + (Number(result.added) || 0) + " games · " +
+                (Number(result.duplicates) || 0) + " already here" +
+                (result.invalid ? " · " + result.invalid + " unreadable" : ""), "success");
+            loadHistory();
+        } catch (error) {
+            message(shareStatus, "Not imported: " + error.message, "error");
+        } finally {
+            shareImport.disabled = false;
+        }
+    }
+
     async function updateTierList() {
         tierUpdate.disabled = true;
         try {
@@ -594,6 +634,9 @@
     tierEnabled.addEventListener("change", changeTierEnabled);
     historyEnabled.addEventListener("change", changeHistoryEnabled);
     historyImport.addEventListener("click", importHistory);
+    shareExport.addEventListener("click", exportSharedGames);
+    shareImport.addEventListener("click", () => shareFile.click());
+    shareFile.addEventListener("change", importSharedGames);
     tierUpdate.addEventListener("click", updateTierList);
 
     activateTab("panel-general");

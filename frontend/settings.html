@@ -227,6 +227,22 @@
                             </div>
                         </div>
                     </div>
+                    <div class="info-card">
+                        <h2>Share games with another PC</h2>
+                        <p class="small">Doubles the games behind the weighting when two people
+                           use ARAM Oracle. <strong>Export my games</strong> saves one file in your
+                           Downloads folder (all 10 players per game, no names or match ids); send
+                           it to the other person, who uses <strong>Import games from a file</strong>.
+                           Games you both played are counted once.</p>
+                        <div class="setting-footer">
+                            <span id="share-status" role="status" aria-live="polite" class="form-status"></span>
+                            <div class="button-group">
+                                <button id="share-export" type="button" class="button-secondary">Export my games</button>
+                                <button id="share-import" type="button" class="button-secondary">Import games from a file</button>
+                                <input id="share-file" type="file" accept=".json,application/json" hidden>
+                            </div>
+                        </div>
+                    </div>
                 </section>
 
                 <section id="panel-ocr" class="tab-panel hidden" role="tabpanel"
