@@ -11,6 +11,8 @@ CATALOG = Path(__file__).resolve().parents[1] / "data" / "cache" / "augments_v8_
 
 @pytest.fixture(scope="module")
 def names():
+    if not CATALOG.exists():  # local CommunityDragon cache, not in Git (CI has none)
+        pytest.skip("augment catalogue cache for 16.24 not present")
     raw = json.loads(CATALOG.read_text(encoding="utf-8"))
     return {k: v["name"] for k, v in raw.items() if isinstance(v, dict) and v.get("name")}
 
