@@ -1627,3 +1627,11 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 - Measured on the 16.24 snapshot (playaram main builds for 50 champions are only a comparison, nothing copied): items equal 217 → 220/250; OP.GG top-6 195 → 200/300. 24/173 champions change default style (12 hybrid, 12 bruiser).
 - B2: the export marks up to 2 core items per style. B3: Manamune, Archangel's Staff and Winter's Approach show "→ final form" (backend/tierdb/item_forms.py). B1: the Tier list tab shows up to 3 builds per champion with share rounded to 5 % (no win rate or game counts, decision 23/11).
 - B5: no change. Thornmail is reactive by the 30/11 decision (situational against AD/healing), so Jak'Sho fills that slot in base builds.
+
+## 2026-12-15 — DeepARAM knowledge behind a flag (owner "aprovo")
+
+- New `scripts/import_deeparam.py` imports only DeepARAM's own MIT files (commit 2ffb6c3): 614 augment pairs (`augment_synergy_rules.json`, points in win-rate points), 99 hand-checked champion x augment kit interactions (57 confirmed), item slot counts per champion from the author's own 1,318-game archive. Nothing derived from AramHex or Tencent. Output `data/augments/deeparam.json`, `settings.enabled = false`.
+- `backend/engine/deeparam_knowledge.py`: `pair_vote` (chosen augments, shares the synergy channel, stronger vote wins), `kit_step` (+1 tier like a stat affinity, confirmed only by default), `slot_share` (not wired into build order yet). Hooked in `server.py`; diagnostics `tierdb.deeparam_pair`, `tierdb.deeparam_kit`.
+- Measured with `scripts/evaluate_deeparam_gold.py` on the owner's 16.24 export: owner gold 163/179 before and after (kit fires on 9, 13 with unverified; no tier crosses a label line); arammayhem.com tags 115/180 before and after. Of the 26 labelled kit interactions, 25 are labelled good. Pairs cannot be checked: no pair labels exist.
+- Tests: `tests/test_deeparam_knowledge.py` 8 passed (incl. server with flag on and off); full suite 104 failures/errors identical before and after (network/env, ddragon/cdragon blocked in the container).
+- Next: author's confirmation (issue text in the thread), owner switches the flag on, one match.

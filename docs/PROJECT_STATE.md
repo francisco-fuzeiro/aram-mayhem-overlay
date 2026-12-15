@@ -170,6 +170,11 @@
 Last authored: **2026-11-18**, Europe/Lisbon. Code and product UI must remain **English**; user conversation is **European Portuguese**.
 
 
+
+## 2026-12-15 — DeepARAM knowledge (flag off)
+
+`data/augments/deeparam.json` (MIT, DeepARAM 2ffb6c3): 614 augment pairs, 99 kit interactions, item slots. Engine `backend/engine/deeparam_knowledge.py`, off until the owner enables it. Gold check neutral (163/179 both ways). Item slots imported but not yet used for build order.
+
 ## 2026-11-18 — M2/A3 deferred augment confirmation, no automatic picks (draft PR #25)
 
 - Active work is [draft PR #25](https://github.com/francisco-fuzeiro/aram-mayhem-overlay/pull/25), branch `fix/m2-a3-confirm-not-infer-augment-picks`, stacked on successfully validated M2/A2 draft PR #24 (head `ebaac767719633f07b603fcfd85af3da77e3d33e` on [Windows Actions 44404260509](https://github.com/francisco-fuzeiro/aram-mayhem-overlay/actions/runs/44404260509)). `main` untouched; no merges.

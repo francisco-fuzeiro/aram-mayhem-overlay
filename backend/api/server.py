@@ -728,7 +728,9 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
     # Research S1-S70 (Proposta 24/11): synergies with the kit, the build and
     # the augments already chosen; blocks first, total capped at ±1.
     from backend.engine.augment_synergies import BLOCK, build_context, load_table
+    from backend.engine.deeparam_knowledge import load_knowledge
     synergies = load_table()
+    deeparam = load_knowledge()
     owned = list(getattr(live, "purchased_items", None) or [])
     syn_ctx = build_context(
         champion_id, champion, items + owned,
@@ -771,6 +773,14 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
                 # one channel: the stronger one counts, not both.
                 if abs(float(s_step)) >= abs(prev):
                     votes[channel] = (float(s_step), s_reason)
+            # Owner 15/12: DeepARAM augment pairs (flag off by default) share
+            # the synergy channel; the stronger vote counts, not both.
+            d_vote, d_reason = deeparam.pair_vote(name, syn_ctx.chosen)
+            if d_vote:
+                if abs(d_vote) > abs(votes.get("synergy", (0.0, None))[0]):
+                    votes["synergy"] = (d_vote, d_reason)
+                feature_diagnostics.record("tierdb.deeparam_pair", "ok",
+                                           "raised" if d_vote > 0 else "lowered")
         return {"block": None, "votes": votes}
 
     def adjust(aid):
@@ -782,6 +792,12 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
             name, syn_ctx, history=personal.get(str(aid)), base=base)
         if s_step == BLOCK:
             return BLOCK, s_reason
+        if not s_step:
+            d_vote, d_reason = deeparam.pair_vote(name, syn_ctx.chosen)
+            if abs(d_vote) >= 0.5:
+                s_step, s_reason = (1 if d_vote > 0 else -1), d_reason
+                feature_diagnostics.record("tierdb.deeparam_pair", "ok",
+                                           "raised" if d_vote > 0 else "lowered")
         if s_step:
             total = max(-1, min(1, step + s_step))
             return total, (s_reason if total == s_step else reason) if total else None
@@ -790,9 +806,19 @@ def _offer_context_adjuster(champion_id, chosen_augments, mayhem, enemy, sd, liv
     affinities = load_affinities()
 
     def affinity(aid):
-        """Owner 14/12 (proposal 2): champion x stat affinity, +1 tier at most."""
+        """Owner 14/12 (proposal 2): champion x stat affinity, +1 tier at most.
+        Owner 15/12: a DeepARAM hand-checked kit interaction counts the same
+        (flag off by default)."""
         name = getattr(get_aug(str(aid)), "name", None)
-        return affinities.evaluate(name, champion_id) if name else (0, None)
+        if not name:
+            return 0, None
+        step, reason = affinities.evaluate(name, champion_id)
+        if step:
+            return step, reason
+        step, reason = deeparam.kit_step(name, champion_id)
+        if step:
+            feature_diagnostics.record("tierdb.deeparam_kit", "ok", "raised")
+        return step, reason
     from backend.engine.augment_combos import load_combos_table
     combos = load_combos_table()
 

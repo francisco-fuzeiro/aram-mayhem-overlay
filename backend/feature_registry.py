@@ -34,6 +34,8 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "items.augment_pull": (False, "Chosen augment pulls its items forward in the build"),
     "tierdb.affinity": (False, "Champion x stat affinity raised an offered augment"),
     "tierdb.combo": (False, "arammayhem.com combo tag moved an offered augment"),
+    "tierdb.deeparam_pair": (False, "DeepARAM augment pair moved an offered augment"),
+    "tierdb.deeparam_kit": (False, "DeepARAM kit interaction raised an offered augment"),
     "tierdb.champselect_tiers": (True, "Server attached strength/potential in champ select"),
     "tierdb.champselect_render": (True, "Overlay drew strength/potential in champ select"),
     "items.reference_build": (True, "Server attached reference + adapted build"),
@@ -135,6 +137,8 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "items.augment_pull": frozenset((("ok", "pulled"), ("skipped", "no_rule_item"))),
     "tierdb.affinity": frozenset((("ok", "raised"), ("ok", "signal_only"))),
     "tierdb.combo": frozenset((("ok", "raised"), ("ok", "lowered"))),
+    "tierdb.deeparam_pair": frozenset((("ok", "raised"), ("ok", "lowered"))),
+    "tierdb.deeparam_kit": frozenset((("ok", "raised"),)),
     "tierdb.champselect_tiers": frozenset((
         ("ok", "annotated"), ("skipped", "tiers_off"), ("skipped", "no_candidates"),
         ("failed", "export_missing"), ("failed", "no_candidate_in_tierlist"),
