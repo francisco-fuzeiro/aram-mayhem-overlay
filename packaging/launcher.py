@@ -102,8 +102,19 @@ def main() -> int:
     _use_bundled_tesseract()
     if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
         return _self_test(sys.argv[2])
+    _log_start()
     from backend.desktop.__main__ import main as desktop_main
     return desktop_main([])
+
+
+def _log_start() -> None:
+    """One dated line per start, so a shared app.log shows which build ran."""
+    from datetime import datetime
+    from backend.build_info import build_info
+    info = build_info()
+    print(f"==== {datetime.now():%Y-%m-%d %H:%M:%S} ARAM Oracle "
+          f"v{info.get('version', '?')} (Running code {info.get('code', '?')}) ====",
+          flush=True)
 
 
 if __name__ == "__main__":
