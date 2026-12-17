@@ -74,3 +74,23 @@ def test_three_slots_are_read_concurrently_in_slot_order():
     tracker = SlotTemporalTracker()
     tracker.observe(crops, NAMES, read, screen_ocr._perceptual_hash, screen_ocr._hamming_distance)
     assert peak[0] == 3
+
+
+def test_every_third_absent_tick_still_runs_the_ocr(monkeypatch):
+    """Field 17/12 (Leona, prismatic offer): the colour cue missed the cards
+    for 22 ticks. Every third "absent" tick runs the OCR anyway; when it finds
+    nothing the stage stays cards_absent, so the window closers still count."""
+    calls = []
+    _patch(monkeypatch, _strip(), calls)
+    watcher = screen_ocr.ScreenWatcher(sleep_fn=lambda _: None, skip_ocr_without_cards=True)
+    for _ in range(2):
+        watcher.check(NAMES)
+    assert calls == []
+    watcher.check(NAMES)
+    assert calls and watcher.last_scan_stage == "cards_absent"
+    calls.clear()
+    anvil = screen_ocr.ScreenWatcher(sleep_fn=lambda _: None, skip_ocr_without_cards=True,
+                                     emit_diagnostics=False)
+    for _ in range(3):
+        anvil.check(NAMES)
+    assert calls == []  # the Anvil watcher keeps the cheap skip

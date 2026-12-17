@@ -99,6 +99,14 @@ _logged_resolution = False
 FOUR_FALLBACK_TICKS = 3
 # Unidentified streak ticks whose title crops are kept (opt-in only).
 UNIDENTIFIED_CROP_TICKS = (3, 8)
+# Field 17/12 (Leona, level 15, prismatic offer): the colour cue said
+# "absent" for 22 ticks while the cards were on screen, so the OCR never ran
+# (41.6 s). The slow offers of 16-17/12 were prismatic; the cue is calibrated
+# on the dark teal background. While a window is open, every third "absent"
+# tick still runs the OCR, and with the opt-in the crops of a long "absent"
+# streak are kept to recalibrate the cue.
+ABSENT_PROBE_EVERY = 3
+ABSENT_CROP_TICKS = (5, 15)
 
 
 def get_augment_region(screen_width: int, screen_height: int) -> tuple[float, float, float, float]:
@@ -233,6 +241,7 @@ class ScreenWatcher:
         self._four_last: tuple | None = None
         self._four_offer: tuple | None = None
         self._unidentified_streak = 0
+        self._absent_cue_streak = 0
         # Field 14/12 (test match 13:27 and 13:44): once an offer is known to
         # be four cards it stays in four-card mode until the cards go away.
         self._four_sticky = False
@@ -343,6 +352,7 @@ class ScreenWatcher:
             self._four_last = None
             self._four_offer = None
             self._four_sticky = False
+            self._absent_cue_streak = 0
             self._set_scan_stage("not_scanned")
             self._last_foreground = "other"
             self._last_capture_backend = None
@@ -673,13 +683,22 @@ class ScreenWatcher:
                 return self._check_four(img, capture, game, monitor_index,
                                         width, height, augment_names)
 
+            forced_probe = False
             if self._skip_ocr_without_cards:
                 from backend.collectors.card_presence import downsample
                 if card_background_cue(downsample(crops)) == "absent":
-                    self._transition_open = False
-                    current = self._temporal.snapshot()
-                    self._set_scan_stage("cards_absent")
-                    return ("unchanged" if current is not None else "no_augments", None)
+                    self._absent_cue_streak += 1
+                    if self._emit_diagnostics and self._absent_cue_streak in ABSENT_CROP_TICKS:
+                        save_screenshot(img, label="absent_cue_streak", proof=capture.proof)
+                    forced_probe = (self._emit_diagnostics
+                                    and self._absent_cue_streak % ABSENT_PROBE_EVERY == 0)
+                    if not forced_probe:
+                        self._transition_open = False
+                        current = self._temporal.snapshot()
+                        self._set_scan_stage("cards_absent")
+                        return ("unchanged" if current is not None else "no_augments", None)
+                else:
+                    self._absent_cue_streak = 0
 
             # Record *relative* physical title rectangles once per client
             # dimension, and only after verified capture+valid ROI geometry.
@@ -855,6 +874,11 @@ class ScreenWatcher:
                 self._set_scan_stage("titles_transition")
                 return ("transition", None)
 
+            if forced_probe:
+                # The OCR found nothing either: still no cards, as the cue said.
+                self._transition_open = False
+                self._set_scan_stage("cards_absent")
+                return ("unchanged" if current is not None else "no_augments", None)
             if current is None and self._unidentified_streak + 1 in UNIDENTIFIED_CROP_TICKS:
                 # Field 17/12: cards on screen but no title read for 41-64 s
                 # (twice in one night), then read at once after the cards
