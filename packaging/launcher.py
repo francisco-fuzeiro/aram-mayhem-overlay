@@ -56,6 +56,13 @@ def _redirect_output() -> None:
         def isatty(self):
             return False
 
+        def fileno(self):
+            # faulthandler (server start-up watchdog) needs a real descriptor;
+            # without it v1.0.10 crashed before any window opened (17/12).
+            if handler.stream is None:
+                handler.stream = handler._open()
+            return handler.stream.fileno()
+
     sys.stdout = sys.stderr = _ToHandler()
     try:
         faulthandler.enable(handler.stream)
@@ -116,8 +123,26 @@ def _self_test(target: str) -> int:
     import subprocess
     report["no_window_children"] = bool(
         sys.platform != "win32" or getattr(subprocess.Popen.__init__, "_aram_no_window", False))
+    import asyncio
+    import faulthandler
     import logging
     logging.getLogger("aram-oracle.launcher").info("self-test")
+    try:  # what the API start-up does; needs sys.stderr.fileno()
+        faulthandler.dump_traceback_later(60, repeat=False)
+        faulthandler.cancel_dump_traceback_later()
+        report["faulthandler"] = "ok"
+    except Exception as error:
+        report["faulthandler"] = f"{type(error).__name__}: {error}"
+    try:  # the real API lifespan, as the desktop app runs it
+        from backend.api.server import app, lifespan
+
+        async def _start_stop():
+            async with lifespan(app):
+                pass
+        asyncio.run(asyncio.wait_for(_start_stop(), 120))
+        report["api_lifespan"] = "ok"
+    except Exception as error:
+        report["api_lifespan"] = f"{type(error).__name__}: {error}"
     print("self-test print", flush=True)
     log_file = _data_dir() / "logs" / "app.log"
     report["app_log_bytes"] = log_file.stat().st_size if log_file.is_file() else 0
@@ -131,6 +156,7 @@ def _self_test(target: str) -> int:
     ok = all(v == "ok" for k, v in report.items() if k.startswith(("backend.", "PyQt6", "onnx")))
     return 0 if (ok and report["no_window_children"] and report["running_code"]
                  and report["app_log_bytes"] > 0 and report["cache_dir_outside_install"]
+                 and report["faulthandler"] == "ok" and report["api_lifespan"] == "ok"
                  and "Error" not in report["tesseract"]) else 1
 
 

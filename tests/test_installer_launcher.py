@@ -50,6 +50,9 @@ def test_app_log_receives_logging_print_and_start_line(tmp_path, monkeypatch):
         print("printed line", flush=True)
         logging.basicConfig(level=logging.INFO)  # later app call must not replace it
         logging.getLogger("x").info("after basicConfig")
+        import faulthandler
+        faulthandler.dump_traceback_later(60, repeat=False)  # API start-up does this
+        faulthandler.cancel_dump_traceback_later()
     finally:
         added = [h for h in root.handlers if h not in handlers]
         for h in added:
