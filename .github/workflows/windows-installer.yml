@@ -56,6 +56,31 @@ jobs:
           Get-Content selftest.json
           Remove-Item -Recurse "dist\ARAM Oracle\tesseract"
           if ($p.ExitCode -ne 0) { throw "Frozen self-test failed ($($p.ExitCode))" }
+      - name: Real start of the installed-style app (window, local API, app.log)
+        # Field 17/12: v1.0.10 passed the import self-test but exited in 2 s.
+        # Start the app exactly as a user does and require it to stay up,
+        # serve /health and write a dated version line to app.log.
+        run: |
+          Copy-Item -Recurse dist-extra\tesseract "dist\ARAM Oracle\tesseract"
+          $log = "$env:LOCALAPPDATA\ARAMOracle\logs\app.log"
+          if (Test-Path $log) { Remove-Item $log }
+          $p = Start-Process -FilePath "dist\ARAM Oracle\ARAM Oracle.exe" -PassThru
+          $ok = $false
+          foreach ($i in 1..45) {
+            Start-Sleep -Seconds 2
+            if ($p.HasExited) { break }
+            try { $h = Invoke-RestMethod http://127.0.0.1:8765/health -TimeoutSec 2; if ($h.status -eq "ok") { $ok = $true; break } } catch {}
+          }
+          Start-Sleep -Seconds 5
+          $alive = -not $p.HasExited
+          if ($alive) { Stop-Process -Id $p.Id -Force }
+          Remove-Item -Recurse "dist\ARAM Oracle\tesseract"
+          Write-Host "alive=$alive health=$ok"
+          if (Test-Path $log) { Get-Content $log -Tail 40 } else { Write-Host "NO app.log" }
+          if (-not $ok) { throw "App did not serve /health (exit code: $($p.ExitCode))" }
+          if (-not $alive) { throw "App exited after start (exit code: $($p.ExitCode))" }
+          if (-not (Test-Path $log) -or (Get-Item $log).Length -eq 0) { throw "app.log is empty" }
+          if (-not (Select-String -Path $log -Pattern "ARAM Oracle v$env:APP_VERSION \(Running code" -Quiet)) { throw "app.log has no version line" }
       - name: Build installer
         run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:APP_VERSION" packaging\installer.iss'
       - uses: actions/upload-artifact@v4

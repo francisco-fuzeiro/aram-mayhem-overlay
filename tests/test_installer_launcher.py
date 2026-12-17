@@ -75,3 +75,25 @@ def test_frozen_cache_dir_is_user_data(monkeypatch, tmp_path):
     assert loader._default_cache_dir() == tmp_path / "ARAMOracle" / "cache"
     monkeypatch.delattr(sys, "frozen")
     assert loader._default_cache_dir().parts[-2:] == ("data", "cache")
+
+
+def test_release_is_gated_by_every_installer_check():
+    """Field 15-17/12: console windows, empty app.log, no start, install in repo."""
+    root = Path(__file__).resolve().parents[1]
+    workflow = (root / ".github" / "workflows" / "windows-installer.yml").read_text(encoding="utf-8")
+    order = [workflow.index(step) for step in (
+        "name: Smoke test the frozen app",
+        "name: Real start of the installed-style app",
+        "name: Build installer",
+        "name: Publish release",
+    )]
+    assert order == sorted(order)
+    for check in ("/health", "app.log is empty", "Running code", "App exited after start"):
+        assert check in workflow
+    launcher = (root / "packaging" / "launcher.py").read_text(encoding="utf-8")
+    for check in ('report["no_window_children"]', 'report["app_log_bytes"] > 0',
+                  'report["faulthandler"] == "ok"', 'report["api_lifespan"] == "ok"',
+                  'report["cache_dir_outside_install"]'):
+        assert check in launcher
+    installer = (root / "packaging" / "installer.iss").read_text(encoding="utf-8")
+    assert "InsideGitRepo(WizardDirValue)" in installer and "DisableDirPage=no" in installer

@@ -56,3 +56,37 @@ Name: "{autodesktop}\ARAM Oracle"; Filename: "{app}\ARAM Oracle.exe"; Tasks: des
 Filename: "{app}\ARAM Oracle.exe"; Description: "Start ARAM Oracle"; Flags: nowait postinstall skipifsilent
 ; Silent installs come from the in-app updater: reopen the app afterwards.
 Filename: "{app}\ARAM Oracle.exe"; Flags: nowait; Check: WizardSilent
+
+[Code]
+{ Field 17/12: the app was installed inside the Git checkout. Refuse any
+  folder that is inside a Git repository (has .git in it or in a parent). }
+function InsideGitRepo(Dir: String): Boolean;
+var
+  Current, Parent: String;
+begin
+  Result := False;
+  Current := RemoveBackslashUnlessRoot(ExpandFileName(Dir));
+  while Current <> '' do
+  begin
+    if DirExists(AddBackslash(Current) + '.git') or FileExists(AddBackslash(Current) + '.git') then
+    begin
+      Result := True;
+      Exit;
+    end;
+    Parent := ExtractFileDir(Current);
+    if (Parent = Current) then
+      Exit;
+    Current := Parent;
+  end;
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+  if (CurPageID = wpSelectDir) and InsideGitRepo(WizardDirValue) then
+  begin
+    MsgBox('This folder is inside a Git repository (source code).' + #13#10 +
+           'Choose another folder, for example D:\ARAM Oracle.', mbError, MB_OK);
+    Result := False;
+  end;
+end;
