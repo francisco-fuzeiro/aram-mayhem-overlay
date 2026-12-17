@@ -230,8 +230,8 @@ def _style_p0(store, patch, snap_id, pairs, augment_names) -> dict:
 def _cached_augment_names() -> dict[str, str]:
     """{augment id: English name} from the app's newest augment cache file."""
     from backend.config import config as app_config
-    root = Path(__file__).resolve().parents[2]
-    dirs = [root / "data" / "cache"]
+    from backend.static_data.loader import CACHE_DIR
+    dirs = [CACHE_DIR]
     try:
         extra = app_config.get("cache_dir")
         if extra:

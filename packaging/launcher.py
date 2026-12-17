@@ -22,14 +22,45 @@ def _data_dir() -> Path:
 
 
 def _redirect_output() -> None:
-    """Windowed builds have sys.stdout/stderr = None, which breaks uvicorn logging."""
-    if sys.stdout is not None and sys.stderr is not None:
-        return
+    """Send logging, print and tracebacks of the installed app to logs/app.log.
+
+    Field 17/12: v1.0.5 left an empty app.log. Do not depend on sys.stdout
+    being None: always attach a file handler to the root logger (basicConfig
+    calls later in the app then become no-ops) and route stdout/stderr there.
+    """
+    import faulthandler
+    import logging
+    from logging.handlers import RotatingFileHandler
     logs = _data_dir() / "logs"
     logs.mkdir(parents=True, exist_ok=True)
-    stream = open(logs / "app.log", "a", encoding="utf-8", buffering=1)
-    sys.stdout = sys.stdout or stream
-    sys.stderr = sys.stderr or stream
+    handler = RotatingFileHandler(logs / "app.log", maxBytes=2_000_000, backupCount=3,
+                                  encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(asctime)s [%(name)s] %(message)s",
+                                           "%H:%M:%S"))
+    root = logging.getLogger()
+    root.addHandler(handler)
+    root.setLevel(logging.INFO)
+    class _ToHandler:
+        """print()/tracebacks follow the handler's current file across rollovers."""
+        encoding = "utf-8"
+
+        def write(self, text):
+            if handler.stream is None:
+                handler.stream = handler._open()
+            return handler.stream.write(text)
+
+        def flush(self):
+            if handler.stream is not None:
+                handler.stream.flush()
+
+        def isatty(self):
+            return False
+
+    sys.stdout = sys.stderr = _ToHandler()
+    try:
+        faulthandler.enable(handler.stream)
+    except (RuntimeError, ValueError, OSError):
+        pass
 
 
 CREATE_NO_WINDOW = 0x08000000
@@ -85,13 +116,22 @@ def _self_test(target: str) -> int:
     import subprocess
     report["no_window_children"] = bool(
         sys.platform != "win32" or getattr(subprocess.Popen.__init__, "_aram_no_window", False))
+    import logging
+    logging.getLogger("aram-oracle.launcher").info("self-test")
+    print("self-test print", flush=True)
+    log_file = _data_dir() / "logs" / "app.log"
+    report["app_log_bytes"] = log_file.stat().st_size if log_file.is_file() else 0
+    from backend.static_data.loader import CACHE_DIR
+    report["cache_dir_outside_install"] = not str(CACHE_DIR).startswith(str(_app_dir()))
     from backend.build_info import build_info
     from backend.feature_diagnostics import code_version
     report["build_info"] = build_info()
     report["running_code"] = code_version()
     Path(target).write_text(json.dumps(report, indent=2), encoding="utf-8")
     ok = all(v == "ok" for k, v in report.items() if k.startswith(("backend.", "PyQt6", "onnx")))
-    return 0 if ok and report["no_window_children"] and report["running_code"] and "Error" not in report["tesseract"] else 1
+    return 0 if (ok and report["no_window_children"] and report["running_code"]
+                 and report["app_log_bytes"] > 0 and report["cache_dir_outside_install"]
+                 and "Error" not in report["tesseract"]) else 1
 
 
 def main() -> int:
@@ -109,12 +149,13 @@ def main() -> int:
 
 def _log_start() -> None:
     """One dated line per start, so a shared app.log shows which build ran."""
+    import logging
     from datetime import datetime
     from backend.build_info import build_info
     info = build_info()
-    print(f"==== {datetime.now():%Y-%m-%d %H:%M:%S} ARAM Oracle "
-          f"v{info.get('version', '?')} (Running code {info.get('code', '?')}) ====",
-          flush=True)
+    logging.getLogger("aram-oracle.launcher").info(
+        "==== %s ARAM Oracle v%s (Running code %s) ====",
+        f"{datetime.now():%Y-%m-%d}", info.get("version", "?"), info.get("code", "?"))
 
 
 if __name__ == "__main__":

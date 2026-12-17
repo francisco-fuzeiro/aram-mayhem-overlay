@@ -34,3 +34,41 @@ def test_noop_off_windows(monkeypatch):
     before = subprocess.Popen.__init__
     launcher._hide_child_consoles()
     assert subprocess.Popen.__init__ is before
+
+
+def test_app_log_receives_logging_print_and_start_line(tmp_path, monkeypatch):
+    import logging
+    launcher = _launcher()
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    root = logging.getLogger()
+    handlers, level = list(root.handlers), root.level
+    out, err = sys.stdout, sys.stderr
+    try:
+        launcher._redirect_output()
+        launcher._log_start()
+        logging.getLogger("aram-oracle").info("hello from the app")
+        print("printed line", flush=True)
+        logging.basicConfig(level=logging.INFO)  # later app call must not replace it
+        logging.getLogger("x").info("after basicConfig")
+    finally:
+        added = [h for h in root.handlers if h not in handlers]
+        for h in added:
+            h.flush()
+            root.removeHandler(h)
+            h.close()
+        root.setLevel(level)
+        sys.stdout, sys.stderr = out, err
+    text = (tmp_path / "ARAMOracle" / "logs" / "app.log").read_text(encoding="utf-8")
+    assert "ARAM Oracle v" in text and "Running code" in text
+    assert "hello from the app" in text and "printed line" in text
+    assert "after basicConfig" in text
+
+
+def test_frozen_cache_dir_is_user_data(monkeypatch, tmp_path):
+    import importlib
+    from backend.static_data import loader
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    assert loader._default_cache_dir() == tmp_path / "ARAMOracle" / "cache"
+    monkeypatch.delattr(sys, "frozen")
+    assert loader._default_cache_dir().parts[-2:] == ("data", "cache")

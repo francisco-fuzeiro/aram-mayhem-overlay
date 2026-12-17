@@ -38,11 +38,15 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 ; Code from an older version must not linger next to the new one.
 Type: filesandordirs; Name: "{app}\_internal\backend"
 
+[UninstallDelete]
+; Cache written by v1.0.3-v1.0.5 inside the install folder (now in user data).
+Type: filesandordirs; Name: "{app}\_internal\data\cache"
+
 [Files]
 Source: "..\dist\ARAM Oracle\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\dist-extra\tesseract\*"; DestDir: "{app}\tesseract"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; Pinned PP-OCRv4 model (Apache-2.0, from rapidocr-onnxruntime 1.4.4; SHA-256 checked at build).
-Source: "..\dist-extra\ppocrv4.onnx"; DestDir: "{localappdata}\ARAMOracle\models"; Flags: ignoreversion
+Source: "..\dist-extra\ppocrv4.onnx"; DestDir: "{localappdata}\ARAMOracle\models"; Flags: ignoreversion uninsneveruninstall
 
 [Icons]
 Name: "{autoprograms}\ARAM Oracle"; Filename: "{app}\ARAM Oracle.exe"
