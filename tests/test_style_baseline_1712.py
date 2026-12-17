@@ -56,3 +56,38 @@ def test_big_shot_rises_on_attack_speed_carries_only_with_the_one_shot_combo():
         champion_id="vayne", chosen=frozenset({"upgradeinfinityedge"})))[0] == 1
     assert table.evaluate("Big Shot", SynergyContext(champion_id="vayne"))[0] == 0
     assert table.evaluate("Big Shot", SynergyContext(champion_id="lux", chosen=wod))[0] == 0
+
+
+def _ctx(champ, chosen, build_tags=None):
+    from backend.engine.augment_synergies import SynergyContext
+    from backend.engine.augment_synergies import _norm
+    return SynergyContext(champion_id=champ, chosen=frozenset(_norm(c) for c in chosen),
+                          build_tags=build_tags or {})
+
+
+def test_package_reference_in_chosen_any():
+    """Owner 17/12: "@PK_..." in chosen_any means any member of that package."""
+    from backend.engine.augment_synergies import SynergyTable
+    data = {"packages": [{"id": "PK_X", "augments": ["Goliath", "Tank Engine"]}],
+            "rules": [{"id": "T", "augments": ["Lich Brain"], "effect": 1,
+                       "confidence": "certo", "when": {"chosen_any": ["@PK_X"]}}],
+            "settings": {"packages_enabled": False}}
+    t = SynergyTable(data)
+    assert t._cond("chosen_any", ["@PK_X"], _ctx("Sion", ["Tank Engine"])) is True
+    assert t._cond("chosen_any", ["@PK_X"], _ctx("Sion", ["Big Shot"])) is False
+    assert t._cond("chosen_none", ["@PK_X"], _ctx("Sion", ["Goliath"])) is False
+
+
+def test_converters_follow_their_stat_category():
+    """Owner 17/12: converters rise when their stat category is already chosen."""
+    from backend.engine.augment_synergies import load_table
+    t = load_table()
+    assert t.evaluate("Mind to Matter", _ctx("Sion", ["Goliath"]))[2] == "CONV_HP_OUT"
+    assert t.evaluate("Gift of the Drowned", _ctx("Sion", ["Quest: Steel Your Heart"]))[0] == 1
+    assert t.evaluate("Lich Brain", _ctx("Sion", ["Mind to Matter"]))[0] == 1
+    assert t.evaluate("Eureka", _ctx("Lux", [], {"SpellDamage": 3}))[0] == 1
+    assert t.evaluate("One Hit Wonder", _ctx("Lux", ["Pentakill: HEAVY"]))[0] == 1
+    assert t.evaluate("Big Shot", _ctx("Lucian", ["Flow of Spirit"]))[0] == 1
+    assert t.evaluate("Armored Impact", _ctx("Malphite", ["Fortified"]))[0] == 1
+    assert t.evaluate("ADAPt", _ctx("Shaco", ["Big Shot"]))[:3:2] == (-1, "A1")
+    assert t.evaluate("ADAPt", _ctx("Shaco", []))[0] == 0

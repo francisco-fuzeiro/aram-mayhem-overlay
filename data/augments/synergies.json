@@ -1,5 +1,5 @@
 {
-  "version": "kit_synergies_2026-12-15b",
+  "version": "synergies_2026-12-17",
   "status": "Decidido 25/11 (owner): S1-S70 + K1-K34; champion/role-only rules are priors used only when the augment tier does not come from champion games; situational rules share the ±3 pp cap. Corrections to S from AramHex 16.23 applied. 15/12 (owner, P1 card): augment packages (same mechanic) - a chosen member raises the others one step; members from the augment descriptions, YOUR.GG pair lists only used to spot the gap. 15/12b: Arena names removed from S rules (R14); R5-R9, R13 rules M* and packages PK_STACKS, PK_SELF_HEAL, PK_HYBRID added (owner approved, site matrix).",
   "source": "research/REGRAS_ITEMIZACAO_SITUACIONAL_2026-11-24.md, Part 2 (S1-S70); effects from the LoL wiki MayhemAugmentData module K rules and S corrections: research/SINERGIAS_KIT_AUGMENTS_2026-11-25.md (AramHex 16.23, League wiki).",
   "settings": {
@@ -3042,6 +3042,191 @@
         ]
       },
       "source": "owner approved 17/12 (thread 'Corrigir OCR lento, Anvils presas e Big Shot')"
+    },
+    {
+      "id": "C1",
+      "augments": [
+        "Big Shot"
+      ],
+      "effect": 1,
+      "reason": "more attack speed becomes more crit damage",
+      "confidence": "certo",
+      "evidence": "wiki: Big Shot converts 75% of total attack speed into crit damage; Flow of Spirit 60-120% AS, Still Here up to 200% AS, Lonely Warrior 15% AS per enemy",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Flow of Spirit",
+          "Still Here",
+          "Lonely Warrior"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "C2",
+      "augments": [
+        "One Hit Wonder"
+      ],
+      "effect": 1,
+      "reason": "your ability haste becomes damage",
+      "confidence": "certo",
+      "evidence": "wiki note: haste from Bread and X, Dashing, Pursuit of Haste, Pentakill and Spin To Win counts for One Hit Wonder",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_HASTE",
+          "Pentakill: HEAVY",
+          "Pentakill: POWER",
+          "Pentakill: THRASH",
+          "Pentakill: DOOM",
+          "Dashing",
+          "Spin To Win",
+          "Pursuit of Haste",
+          "Bread And Butter",
+          "Bread and Cheese",
+          "Bread And Jam"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_HP_IN",
+      "augments": [
+        "Gift of the Drowned",
+        "Lich Brain",
+        "Squishy Slappy Grab",
+        "Pressure Cooker"
+      ],
+      "effect": 1,
+      "reason": "converts the bonus health you already stack",
+      "confidence": "certo",
+      "evidence": "wiki: Gift (bonus health to lethality), Lich Brain (4% bonus health AP), Squishy Slappy Grab (15% bonus health), Pressure Cooker (max health)",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_TANK_HP",
+          "Mind to Matter",
+          "Gift of the Drowned",
+          "Lich Brain",
+          "Squishy Slappy Grab",
+          "Pressure Cooker"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_HP_OUT",
+      "augments": [
+        "Mind to Matter"
+      ],
+      "effect": 1,
+      "reason": "its health feeds your health scalers",
+      "confidence": "certo",
+      "evidence": "Mind to Matter turns mana into health; health augments scale with it",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_TANK_HP",
+          "Gift of the Drowned",
+          "Lich Brain",
+          "Squishy Slappy Grab",
+          "Pressure Cooker"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "C4",
+      "augments": [
+        "Squishy Slappy Grab",
+        "Armored Impact"
+      ],
+      "effect": 1,
+      "reason": "scales with the bonus armor and magic resist you stack",
+      "confidence": "certo",
+      "evidence": "wiki: Squishy Slappy Grab shield 70% bonus armor + 70% bonus MR; Armored Impact 220% bonus armor",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Fortified",
+          "Mystic Guard",
+          "Stay Resolute",
+          "Steadfaster Presence",
+          "Outlaw's Grit",
+          "Titan's Resolve"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_AP_OUT",
+      "augments": [
+        "Eureka",
+        "No Mana, No Problem"
+      ],
+      "effect": 1,
+      "reason": "converts or amplifies the ability power you stack",
+      "confidence": "certo",
+      "evidence": "Eureka turns AP into haste; No Mana, No Problem turns item mana into AP and +15% AP",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_AP_SCALING"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_AP_ITEMS",
+      "augments": [
+        "Eureka"
+      ],
+      "effect": 1,
+      "reason": "your build stacks ability power",
+      "confidence": "certo",
+      "evidence": "Eureka turns AP into haste",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "SpellDamage": 3
+        }
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_AS_OUT",
+      "augments": [
+        "Tickle Monster"
+      ],
+      "effect": 1,
+      "reason": "its attack speed feeds your on-hit augments",
+      "confidence": "provavel",
+      "evidence": "wiki: Tickle Monster turns all bonus AD into attack speed (1.75% per AD) + on-hit magic damage",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_ON_HIT"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "A1",
+      "augments": [
+        "ADAPt"
+      ],
+      "effect": -1,
+      "reason": "it would turn your attack damage augments into ability power",
+      "confidence": "certo",
+      "evidence": "wiki: ADAPt converts all bonus AD into AP",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_AD",
+          "@PK_CRIT"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
     }
   ],
   "packages": [

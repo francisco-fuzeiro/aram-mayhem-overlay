@@ -226,4 +226,7 @@ def test_no_arena_names_left():
     data = json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))
     used = [a for r in data["rules"] for a in r["augments"] + (r.get("when") or {}).get("chosen_any", [])]
     used += [a for p in data["packages"] for a in p["augments"]]
+    packs = {"@" + p["id"] for p in data["packages"]}
+    assert [a for a in used if a.startswith("@") and a not in packs] == []
+    used = [a for a in used if not a.startswith("@")]
     assert [a for a in used if n(a) not in names] == []
