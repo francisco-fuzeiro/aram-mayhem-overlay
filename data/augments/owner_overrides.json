@@ -1,5 +1,5 @@
 {
-  "version": "owner_overrides_2026-12-14",
+  "version": "owner_overrides_2026-12-17",
   "status": "Approved 14/12 (owner, option 3): the owner's own tier for a champion + augment pair, applied over the data and shown as the owner's pick. Win-rate data could not place these without hurting every other list (holdout 16.23 -> 16.24).",
   "overrides": [
     {
@@ -22,6 +22,13 @@
       "augment_id": "1325",
       "tier": "B",
       "note": "long-range poke with CC and a shield stays safe behind, so the health cap costs little (owner 15/12)"
+    },
+    {
+      "champion": "Shaco",
+      "augment": "Big Shot",
+      "augment_id": "3018",
+      "tier": "OP",
+      "note": "AD crit Shaco: two autos plus E kill a squishy at level 7 (owner 17/12: OP)"
     }
   ],
   "item_rules": [

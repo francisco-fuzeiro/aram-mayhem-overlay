@@ -97,6 +97,8 @@ _logged_resolution = False
 
 # Ticks with cards but no identified title before the four bands are tried.
 FOUR_FALLBACK_TICKS = 3
+# Unidentified streak ticks whose title crops are kept (opt-in only).
+UNIDENTIFIED_CROP_TICKS = (3, 8)
 
 
 def get_augment_region(screen_width: int, screen_height: int) -> tuple[float, float, float, float]:
@@ -853,6 +855,13 @@ class ScreenWatcher:
                 self._set_scan_stage("titles_transition")
                 return ("transition", None)
 
+            if current is None and self._unidentified_streak + 1 in UNIDENTIFIED_CROP_TICKS:
+                # Field 17/12: cards on screen but no title read for 41-64 s
+                # (twice in one night), then read at once after the cards
+                # left and came back. With the owner's opt-in
+                # (ocr_debug_screenshots) the title crops of such a tick are
+                # kept, so the next report shows what the OCR saw.
+                save_screenshot(img, label="unidentified_title_slots", proof=capture.proof)
             self._set_scan_stage("titles_unchanged" if current is not None else "titles_unidentified")
             return ("unchanged" if current is not None else "no_augments", None)
 

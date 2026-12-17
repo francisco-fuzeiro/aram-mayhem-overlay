@@ -29,9 +29,11 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "tierdb.offer_tiers": (True, "Server attached tiers to the visible augment offer"),
     "tierdb.offer_render": (True, "Overlay drew tier lines on the offer cards"),
     "tierdb.offer_shown": (False, "Why the page drew or hid the open augment offer"),
+    "tierdb.ui_error": (False, "Overlay page dropped or failed on a server message"),
     "augment.four_slot_unread": (False, "Which card (1-4) of a four-card offer is still unread"),
     "tierdb.owner_pick": (False, "Owner's own tier shown for an offered augment"),
     "items.augment_pull": (False, "Chosen augment pulls its items forward in the build"),
+    "items.destiny_first": (False, "Weapon of Destiny puts the best first legendary in slot 1"),
     "tierdb.affinity": (False, "Champion x stat affinity raised an offered augment"),
     "tierdb.combo": (False, "arammayhem.com combo tag moved an offered augment"),
     "tierdb.deeparam_pair": (False, "DeepARAM augment pair moved an offered augment"),
@@ -58,12 +60,14 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "build.shop_extra": (False, "Stat Bonus or elixir named after a complete build (DeepARAM D7)"),
     "augment.presence_probe": (False, "OCR-free card probe while an offer is read (cue changes)"),
     "augment.ocr_absence_close": (False, "Offer closed because OCR saw no cards for 3 ticks"),
+    "augment.unread_window_close": (False, "Cards-seen window with no title read closed after the cards went away"),
+    "anvil.offer_expired": (False, "Anvil offer closed: no full read of its cards for a few seconds"),
 }
 # Only actual browser/overlay rendering may ACK these IDs.
 UI_FEATURES = frozenset(("build.next_item_render", "anvil.offer_render",
                          "tierdb.offer_render", "tierdb.champselect_render",
                          "items.build_render", "tierdb.offer_shown",
-                         "items.skill_order_render"))
+                         "items.skill_order_render", "tierdb.ui_error"))
 STATUSES = ("ok", "failed", "skipped")
 FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "build.item_pool": frozenset((
@@ -138,12 +142,16 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
     "tierdb.offer_shown": frozenset((
         ("ok", "rendered"), ("skipped", "ocr_mismatch"), ("skipped", "not_visible"),
         ("skipped", "epoch_mismatch"), ("skipped", "stale"), ("skipped", "not_detected"),
-        ("skipped", "no_named_slot"),
+        ("skipped", "no_named_slot"), ("skipped", "no_active_offer"),
+    )),
+    "tierdb.ui_error": frozenset((
+        ("failed", "parse"), ("failed", "render"), ("failed", "hud"),
     )),
     # Owner 14/12 (proposal 2): champion x stat affinity table.
     "augment.four_slot_unread": frozenset((("skipped", "slot_unread"),)),
     "tierdb.owner_pick": frozenset((("ok", "applied"), ("ok", "blocked"))),
     "items.augment_pull": frozenset((("ok", "pulled"), ("skipped", "no_rule_item"))),
+    "items.destiny_first": frozenset((("ok", "arammeta"), ("ok", "aramhex"))),
     "tierdb.affinity": frozenset((("ok", "raised"), ("ok", "signal_only"))),
     "tierdb.combo": frozenset((("ok", "raised"), ("ok", "lowered"))),
     "tierdb.deeparam_pair": frozenset((("ok", "raised"), ("ok", "lowered"))),
@@ -209,6 +217,8 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
         ("skipped", "unavailable"),
     )),
     "augment.ocr_absence_close": frozenset((("ok", "cards_absent"),)),
+    "augment.unread_window_close": frozenset((("ok", "cards_absent"),)),
+    "anvil.offer_expired": frozenset((("ok", "no_full_read"),)),
 }
 REASONS = frozenset(reason for allowed in FEATURE_OUTCOMES.values()
                     for _, reason in allowed)

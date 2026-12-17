@@ -1,0 +1,11 @@
+{
+ "version": "style_baseline_2026-12-17",
+ "source": "Owner 17/12 (card 'Base por estilo + muda build', Shaco AD + Big Shot): on champions played with both AD and AP items, augments that commit to one build style are measured against the win rate of that style on the champion, not the champion's average. Lists narrowed from the synergies.json packages PK_CRIT, PK_AD and PK_AP_SCALING to augments that only pay off with that style's items (hybrid ones left out).",
+ "min_style_share": 0.2,
+ "styles": {
+  "crit": ["Big Shot", "It's Critical", "Critical Rhythm", "Upgrade Infinity Edge", "Soul Siphon"],
+  "ad": ["Blunt Force", "Draw Your Sword"],
+  "ap": ["Witchful Thinking", "Big Brain", "Eureka", "Ominous Pact", "Quest: Wooglet's Witchcap",
+         "Phenomenal Evil", "Lich Brain", "Upgrade Stormsurge", "Jeweled Gauntlet"]
+ }
+}

@@ -238,13 +238,18 @@ def build_augment_tiers(
     roles: dict[str, str],
     heuristic: dict[tuple[str, str], float | None],
     config: AugmentTierConfig = AugmentTierConfig(),
+    style_p0: dict[tuple[str, str], float] | None = None,
 ) -> tuple[list[AugmentTierRow], dict[str, dict[str, float]]]:
     """Return (rows, thresholds per rarity).
 
     ``champions``: champion -> (wins, games); ``pairs``: (champion, augment)
     -> (wins, games); ``rarity``: catalog of the patch (every augment listed
     appears for every champion); ``heuristic``: optional curated 0-10 score.
+    ``style_p0``: owner 17/12, baseline of a style augment on a champion
+    played with both AD and AP items (backend/tierdb/style_baseline.py);
+    replaces the champion-level baseline of that pair only.
     """
+    style_p0 = style_p0 or {}
     rng = np.random.default_rng(config.seed)
     D = config.draws
     k1, k2, k3 = config.k_levels
@@ -276,7 +281,7 @@ def build_augment_tiers(
     champ = {}
     for key in sorted(p0):
         w, g = pairs[key]
-        champ[key] = (g, *_delta(w, g, p0[key], config.k_win, rng, D))
+        champ[key] = (g, *_delta(w, g, style_p0.get(key, p0[key]), config.k_win, rng, D))
 
     # Reference distributions per (level, rarity) of posterior medians.
     def refs(stats, aug_of):

@@ -1,5 +1,25 @@
 # Overlay LoL — Development Log
 
+## 2026-12-17 — Shaco field test: stuck Anvil cards, unread windows, Big Shot C
+
+- The PC ran 2d351f0 (6 commits behind: no 81a64f7 Anvil fix, no a482903/24c0ed1 pick inference). Logs of 3 games (16-17/12 night).
+- Stuck cards: a cards-seen augment window opened on Stat Anvil cards at level 17 read nothing (Anvil titles partial) and stayed open 3 min 21 s (75 of 89 ticks without cards). Such a window now closes after 3 consecutive ticks without cards (`augment.unread_window_close`, ocr_window reason `cards_gone_unread`). An Anvil offer with no full read of its cards for 8 s now closes too (`anvil.offer_expired`): the absence count only ran on ticks that reached the OCR.
+- Slow reads: twice 41-64 s of `titles_unidentified` with cards on screen, then an instant read after the cards left and came back. Not proven from the logs; with `ocr_debug_screenshots` on, the title crops of the 3rd and 8th unidentified tick are now kept.
+- Big Shot on Shaco (AramHex 16.24): 43.4 % vs Shaco 47.6 % -> brake -> C (#84/143). Shaco crit items win ~44 %, AP ~53 %. Owner 17/12 (card): style augments (data/augments/style_baseline.json: crit, AD, AP) on champions bought both AD and AP (>= 20 % each) are measured against that style's win rate on the champion (backend/tierdb/style_baseline.py). Big Shot Shaco C #84 -> A #35. Offline 16.24 run (no roles/heuristic): owner gold 160/179 -> 160/179, arammayhem 117/180 -> 117/180; 230 tier changes in 21 champions (105 up, 125 down). BUILD_VERSION 12.
+- Choosing such an augment now moves the build to that style when the champion has a measured build of it (Big Shot -> AD); stat-only augments still do not.
+- Tests: tests/test_field_shaco_1712.py, tests/test_style_baseline_1712.py.
+
+## 2026-12-15 — Journal says why an augment offer was not drawn
+
+- Field 15/12 (Shaco, level 7): the server read the three cards and attached tiers (one owner pick) but the page sent no `tierdb.offer_shown` at all, so the journal could not say why nothing was drawn. Cause not proven.
+- The page now reports `tierdb.ui_error failed parse|render|hud` when a server message cannot be parsed or rendering throws, and `tierdb.offer_shown skipped no_active_offer` when the scan window is open but the latest ledger offer is not visible.
+
+## 2026-12-15 — Anvil overlay no longer sticks after the pick
+
+- Cause (PC logs, 15/12 evening): with no card background on screen the anvil ScreenWatcher returns "unchanged" (stage `cards_absent`), and `run_anvil_check` handed back the previous popup's shard ids. The server read that as `titles_matched`, reset the absent counter or reopened the offer, so the anvil panel stayed up for minutes.
+- Fix: `run_anvil_check` returns `no_augments` when the last scan stage is `cards_absent`; every anvil close (presence fade, ambiguous cursor, absent ticks) records `anvil_closed_ids` so the same three shards cannot reopen the offer.
+- Test: `tests/test_anvil_stale_slots_1512.py`.
+
 ## 2026-12-15 — No Mana, No Problem on mana scalers
 
 - Field 15/12 (Ryze): No Mana, No Problem rose to A ("keeps scaling your AP") on a champion whose abilities scale with bonus mana (wiki Mana page). New rule K11m (-1 on @MANA_SCALERS) and the AP-scaling rules for this augment now skip those champions (SCALE_AP_NM, SCALE_AP_HIGH_NM). Lich Brain (flat AP + per level) stays S on Ryze (measured). Gold 166/179, arammayhem 122/180, holdout 0.577.
@@ -1735,6 +1755,9 @@ Owner 15/12: augments that keep growing (permanent stacks, % amps, quests) end u
 
 `data/champions/key_abilities.json` (per-cast damage share per slot from the same ratios; reference only: widening the "ultimate decides its fights" list with it cost holdout tau 0.609 -> 0.604/0.606 for +1 arammayhem label, so the owner's curated list stays). Ultimate affinity now also covers Arcane Axiom, Jeweled Bracelet, Mosh Monster, Pentakill: DOOM, RISE, Stuck in Here With Me. RESET_HASTE: basic-ability haste augments -1 on Katarina and Master Yi (takedown resets). Quest: Urf's Champion (Golden Spatula) joins the hybrid AD+AP affinity. Owner gold 164/179 -> 164, arammayhem 123 -> 123, holdout tau 0.609 -> 0.608, top-5 4.46 -> 4.46.
 
+## 2026-12-17 — Weapon of Destiny picks the first legendary
+
+Owner 17/12 ("avança"): Weapon of Destiny (3081) upgrades the first completed legendary on every takedown, so with the augment chosen and no legendary owned, Next becomes the best first legendary for the champion. `backend/tierdb/destiny_item.py`: AramMeta `destinyItem` (best + alt, positive win-rate gain only) from the local tier-list snapshot; AramHex first-legendary-with-augment list (`fate`) as fallback. Wired after augment pulls in `_mayhem_build_payload`; diagnostic `items.destiny_first`. Tests `tests/test_destiny_item.py` (8). Full suite: same 94 environment failures before and after (no fastapi/network/Windows in the container), no new ones. Not tested in game.
 ## 2026-12-15 — Windows installer + game sharing (branch feat/windows-installer, stacked on #110)
 
 - `packaging/`: PyInstaller spec + launcher (log file, bundled Tesseract, `--self-test`), Inno Setup per-user installer with the pinned PP-OCRv4 model.

@@ -150,9 +150,26 @@
         };
 
         ws.onmessage = (event) => {
-            const msg = JSON.parse(event.data);
-            handleMessage(msg);
-            publishHud();
+            // Field 15/12 (an offer read and tiered but never drawn, no ack at
+            // all): a dropped or failing message now says so in the journal.
+            let msg;
+            try {
+                msg = JSON.parse(event.data);
+            } catch (_err) {
+                reportUiError("parse");
+                return;
+            }
+            try {
+                handleMessage(msg);
+            } catch (err) {
+                reportUiError("render");
+                console.error(err);
+            }
+            try {
+                publishHud();
+            } catch (_err) {
+                reportUiError("hud");
+            }
         };
 
         ws.onclose = () => {
@@ -598,6 +615,14 @@
 
     // Per-feature diagnostics: tell the local server what was actually drawn,
     // so one end-to-end test can say which feature failed (enums and counts only).
+    function reportUiError(stage) {
+        try {
+            wsSend({type: "feature_ack", feature: "tierdb.ui_error", status: "failed", reason: stage});
+        } catch (_err) {
+            // diagnostics never break the page
+        }
+    }
+
     function reportRender(feature, count, skippedReason) {
         wsSend(count > 0
             ? {type: "feature_ack", feature, status: "ok", reason: "rendered", count}
@@ -1325,7 +1350,12 @@
             return;
         }
         const offer = activeOffer();
-        if (!offer) return;
+        if (!offer) {
+            if (data.scan_window_open === true && currentOffers.length)
+                wsSend({type: "feature_ack", feature: "tierdb.offer_shown", status: "skipped",
+                    reason: "no_active_offer"});
+            return;
+        }
         if (!offerCanOpen(offer, data)) {
             // Field 14/12: most offers were read but not shown; say why.
             wsSend({type: "feature_ack", feature: "tierdb.offer_shown", status: "skipped",

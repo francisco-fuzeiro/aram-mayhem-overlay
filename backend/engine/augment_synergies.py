@@ -73,6 +73,11 @@ class SynergyTable:
         self.lists = dict(_builtin_lists())
         for name, champs in (data.get("lists") or {}).items():
             self.lists[name] = frozenset(_norm(c) for c in champs)
+        # Owner 17/12: "@PK_..." inside chosen_any / chosen_none names a whole
+        # package (a stat category), so a converter rises with any member.
+        self.package_members = {
+            str(p.get("id")): frozenset(_norm(a) for a in p.get("augments") or ())
+            for p in data.get("packages") or [] if isinstance(p, dict)}
         self.by_augment: dict[str, list[dict]] = {}
         for rule in data.get("rules") or []:
             if not isinstance(rule, dict):
@@ -135,6 +140,16 @@ class SynergyTable:
             return self.lists.get(ref[1:], frozenset())
         return frozenset(_norm(c) for c in (ref or ()))
 
+    def _augs(self, names) -> set[str]:
+        """Augment names, with "@PK_..." expanded to that package's members."""
+        out: set[str] = set()
+        for name in names or ():
+            if isinstance(name, str) and name.startswith("@"):
+                out |= self.package_members.get(name[1:], frozenset())
+            else:
+                out.add(_norm(name))
+        return out
+
     def _cond(self, key, value, ctx: SynergyContext) -> bool | None:
         """True / False, or None when the data needed is unknown."""
         champ = _norm(ctx.champion_id)
@@ -175,9 +190,9 @@ class SynergyTable:
         if key == "build_tag_max":
             return all(ctx.build_tags.get(t, 0) <= n for t, n in value.items())
         if key == "chosen_any":
-            return bool(ctx.chosen & {_norm(a) for a in value})
+            return bool(ctx.chosen & self._augs(value))
         if key == "chosen_none":
-            return not (ctx.chosen & {_norm(a) for a in value})
+            return not (ctx.chosen & self._augs(value))
         if key == "chosen_min":
             return len(ctx.chosen & {_norm(a) for a in value["names"]}) >= value["n"]
         if key == "allies_any":

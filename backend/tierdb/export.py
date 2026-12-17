@@ -21,8 +21,9 @@ EXPORT_SCHEMA_VERSION = 1
 # 7: purchase-share order for in-match choices, AP boots rule, 14/12;
 # 8: AramMeta champion+item data blended into the items, 14/12;
 # 9: hybrid / bruiser styles and core items, 15/12;
-# 10: brake on losing augments, 15/12; 11: popularity weight 2, 15/12).
-BUILD_VERSION = 11
+# 10: brake on losing augments, 15/12; 11: popularity weight 2, 15/12;
+# 12: style baselines for crit/AD/AP augments on AD+AP champions, 17/12).
+BUILD_VERSION = 12
 FORBIDDEN_KEYS = frozenset({
     "wins", "games", "n", "n_eff", "win_rate", "winrate", "wr", "score",
     "score_p20", "score_p80", "lift", "delta", "components",
