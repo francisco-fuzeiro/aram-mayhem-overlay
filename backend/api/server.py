@@ -199,6 +199,10 @@ class GameState:
         self.ocr_foreground: str = "other"
         self.ocr_unreadable_ticks: int = 0
         self.ocr_absent_ticks: int = 0
+        # Field 17/12: ticks without cards in a cards-seen window that read nothing.
+        self.unread_absent_ticks: int = 0
+        # Field 17/12: last tick the Anvil popup was read in full (monotonic).
+        self.anvil_last_full_read: float | None = None
         self.offer_lifecycle = OfferLifecycle()
         self.offer_ledger = OfferLedger(AUGMENT_PICK_LEVELS_SORTED)
         # Monotonic offer generation fences OCR results from old windows and
@@ -298,6 +302,8 @@ class GameState:
         self.anvil_offer = None
         self.anvil_closed_ids = ()
         self.anvil_absent_ticks = 0
+        self.anvil_last_full_read = None
+        self.unread_absent_ticks = 0
         self.anvil_prev_counts = None
         self.anvil_picked_ids = []
         self.anvil_stats_watch = None
@@ -1326,7 +1332,7 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
     style, style_reason = choose_style(
         [sd.get_augment(a) if hasattr(sd, "get_augment") else None for a in chosen],
         [sd.get_item(canonical(i)) for i in (owned_ids or [])],
-        data.get("default_style"), item_styles)
+        data.get("default_style"), item_styles, available=sorted(styles))
     reference = list((styles.get(style) or {}).get("items") or data["reference"])
     adapted = adapt_build(reference, strength, context=context, owned=owned,
                           conflicts=conflicts,
@@ -3676,6 +3682,16 @@ async def _anvil_popup_tick(state: GameState, deps: SimpleNamespace, now: float)
         state.anvil_window_until = None
         state.anvil_voucher_tier = None
         feature_diagnostics.record("anvil.offer_detected", "skipped", "popup_unverified")
+    if (state.anvil_offer is not None and state.anvil_last_full_read is not None
+            and now - state.anvil_last_full_read > ANVIL_OFFER_STALE_S):
+        # Field 17/12 ("the Anvils stay stuck on screen"): the absence count
+        # below only runs on ticks that reach the OCR; the skips above and
+        # below it (augment cards read, OCR off) never counted, so an offer
+        # could outlive its popup. No full read for a few seconds closes it.
+        async with state.lock:
+            if state.anvil_offer is not None:
+                _close_anvil_offer(state, now)
+                feature_diagnostics.record("anvil.offer_expired", "ok", "no_full_read")
     if not state.ocr_enabled or not deps.ocr_available():
         feature_diagnostics.record("anvil.popup_watch", "skipped", "ocr_off")
         return
@@ -3730,6 +3746,7 @@ async def _anvil_popup_tick(state: GameState, deps: SimpleNamespace, now: float)
     async with state.lock:
         if action in ("detected", "unchanged") and ids and all(ids):
             state.anvil_absent_ticks = 0
+            state.anvil_last_full_read = now
             res = resolve_anvil_offer(ids, catalog, voucher_tier=state.anvil_voucher_tier)
             if (res.status == "ok" and state.anvil_offer is None and state.anvil_closed_ids
                     and tuple(s.id for s in res.shards) == state.anvil_closed_ids):
@@ -3760,15 +3777,51 @@ async def _anvil_popup_tick(state: GameState, deps: SimpleNamespace, now: float)
             state.anvil_absent_ticks += 1
             if state.anvil_absent_ticks >= anvil_popup.ABSENT_TICKS_TO_CLOSE:
                 # Popup gone (choice made or closed): end this window.
-                state.anvil_closed_ids = tuple(s.id for s in state.anvil_offer.shards)
-                state.anvil_offer = None
-                state.anvil_window_until = None
-                state.anvil_followup_until = now + ANVIL_FOLLOWUP_S
-                state.anvil_voucher_tier = None
-                state.anvil_absent_ticks = 0
+                _close_anvil_offer(state, now)
+
+
+ANVIL_OFFER_STALE_S = 8.0
+
+
+def _close_anvil_offer(state: GameState, now: float) -> None:
+    """End the current Anvil offer; the same shards cannot reopen it (lock held)."""
+    if state.anvil_offer is not None:
+        state.anvil_closed_ids = tuple(s.id for s in state.anvil_offer.shards)
+    state.anvil_offer = None
+    state.anvil_window_until = None
+    state.anvil_followup_until = now + ANVIL_FOLLOWUP_S
+    state.anvil_voucher_tier = None
+    state.anvil_absent_ticks = 0
+    state.anvil_last_full_read = None
 
 
 OCR_ABSENT_TICKS_TO_CLOSE = 3
+
+
+UNREAD_ABSENT_TICKS_TO_CLOSE = 3
+
+
+async def _unread_window_absence_close(state: GameState, deps) -> None:
+    """Field 17/12 (Shaco night, game 3, level 17): Stat Anvil cards opened an
+    augment window ("cards_seen"); no augment title was ever read in it and
+    the Anvil titles stayed partial, so nothing closed it. It sat open for
+    3 min 21 s while the OCR saw no cards in 75 of 89 ticks, and its
+    placeholders stayed on screen. A cards-seen window that read nothing
+    closes after three consecutive ticks without cards; the card probe opens
+    a new one if real cards come back."""
+    stage = getattr(getattr(deps, "screen_watcher", None), "last_scan_stage", None)
+    async with state.lock:
+        if (not state.scan_window_open or state.scan_open_reason != "cards_seen"
+                or _augment_titles_read(state) or _four_offer_read(state)
+                or state.anvil_offer is not None or stage != "cards_absent"):
+            state.unread_absent_ticks = 0
+            return
+        state.unread_absent_ticks += 1
+        if state.unread_absent_ticks < UNREAD_ABSENT_TICKS_TO_CLOSE:
+            return
+        state.unread_absent_ticks = 0
+        feature_diagnostics.record("augment.unread_window_close", "ok", "cards_absent")
+        _close_unread_augment_window(state, reason="cards_gone_unread")
 
 
 async def _ocr_absence_close(state: GameState, deps) -> None:
@@ -3796,14 +3849,14 @@ async def _ocr_absence_close(state: GameState, deps) -> None:
         await _broadcast(message)
 
 
-def _close_unread_augment_window(state: GameState) -> None:
+def _close_unread_augment_window(state: GameState, reason: str = "anvil_instead") -> None:
     """Field 25/11 (level 9, 37 s 'unidentified'): the cards that opened an
     augment window were a Stat Anvil popup. With no augment title read in it,
     close that window instead of counting the Anvil as a slow augment read;
     the card probe reopens one when real augment cards show."""
     if not state.scan_window_open or _augment_titles_read(state) or _four_offer_read(state):
         return
-    event_log.emit("ocr_window", state="closed", reason="anvil_instead",
+    event_log.emit("ocr_window", state="closed", reason=reason,
                    level=state.scan_window_level)
     state.scan_window_open = False
     state.offer_lifecycle.close()
@@ -4528,6 +4581,7 @@ async def _poll_tick_once(state: GameState, deps: SimpleNamespace, now: float) -
                     logger.warning("OCR watcher error: %s", e, exc_info=True)
 
             await _ocr_absence_close(state, deps)
+            await _unread_window_absence_close(state, deps)
             await _anvil_popup_tick(state, deps, now)
 
             _headliner_tick(state, snapshot)

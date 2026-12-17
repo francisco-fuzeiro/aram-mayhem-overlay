@@ -59,6 +59,8 @@ FEATURES: dict[str, tuple[bool, str]] = {
     "build.shop_extra": (False, "Stat Bonus or elixir named after a complete build (DeepARAM D7)"),
     "augment.presence_probe": (False, "OCR-free card probe while an offer is read (cue changes)"),
     "augment.ocr_absence_close": (False, "Offer closed because OCR saw no cards for 3 ticks"),
+    "augment.unread_window_close": (False, "Cards-seen window with no title read closed after the cards went away"),
+    "anvil.offer_expired": (False, "Anvil offer closed: no full read of its cards for a few seconds"),
 }
 # Only actual browser/overlay rendering may ACK these IDs.
 UI_FEATURES = frozenset(("build.next_item_render", "anvil.offer_render",
@@ -213,6 +215,8 @@ FEATURE_OUTCOMES: dict[str, frozenset[tuple[str, str]]] = {
         ("skipped", "unavailable"),
     )),
     "augment.ocr_absence_close": frozenset((("ok", "cards_absent"),)),
+    "augment.unread_window_close": frozenset((("ok", "cards_absent"),)),
+    "anvil.offer_expired": frozenset((("ok", "no_full_read"),)),
 }
 REASONS = frozenset(reason for allowed in FEATURE_OUTCOMES.values()
                     for _, reason in allowed)
