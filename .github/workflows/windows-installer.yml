@@ -1,0 +1,105 @@
+name: Windows installer
+
+# Builds "ARAM-Oracle-v1.0.<run>-setup.exe" (PyInstaller + Inno Setup).
+# - push to feat/windows-installer or manual run: installer as a run artifact.
+# - push to branch installer-release, or a tag "release-*": also published as the latest
+#   GitHub Release, which installed copies offer as an update at start-up.
+#   Tags work from unmerged branches, unlike workflow_dispatch.
+on:
+  push:
+    branches: [feat/windows-installer, installer-release]
+    tags: ['release-*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      APP_VERSION: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install app and build dependencies
+        run: python -m pip install -e '.[overlay,ocr-v4,capture]' "pyinstaller>=6.10"
+      - name: Bake version for "Running code" and the updater
+        shell: python
+        run: |
+          import json, os
+          sha = os.environ["GITHUB_SHA"]
+          json.dump({"version": os.environ["APP_VERSION"], "build": int(os.environ["GITHUB_RUN_NUMBER"]),
+                     "code": sha[:7], "branch": os.environ["GITHUB_REF_NAME"]},
+                    open("build_info.json", "w"))
+      - name: Fetch pinned PP-OCRv4 model (SHA-256 verified)
+        env:
+          ARAM_ORACLE_PPOCRV4_MODEL: ${{ github.workspace }}\dist-extra\ppocrv4.onnx
+        run: python -m scripts.setup_ppocr_v4
+      - name: Install Tesseract and Inno Setup
+        run: choco install tesseract innosetup --no-progress -y
+      - name: Stage Tesseract (English data only)
+        run: |
+          $src = "C:\Program Files\Tesseract-OCR"
+          $dst = "dist-extra\tesseract"
+          New-Item -ItemType Directory -Force "$dst\tessdata" | Out-Null
+          Copy-Item "$src\*.exe","$src\*.dll" $dst
+          Copy-Item "$src\tessdata\eng.traineddata","$src\tessdata\osd.traineddata" "$dst\tessdata"
+          if (Test-Path "$src\doc\LICENSE") { Copy-Item "$src\doc\LICENSE" "$dst\LICENSE.txt" }
+      - name: Freeze with PyInstaller
+        run: python -m PyInstaller --noconfirm --clean packaging/aram-oracle.spec
+      - name: Smoke test the frozen app
+        run: |
+          Copy-Item -Recurse dist-extra\tesseract "dist\ARAM Oracle\tesseract"
+          $p = Start-Process -FilePath "dist\ARAM Oracle\ARAM Oracle.exe" -ArgumentList "--self-test","$PWD\selftest.json" -Wait -PassThru
+          Get-Content selftest.json
+          Remove-Item -Recurse "dist\ARAM Oracle\tesseract"
+          if ($p.ExitCode -ne 0) { throw "Frozen self-test failed ($($p.ExitCode))" }
+      - name: Real start of the installed-style app (window, local API, app.log)
+        # Field 17/12: v1.0.10 passed the import self-test but exited in 2 s.
+        # Start the app exactly as a user does and require it to stay up,
+        # serve /health and write a dated version line to app.log.
+        run: |
+          Copy-Item -Recurse dist-extra\tesseract "dist\ARAM Oracle\tesseract"
+          $log = "$env:LOCALAPPDATA\ARAMOracle\logs\app.log"
+          if (Test-Path $log) { Remove-Item $log }
+          $p = Start-Process -FilePath "dist\ARAM Oracle\ARAM Oracle.exe" -PassThru
+          $ok = $false
+          foreach ($i in 1..45) {
+            Start-Sleep -Seconds 2
+            if ($p.HasExited) { break }
+            try { $h = Invoke-RestMethod http://127.0.0.1:8765/health -TimeoutSec 2; if ($h.status -eq "ok") { $ok = $true; break } } catch {}
+          }
+          Start-Sleep -Seconds 5
+          $alive = -not $p.HasExited
+          if ($alive) { Stop-Process -Id $p.Id -Force }
+          Remove-Item -Recurse "dist\ARAM Oracle\tesseract"
+          Write-Host "alive=$alive health=$ok"
+          if (Test-Path $log) { Get-Content $log -Tail 40 } else { Write-Host "NO app.log" }
+          if (-not $ok) { throw "App did not serve /health (exit code: $($p.ExitCode))" }
+          if (-not $alive) { throw "App exited after start (exit code: $($p.ExitCode))" }
+          if (-not (Test-Path $log) -or (Get-Item $log).Length -eq 0) { throw "app.log is empty" }
+          if (-not (Select-String -Path $log -Pattern "ARAM Oracle v$env:APP_VERSION \(Running code" -Quiet)) { throw "app.log has no version line" }
+      - name: Build installer
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:APP_VERSION" packaging\installer.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ARAM-Oracle-v${{ env.APP_VERSION }}-setup
+          path: dist-installer/*.exe
+          retention-days: 14
+      - name: Publish release
+        if: github.ref == 'refs/heads/installer-release' || startsWith(github.ref, 'refs/tags/release-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = (Get-ChildItem dist-installer\*.exe).FullName
+          $notes = "Installer build from $env:GITHUB_REF_NAME @ $($env:GITHUB_SHA.Substring(0,7))."
+          foreach ($try in 1..4) {
+            gh release create "v$env:APP_VERSION" $exe --target "$env:GITHUB_SHA" --title "ARAM Oracle $env:APP_VERSION" --notes $notes
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            gh release view "v$env:APP_VERSION" *> $null
+            if ($LASTEXITCODE -eq 0) { gh release upload "v$env:APP_VERSION" $exe --clobber; if ($LASTEXITCODE -eq 0) { exit 0 } }
+            Start-Sleep -Seconds (15 * $try)
+          }
+          exit 1

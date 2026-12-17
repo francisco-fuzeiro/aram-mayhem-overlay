@@ -132,6 +132,49 @@ if PYQT_AVAILABLE:
                 self.show_overlay()
             else:
                 self.show_settings()
+            self._start_update_check()
+
+        def _start_update_check(self) -> None:
+            """Installer builds only: ask GitHub Releases once, off the GUI thread."""
+            import threading
+            from backend.desktop import updater
+            self._update_result: list = []
+            threading.Thread(
+                target=lambda: self._update_result.append(updater.check_for_update()),
+                name="aram-oracle-update-check", daemon=True,
+            ).start()
+            self._update_timer = QTimer(self.app)
+            self._update_timer.timeout.connect(self._poll_update)
+            self._update_timer.start(1000)
+
+        def _poll_update(self) -> None:
+            if not self._update_result:
+                return
+            self._update_timer.stop()
+            update = self._update_result[0]
+            if update is None or self._quitting:
+                return
+            from backend.desktop import updater
+            answer = QMessageBox.question(
+                self.settings,
+                "ARAM Oracle — update available",
+                f"A new version ({update.tag}) is available.\n\n"
+                "Install it now? ARAM Oracle will close and reopen by itself.",
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+            try:
+                installer = updater.download_installer(update)
+                updater.launch_installer(installer)
+            except Exception as error:
+                logger.warning("Update failed: %s", error)
+                QMessageBox.warning(
+                    self.settings, "ARAM Oracle — update failed",
+                    "The update could not be downloaded. Try again later, or "
+                    "download the installer from the GitHub Releases page.",
+                )
+                return
+            self.quit()
 
         def _setup_tray(self) -> None:
             if not QSystemTrayIcon.isSystemTrayAvailable():

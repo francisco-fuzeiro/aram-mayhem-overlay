@@ -6,7 +6,7 @@ import sys
 import time
 from types import SimpleNamespace
 from pathlib import Path
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Query, HTTPException
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Query, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, RedirectResponse
 from contextlib import asynccontextmanager, nullcontext
@@ -2340,6 +2340,34 @@ async def import_personal_history(max_games: int = 40):
     max_games = max(1, min(int(max_games), 1000))
     # max_games up to 1000 pages the local client's list back in time (one-off backfill).
     result = await asyncio.to_thread(sync_recent_mayhem_games, max_games)
+    await _refresh_impact_gate()
+    return {**result, **impact_gate.status()}
+
+
+@app.post("/api/history/export")
+async def export_shared_history():
+    """Write this PC's stored games to one file in Downloads, for the other PC."""
+    from backend.storage.share import write_export
+    try:
+        path, games = await asyncio.to_thread(write_export)
+    except OSError:
+        logger.exception("History export failed")
+        raise HTTPException(status_code=500, detail="Could not write the file") from None
+    return {"games": games, "file": path.name, "folder": str(path.parent)}
+
+
+@app.post("/api/history/share-import")
+async def import_shared_history(request: Request):
+    """Add games exported by another ARAM Oracle (counts only in the reply)."""
+    from backend.storage.share import import_games
+    body = await request.body()
+    if len(body) > 64 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="File too large")
+    try:
+        payload = json.loads(body)
+        result = await asyncio.to_thread(import_games, payload)
+    except (ValueError, TypeError) as error:
+        raise HTTPException(status_code=400, detail=str(error) or "Invalid file") from None
     await _refresh_impact_gate()
     return {**result, **impact_gate.status()}
 

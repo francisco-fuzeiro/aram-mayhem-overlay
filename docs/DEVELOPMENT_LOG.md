@@ -1758,3 +1758,10 @@ Owner 15/12: augments that keep growing (permanent stacks, % amps, quests) end u
 ## 2026-12-17 — Weapon of Destiny picks the first legendary
 
 Owner 17/12 ("avança"): Weapon of Destiny (3081) upgrades the first completed legendary on every takedown, so with the augment chosen and no legendary owned, Next becomes the best first legendary for the champion. `backend/tierdb/destiny_item.py`: AramMeta `destinyItem` (best + alt, positive win-rate gain only) from the local tier-list snapshot; AramHex first-legendary-with-augment list (`fate`) as fallback. Wired after augment pulls in `_mayhem_build_payload`; diagnostic `items.destiny_first`. Tests `tests/test_destiny_item.py` (8). Full suite: same 94 environment failures before and after (no fastapi/network/Windows in the container), no new ones. Not tested in game.
+## 2026-12-15 — Windows installer + game sharing (branch feat/windows-installer, stacked on #110)
+
+- `packaging/`: PyInstaller spec + launcher (log file, bundled Tesseract, `--self-test`), Inno Setup per-user installer with the pinned PP-OCRv4 model.
+- `.github/workflows/windows-installer.yml`: manual build; `publish=true` creates release `v1.0.<run>`.
+- `backend/build_info.py`: baked commit feeds "Running code" without Git; `backend/desktop/updater.py` offers newer releases at start-up (silent install + relaunch).
+- `backend/storage/share.py` + Settings card: export/import of stored games between two installs (owner decision 15/12: file, no server). Cross-PC dedupe by duration+champions fingerprint; imported rows `source='shared'`, `is_self=0`.
+- Tests: tests/test_updater.py, tests/test_history_share.py; full Linux suite 2632 passed / 58 skipped. Windows build and in-game use NOT TESTED.

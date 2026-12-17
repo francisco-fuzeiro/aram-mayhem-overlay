@@ -27,7 +27,20 @@ from backend.models import (
 # in normal Python runs we fall back to the project root (3 levels up from this file).
 _APP_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent.parent))
 
-CACHE_DIR = _APP_ROOT / "data" / "cache"
+def _default_cache_dir() -> Path:
+    """Source checkouts keep data/cache; installed builds write to user data.
+
+    The install folder may be read-only (or D:\ARAM Oracle) and the
+    uninstaller does not know files created there after install.
+    """
+    if not getattr(sys, "frozen", False):
+        return _APP_ROOT / "data" / "cache"
+    import os
+    root = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+    return Path(root) / "ARAMOracle" / "cache"
+
+
+CACHE_DIR = _default_cache_dir()
 CHAMP_FILE = _APP_ROOT / "data" / "champions" / "champions.json"
 SYNERGY_FILE = _APP_ROOT / "data" / "champions" / "synergies.json"
 AUG_OVERRIDE_FILE = _APP_ROOT / "data" / "augments" / "overrides.json"

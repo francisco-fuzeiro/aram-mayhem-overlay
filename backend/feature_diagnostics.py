@@ -53,7 +53,7 @@ _CODE: list = []
 
 
 def code_version() -> str | None:
-    """Short git commit of the running code, or None (packaged build, no git)."""
+    """Short git commit of the running code (baked into installer builds), or None."""
     if _CODE:
         return _CODE[0]
     _CODE.append(_git_sha())
@@ -61,6 +61,10 @@ def code_version() -> str | None:
 
 
 def _git_sha() -> str | None:
+    from backend.build_info import packaged_code
+    baked = packaged_code()
+    if baked:
+        return baked
     import subprocess
     root = Path(__file__).resolve().parents[1]
     try:
