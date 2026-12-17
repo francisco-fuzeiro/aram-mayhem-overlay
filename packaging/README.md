@@ -14,7 +14,7 @@ Tesseract (English data only), the SHA-256 pinned PP-OCRv4 model and
 `build_info.json` (version, build number, commit). The Settings report shows
 the baked commit as **Running code**.
 
-Install folder: `%LOCALAPPDATA%\Programs\ARAM Oracle`. User data stays in
+Install folder: chosen in the installer (default `%LOCALAPPDATA%\Programs\ARAM Oracle`; updates reuse it). User data stays in
 `~\.aram-oracle` and `%LOCALAPPDATA%\ARAMOracle` (logs in `logs\app.log`).
 No tier-list data is bundled: AramHex/AramMeta snapshots download at first
 start, as on a source checkout.
