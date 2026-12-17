@@ -45,3 +45,14 @@ def test_big_shot_moves_the_build_to_ad_when_the_champion_has_an_ad_build():
     assert choose_style([big_shot], [], "ap", {}, available=["ap"]) == ("ap", None)
     # Older callers without the available styles keep the old behaviour.
     assert choose_style([big_shot], [], "ap", {}) == ("ap", None)
+
+
+def test_big_shot_rises_on_attack_speed_carries_only_with_the_one_shot_combo():
+    from backend.engine.augment_synergies import SynergyContext, load_table
+    table = load_table()
+    wod = frozenset({"weaponofdestiny"})
+    assert table.evaluate("Big Shot", SynergyContext(champion_id="vayne", chosen=wod))[0] == 1
+    assert table.evaluate("Big Shot", SynergyContext(
+        champion_id="vayne", chosen=frozenset({"upgradeinfinityedge"})))[0] == 1
+    assert table.evaluate("Big Shot", SynergyContext(champion_id="vayne"))[0] == 0
+    assert table.evaluate("Big Shot", SynergyContext(champion_id="lux", chosen=wod))[0] == 0

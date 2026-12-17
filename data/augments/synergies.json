@@ -600,6 +600,16 @@
       "Jayce",
       "Gnar",
       "Kayle"
+    ],
+    "AS_CARRIES": [
+      "vayne",
+      "twitch",
+      "kindred",
+      "xayah",
+      "varus",
+      "ashe",
+      "masteryi",
+      "tryndamere"
     ]
   },
   "rules": [
@@ -3013,6 +3023,25 @@
         ]
       },
       "source": "owner 15/12: Katarina's passive resets cooldowns, haste is not that interesting"
+    },
+    {
+      "id": "K40",
+      "augments": [
+        "Big Shot"
+      ],
+      "effect": 1,
+      "reason": "with Weapon of Destiny or Upgrade Infinity Edge your crits one-shot",
+      "confidence": "certo",
+      "evidence": "owner 17/12: Vayne Q + auto with Big Shot, Weapon of Destiny and Upgrade IE one-shots; alone Big Shot is -4 to -5.6 pp on these attack-speed carries (AramHex 16.24), so it rises only with the combo",
+      "use": "situational",
+      "when": {
+        "champ": "@AS_CARRIES",
+        "chosen_any": [
+          "Weapon of Destiny",
+          "Upgrade Infinity Edge"
+        ]
+      },
+      "source": "owner approved 17/12 (thread 'Corrigir OCR lento, Anvils presas e Big Shot')"
     }
   ],
   "packages": [
