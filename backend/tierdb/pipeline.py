@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 from dataclasses import asdict, dataclass, field
 from typing import Callable
 from datetime import datetime, timezone
@@ -71,6 +72,7 @@ def run_build(
     items: ItemInputs | None = None,
     item_config: ItemTierConfig = ItemTierConfig(),
     champion_pool_patches: tuple[str, ...] | None = None,
+    augment_names: dict[str, str] | None = None,
 ) -> int:
     """``leverage_mode``: "absolute" (default) feeds the champion leverage
     component with shrunk logit win rates of each champion+augment pair, i.e.
@@ -97,8 +99,9 @@ def run_build(
     rarity = store.augment_rarities(patch)
     heuristic = heuristic or {}
 
+    style_p0 = _style_p0(store, patch, snap_id, pairs, augment_names)
     aug_rows, aug_thresholds = build_augment_tiers(
-        champions, pairs, rarity, roles, heuristic, aug_config)
+        champions, pairs, rarity, roles, heuristic, aug_config, style_p0=style_p0)
 
     pair_deltas: dict[str, dict[str, list[float]]] = {}
     relative: dict[str, dict[str, list[float]]] = {}
@@ -205,6 +208,55 @@ def run_build(
 # Stats a build must not miss when most of the champion's games use them.
 REQUIRED_STAT_TAGS = {"as": ("AttackSpeed",)}
 REQUIRED_STAT_COVERAGE = 0.6   # item-instances with the stat per champion game
+
+
+def _style_p0(store, patch, snap_id, pairs, augment_names) -> dict:
+    """Owner 17/12: style baselines (crit/AD/AP augments on AD+AP champions)."""
+    import os
+    if os.environ.get("ARAM_ORACLE_STYLE_BASELINE", "1") != "1":
+        return {}
+    from backend.tierdb.style_baseline import style_baselines
+    names = augment_names if augment_names is not None else _cached_augment_names()
+    if not names:
+        return {}
+    item_obs: dict[str, dict] = {}
+    for o in store.item_observations(patch):
+        if o.snapshot_id == snap_id and o.scope == "champ_item":
+            item_obs.setdefault(o.champion_id, {})[o.item_id] = (o.wins, o.n)
+    tags = {iid: t for iid, (_name, t) in store.item_info(patch).items()}
+    return style_baselines(pairs, item_obs, tags, names)
+
+
+def _cached_augment_names() -> dict[str, str]:
+    """{augment id: English name} from the app's newest augment cache file."""
+    from backend.config import config as app_config
+    root = Path(__file__).resolve().parents[2]
+    dirs = [root / "data" / "cache"]
+    try:
+        extra = app_config.get("cache_dir")
+        if extra:
+            dirs.insert(0, Path(extra))
+    except Exception:  # noqa: BLE001 - config is optional here
+        pass
+    for d in dirs:
+        files = sorted(d.glob("augments_*.json"), key=lambda f: f.stat().st_mtime) if d.is_dir() else []
+        for f in reversed(files):
+            try:
+                data = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            entries = data.get("augments") if isinstance(data, dict) and "augments" in data else data
+            if isinstance(entries, dict):
+                names = {str(k): v.get("name") for k, v in entries.items()
+                         if isinstance(v, dict) and v.get("name")}
+            elif isinstance(entries, list):
+                names = {str(v.get("id")): v.get("name") for v in entries
+                         if isinstance(v, dict) and v.get("id") is not None and v.get("name")}
+            else:
+                names = {}
+            if names:
+                return names
+    return {}
 
 
 def required_stats(finals: dict, champion_games: int, types: dict, *,

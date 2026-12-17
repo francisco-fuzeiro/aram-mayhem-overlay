@@ -200,6 +200,11 @@ def item_style_of(item) -> str | None:
     return None
 
 
+def _style_augment_rules() -> dict[str, str]:
+    from backend.tierdb.style_baseline import load_rules
+    return load_rules()[0]
+
+
 def owned_style(owned_items, min_gold: int = 1000) -> str | None:
     """Style of the finished items bought, weighted by gold (incl. tank)."""
     gold = {k: 0 for k in STYLES}
@@ -246,13 +251,24 @@ def augment_style(augment, item_styles: dict[str, str]) -> tuple[str | None, flo
 
 
 def choose_style(augments, owned_items, default: str | None,
-                 item_styles: dict[str, str]) -> tuple[str | None, str | None]:
+                 item_styles: dict[str, str],
+                 available=None) -> tuple[str | None, str | None]:
     """(style, reason). Owner 30/11: augments and quests first, then what was
-    bought, then the style most played on the champion (reason None)."""
+    bought, then the style most played on the champion (reason None).
+    Owner 17/12 (Shaco + Big Shot, build stayed AP): a style augment of
+    data/augments/style_baseline.json (crit/AD -> ad, AP -> ap) moves the
+    build to that style when the champion has a measured build of it."""
     votes: dict[str, float] = {}
     why: dict[str, str] = {}
+    committed = _style_augment_rules()
     for aug in augments or []:
         style, strength = augment_style(aug, item_styles)
+        if style is None and available:
+            from backend.tierdb.style_baseline import _norm
+            kind = committed.get(_norm(getattr(aug, "name", "")))
+            build = {"crit": "ad", "ad": "ad", "ap": "ap"}.get(kind or "")
+            if build in set(available):
+                style, strength = build, 2.0
         if style:
             votes[style] = votes.get(style, 0.0) + strength
             why.setdefault(style, getattr(aug, "name", "") or "augment")

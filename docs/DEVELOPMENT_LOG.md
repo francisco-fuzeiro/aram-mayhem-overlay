@@ -1,5 +1,14 @@
 # Overlay LoL — Development Log
 
+## 2026-12-17 — Shaco field test: stuck Anvil cards, unread windows, Big Shot C
+
+- The PC ran 2d351f0 (6 commits behind: no 81a64f7 Anvil fix, no a482903/24c0ed1 pick inference). Logs of 3 games (16-17/12 night).
+- Stuck cards: a cards-seen augment window opened on Stat Anvil cards at level 17 read nothing (Anvil titles partial) and stayed open 3 min 21 s (75 of 89 ticks without cards). Such a window now closes after 3 consecutive ticks without cards (`augment.unread_window_close`, ocr_window reason `cards_gone_unread`). An Anvil offer with no full read of its cards for 8 s now closes too (`anvil.offer_expired`): the absence count only ran on ticks that reached the OCR.
+- Slow reads: twice 41-64 s of `titles_unidentified` with cards on screen, then an instant read after the cards left and came back. Not proven from the logs; with `ocr_debug_screenshots` on, the title crops of the 3rd and 8th unidentified tick are now kept.
+- Big Shot on Shaco (AramHex 16.24): 43.4 % vs Shaco 47.6 % -> brake -> C (#84/143). Shaco crit items win ~44 %, AP ~53 %. Owner 17/12 (card): style augments (data/augments/style_baseline.json: crit, AD, AP) on champions bought both AD and AP (>= 20 % each) are measured against that style's win rate on the champion (backend/tierdb/style_baseline.py). Big Shot Shaco C #84 -> A #35. Offline 16.24 run (no roles/heuristic): owner gold 160/179 -> 160/179, arammayhem 117/180 -> 117/180; 230 tier changes in 21 champions (105 up, 125 down). BUILD_VERSION 12.
+- Choosing such an augment now moves the build to that style when the champion has a measured build of it (Big Shot -> AD); stat-only augments still do not.
+- Tests: tests/test_field_shaco_1712.py, tests/test_style_baseline_1712.py.
+
 ## 2026-12-15 — Journal says why an augment offer was not drawn
 
 - Field 15/12 (Shaco, level 7): the server read the three cards and attached tiers (one owner pick) but the page sent no `tierdb.offer_shown` at all, so the journal could not say why nothing was drawn. Cause not proven.

@@ -124,6 +124,15 @@ def static_inputs(static_data, with_heuristic: bool = True):
     return roles, heuristic
 
 
+def augment_names(static_data) -> dict[str, str] | None:
+    """{augment id: name} from the loaded catalog (owner 17/12 style baselines)."""
+    getter = getattr(static_data, "all_augments", None)
+    if not callable(getter):
+        return None
+    names = {str(a.id): a.name for a in getter() if getattr(a, "name", None)}
+    return names or None
+
+
 def item_inputs(static_data):
     """Verified item pool (item eligibility, #107) as tier-list inputs, or None.
 
@@ -161,7 +170,7 @@ def item_inputs(static_data):
 
 def update_tierlist(*, db_path: Path, export_path: Path, roles: dict, heuristic: dict,
                     aliases: dict | None = None, dataset_dir: Path | None = None,
-                    items=None, progress=None) -> dict:
+                    items=None, progress=None, augment_names=None) -> dict:
     say = progress or (lambda _m: None)
     say("fetching champion names")
     aliases = aliases if aliases is not None else riot_champion_aliases()
@@ -180,7 +189,8 @@ def update_tierlist(*, db_path: Path, export_path: Path, roles: dict, heuristic:
         if ref is not None:
             ingest_previous_patch(store, ref, patch, aliases, progress=progress)
         say("building the tier lists")
-        run_id = run_build(store, patch, roles, heuristic, items=items)
+        run_id = run_build(store, patch, roles, heuristic, items=items,
+                           augment_names=augment_names)
         export_run(store, run_id, export_path)
     finally:
         store.close()
@@ -273,7 +283,8 @@ class TierListService:
                     self.last_update = update_tierlist(
                         db_path=self.db_path, export_path=self.export_path,
                         roles=roles, heuristic=heuristic, items=item_inputs(static_data),
-                        progress=self._set_progress)
+                        progress=self._set_progress,
+                        augment_names=augment_names(static_data))
                     self.last_error = None
                     diag.record("tierdb.update", "ok", "updated")
                     # Owner 15/12: without this line the console stopped at
