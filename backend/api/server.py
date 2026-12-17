@@ -1351,6 +1351,9 @@ def _mayhem_build_payload(champion_id, chosen_augments, owned_ids, enemy, allies
         conflicts=conflicts, size=len(adapted.items) or 6,
         style=style if style_reason else None)
     plan, pulls = _augment_item_pulls(plan, owned, chosen, finals, conflicts, sd)
+    plan, destiny = _destiny_first_item(plan, owned, chosen, champion_id, data, conflicts, sd)
+    if destiny:
+        pulls = [destiny] + [p for p in pulls if p["item"] != destiny["item"]]
     plan = _defence_first(plan, owned, enemy, sd)
 
     def name(iid):
@@ -1433,6 +1436,31 @@ def _augment_item_pulls(plan, owned, chosen, finals, conflicts, sd):
     else:
         feature_diagnostics.record("items.augment_pull", "skipped", "no_rule_item")
     return plan, pulls
+
+
+def _destiny_first_item(plan, owned, chosen, champion_id, data, conflicts, sd):
+    """Owner 17/12: with Weapon of Destiny and no legendary yet, Next is the
+    best first legendary for the champion (AramMeta, else AramHex)."""
+    from backend.tierdb.destiny_item import destiny_first
+
+    def is_legendary(iid):
+        item = sd.get_item(iid)
+        return getattr(item, "item_class", None) in {"final", "legendary"}
+
+    names = []
+    for aug in chosen or []:
+        meta = sd.get_augment(aug) if hasattr(sd, "get_augment") else None
+        names.append(getattr(meta, "name", None))
+    try:
+        plan, pull = destiny_first(plan, owned, chosen, champion_id,
+                                   is_legendary=is_legendary, conflicts=conflicts,
+                                   fate=data.get("fate"), names=names)
+    except Exception as exc:   # never break the build over this hint
+        logger.info("Weapon of Destiny item skipped: %s", type(exc).__name__)
+        return plan, None
+    if pull:
+        feature_diagnostics.record("items.destiny_first", "ok", pull["source"])
+    return plan, pull
 
 
 def _defence_first(plan: list, owned: set, enemy: dict | None, sd) -> list:

@@ -57,6 +57,7 @@ Play normally to the end.
   `anvil.shard_from_stats` (shard taken named from the stat jump; matches or corrects the cursor pick),
   `build.skill_order` / `items.skill_order_render` ("Skills: Q > E > W" line under Next),
   `build.shop_extra` ("Build complete · Buy: X" after all six items),
+  `items.destiny_first` (Weapon of Destiny chosen before the first legendary: Next = best first legendary for the champion),
   `mayhem.headliner` (internal; Pentakill cards or level 20+). No Stat Anvil in the match = Anvil popup checks stay
   open, never PASS.
 

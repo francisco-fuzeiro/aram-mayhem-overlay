@@ -1754,3 +1754,7 @@ Owner 15/12: augments that keep growing (permanent stacks, % amps, quests) end u
 ## 2026-12-15 — Key abilities and hybrids (owner examples Katarina, Teemo)
 
 `data/champions/key_abilities.json` (per-cast damage share per slot from the same ratios; reference only: widening the "ultimate decides its fights" list with it cost holdout tau 0.609 -> 0.604/0.606 for +1 arammayhem label, so the owner's curated list stays). Ultimate affinity now also covers Arcane Axiom, Jeweled Bracelet, Mosh Monster, Pentakill: DOOM, RISE, Stuck in Here With Me. RESET_HASTE: basic-ability haste augments -1 on Katarina and Master Yi (takedown resets). Quest: Urf's Champion (Golden Spatula) joins the hybrid AD+AP affinity. Owner gold 164/179 -> 164, arammayhem 123 -> 123, holdout tau 0.609 -> 0.608, top-5 4.46 -> 4.46.
+
+## 2026-12-17 — Weapon of Destiny picks the first legendary
+
+Owner 17/12 ("avança"): Weapon of Destiny (3081) upgrades the first completed legendary on every takedown, so with the augment chosen and no legendary owned, Next becomes the best first legendary for the champion. `backend/tierdb/destiny_item.py`: AramMeta `destinyItem` (best + alt, positive win-rate gain only) from the local tier-list snapshot; AramHex first-legendary-with-augment list (`fate`) as fallback. Wired after augment pulls in `_mayhem_build_payload`; diagnostic `items.destiny_first`. Tests `tests/test_destiny_item.py` (8). Full suite: same 94 environment failures before and after (no fastapi/network/Windows in the container), no new ones. Not tested in game.
