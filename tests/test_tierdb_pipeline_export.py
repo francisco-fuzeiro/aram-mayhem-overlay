@@ -105,7 +105,8 @@ def test_provider_kill_switch_is_live(store, tmp_path):
     provider = TierListProvider(path, enabled=lambda: enabled["value"])
     row = provider.augment_tier("ahri", "1002")
     assert set(row) == {"rank", "tie_group", "tier", "level", "confidence", "rarity",
-                        "rank_total", "tie_end", "score_tier", "rank_scope", "effect_pp"}
+                        "rank_total", "tie_end", "score_tier", "rank_scope", "effect_pp",
+                        "brake"}
     assert row["rank_scope"] == "all"   # owner 24/11: one list across rarities
     rows = [provider.augment_tier("ahri", a)
             for (c, a) in provider._augments if c == "ahri"

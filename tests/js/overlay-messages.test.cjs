@@ -1445,6 +1445,23 @@ test("TDB-UI3: champion select shows Mayhem strength and potential side by side"
     assert.equal(cards[1].children.length, 3);
 });
 
+test("Field 14/12: the page says why an open offer is drawn or hidden", () => {
+    const h = harness();
+    h.api.connectWebSocket();
+    h.sockets[0].readyState = 1;
+    const sent = [];
+    h.sockets[0].send = (m) => sent.push(JSON.parse(m));
+    const shown = () => sent.filter((m) => m.feature === "tierdb.offer_shown").at(-1);
+    h.api.handleMessage({...gameUpdate(), ...d2VerifiedFields({left: "a", centre: "b"})});
+    assert.deepEqual({...shown()}, {type: "feature_ack", feature: "tierdb.offer_shown",
+        status: "ok", reason: "rendered", count: 2});
+    h.api.handleMessage({...gameUpdate(), ...d2VerifiedFields({left: "a", centre: "b"}),
+        ocr_stale: true});
+    assert.equal(shown().reason, "stale");
+    h.api.handleMessage({...gameUpdate(), ...d2VerifiedFields({left: "a", centre: "b"})});
+    assert.equal(shown().reason, "rendered");
+});
+
 test("DIAG-UI: offer and champion select renders report a feature ack", () => {
     const h = harness();
     h.api.connectWebSocket();
@@ -1671,4 +1688,157 @@ test("FIELD 23/11: full Mayhem build only with the shop reachable, else next ite
     h.api.handleMessage({...gameUpdate("Jinx"), is_dead: false, game_time: 30,
         mayhem_build: mb});
     assert.equal(h.element("mayhem-build").classList.contains("hidden"), false);
+});
+
+test("Redesign 03/12: HUD model mirrors the verified offer, tiers, arrows and credit", () => {
+    const h = harness();
+    h.api.handleMessage({...gameUpdate("Sett"), ...d2VerifiedFields({
+        left: "ew", centre: "wh", right: "sh",
+    }),
+        tiers_enabled: true,
+        augment_tiers: {
+            ew: {tier: "OP", rank: 5, rank_total: 237, level: "champion", rarity: "kPrismatic", adjust: 0},
+            wh: {tier: "C", adjusted_tier: "D", adjust: -1, adjust_reason: "Your build has little haste",
+                rank: 106, rank_total: 237, level: "champion", rarity: "kPrismatic"},
+            sh: {tier: "C", adjusted_tier: "B", adjust: 1, adjust_reason: "Spirit Visage boosts its lifesteal",
+                rank: 57, rank_total: 237, level: "champion", rarity: "kGold"},
+        },
+        recommendations: [],
+    });
+    const model = h.api.buildHudModel();
+    assert.equal(model.active, true);
+    assert.equal(model.offer.count, 3);
+    const [l, c, r] = model.offer.slots;
+    assert.deepEqual(JSON.parse(JSON.stringify([l.tier, c.tier, r.tier])), ["OP", "D", "B"]);
+    assert.equal(l.best, true);
+    assert.equal(c.best || r.best, false);
+    assert.deepEqual(JSON.parse(JSON.stringify([c.adjust, c.base, c.reason])), [-1, "C", "Your build has little haste"]);
+    assert.deepEqual(JSON.parse(JSON.stringify([r.adjust, r.base, r.rarity])), [1, "C", "gold"]);
+    assert.equal(model.tiers_shown, true);
+    assert.equal(model.attribution.url, "https://arammeta.com/en/champions/sett/?ref=mayhem-overlay");
+});
+
+test("Field 13/12: a four-card offer reaches the HUD with its tiers (no three-slot ledger)", () => {
+    const h = harness();
+    h.api.handleMessage({...gameUpdate("Fiora"), scan_window_open: true,
+        four_offer: [
+            {slot: "c1", id: "a1", name: "Alpha"}, {slot: "c2", id: "a2", name: "Beta"},
+            {slot: "c3", id: null, name: null}, {slot: "c4", id: "a4", name: "Delta"},
+        ],
+        tiers_enabled: true,
+        augment_tiers: {
+            a1: {tier: "S", rank: 3, rank_total: 200, level: "champion", rarity: "kGold", adjust: 0},
+            a4: {tier: "B", rank: 80, rank_total: 200, level: "champion", rarity: "kSilver", adjust: 0},
+        },
+    });
+    const model = h.api.buildHudModel();
+    assert.equal(model.active, true);
+    assert.ok(model.offer, "four-card offer must not be dropped for lack of a ledger entry");
+    assert.equal(model.offer.count, 4);
+    assert.deepEqual(JSON.parse(JSON.stringify(model.offer.slots.map((s) => [s.id, s.tier, s.best]))),
+        [["a1", "S", true], ["a2", null, false], [null, null, false], ["a4", "B", false]]);
+    assert.equal(model.tiers_shown, true);
+    // The offer leaves the HUD as soon as the server drops it.
+    h.api.handleMessage({...gameUpdate("Fiora"), scan_window_open: false, four_offer: null});
+    assert.equal(h.api.buildHudModel().offer, null);
+});
+
+test("Field 13/12: the HUD shows the second three-card offer after a cursor pick", () => {
+    const h = harness();
+    const slots = (p) => Object.fromEntries(["left", "centre", "right"].map((s) =>
+        [s, {augment_id: p ? p + "-" + s : null, source: p ? "ocr" : null}]));
+    const ids = (p) => Object.fromEntries(["left", "centre", "right"].map((s) => [s, p + "-" + s]));
+    const one = (state) => ({offer_id: 1, level: 3, epoch: 2, state, slots: slots("one"),
+        candidate_id: null, picked_id: state === "confirmed" ? "one-left" : null,
+        pick_source: state === "confirmed" ? "cursor_inferred" : null});
+    const two = (state, named) => ({offer_id: 2, level: 7, epoch: 4, state,
+        slots: slots(named ? "two" : null), candidate_id: null, picked_id: null, pick_source: null});
+    const upd = (extra) => ({...gameUpdate("Fiora"), match_id: "m1", ...extra});
+    h.api.handleMessage(upd({offer_epoch: 2, ocr_phase: "detected", ocr_stale: false,
+        offer_state: "present", ocr_slots: ids("one"), offers: [one("visible")]}));
+    assert.equal(h.api.buildHudModel().offer.slots[0].id, "one-left");
+    h.api.handleMessage({type: "ocr_result", status: "disappeared", offer_state: "pending",
+        stale: false, phase: "no_offer", picked_id: "one-left", pick_source: "cursor_inferred",
+        offer_epoch: 3, match_id: "m1", offers: [one("confirmed")]});
+    h.api.handleMessage(upd({offer_epoch: 3, ocr_phase: "no_offer", ocr_stale: false,
+        offer_state: "pending", ocr_slots: null, offers: [one("confirmed")]}));
+    assert.equal(h.api.buildHudModel().offer, null);
+    h.api.handleMessage(upd({offer_epoch: 4, ocr_phase: "verifying", ocr_stale: false,
+        offer_state: "pending", ocr_slots: null, offers: [one("confirmed"), two("due", false)]}));
+    h.api.handleMessage({type: "ocr_result", status: "detected", stale: false, phase: "detected",
+        reverified: true, offer_state: "present", offer_epoch: 4, match_id: "m1",
+        detected: ["left", "centre", "right"].map((s) => ({slot: s, id: "two-" + s, name: s})),
+        augment_choices: ["two-left", "two-centre", "two-right"]});
+    h.api.handleMessage(upd({offer_epoch: 4, ocr_phase: "detected", ocr_stale: false,
+        offer_state: "present", ocr_slots: ids("two"), offers: [one("confirmed"), two("visible", true)]}));
+    const model = h.api.buildHudModel();
+    assert.ok(model.offer, "second offer must reach the HUD");
+    assert.equal(model.offer.slots[0].id, "two-left");
+});
+
+test("Redesign 03/12: HUD model follows the dragged shop and drops a stale match", () => {
+    const h = harness();
+    h.api.handleMessage({...gameUpdate("Sett"), shop_open: false});
+    assert.equal(h.api.buildHudModel().shop.open, false);
+    h.api.handleMessage({type: "shop_state", open: true, rect: [0.2, 0.1, 0.5, 0.6]});
+    assert.deepEqual(JSON.parse(JSON.stringify(h.api.buildHudModel().shop)), {open: true, rect: [0.2, 0.1, 0.5, 0.6]});
+    h.api.handleMessage({type: "shop_state", open: true, rect: [2, 0, 0, 0]});
+    assert.equal(h.api.buildHudModel().shop.rect, null);
+    assert.equal(h.api.buildHudModel().offer, null);
+    h.api.handleMessage({type: "game_ended"});
+    assert.equal(h.api.buildHudModel().active, false);
+});
+
+
+test("Field 14/12: after a reroll the in-game HUD shows the new card", () => {
+    const h = harness();
+    const rec = (augment_id, augment_name) => ({
+        augment_id, augment_name, score: 7.0, modelled: true,
+        label: ["Synthetic", "Test"], core_items_names: [], explanation: "",
+    });
+    const initial = gameUpdate();
+    initial.recommendations = [rec("en", "En Passant"), rec("bind", "Ravenous Bind"),
+        rec("kill", "It's Killing Time")];
+    initial.ocr_slots = {left: "en", centre: "bind", right: "kill"};
+    Object.assign(initial, d2VerifiedFields(initial.ocr_slots));
+    h.api.handleMessage(initial);
+    const names = () => JSON.parse(JSON.stringify((h.api.buildHudModel().offer?.slots || []).map((s) => s.name)));
+    assert.deepEqual(names(), ["En Passant", "Ravenous Bind", "It's Killing Time"]);
+    // Reroll: transition, then the verified read, then the update with the ledger.
+    h.api.handleMessage({type: "ocr_result", status: "transition", phase: "verifying",
+        offer_epoch: 7, stale: false});
+    h.api.handleMessage({type: "ocr_result", status: "detected", phase: "detected",
+        offer_epoch: 7, stale: false, detected: [
+            {slot: "left", id: "new", name: "Synthetic Replacement", confidence: 98},
+            {slot: "centre", id: "bind", name: "Ravenous Bind", confidence: 99},
+            {slot: "right", id: "kill", name: "It's Killing Time", confidence: 99}]});
+    const refreshed = gameUpdate();
+    refreshed.recommendations = [rec("new", "Synthetic Replacement"),
+        rec("bind", "Ravenous Bind"), rec("kill", "It's Killing Time")];
+    refreshed.ocr_slots = {left: "new", centre: "bind", right: "kill"};
+    Object.assign(refreshed, d2VerifiedFields(refreshed.ocr_slots));
+    h.api.handleMessage(refreshed);
+    assert.deepEqual(names(), ["Synthetic Replacement", "Ravenous Bind", "It's Killing Time"]);
+});
+
+
+test("Field 14/12: weak cards (C or worse) carry a reroll flag to the HUD, never the best", () => {
+    const h = harness();
+    const tiers = (l, c, r) => ({
+        ew: {tier: l, rank: 5, rank_total: 237, level: "champion", rarity: "kGold", adjust: 0},
+        wh: {tier: c, rank: 106, rank_total: 237, level: "champion", rarity: "kGold", adjust: 0},
+        sh: {tier: r, rank: 57, rank_total: 237, level: "champion", rarity: "kGold", adjust: 0},
+    });
+    const send = (augment_tiers) => h.api.handleMessage({...gameUpdate("Sett"),
+        ...d2VerifiedFields({left: "ew", centre: "wh", right: "sh"}),
+        tiers_enabled: true, augment_tiers, recommendations: []});
+    const flags = () => JSON.parse(JSON.stringify(
+        h.api.buildHudModel().offer.slots.map((s) => s.reroll)));
+    send(tiers("A", "D", "B"));
+    assert.deepEqual(flags(), [false, true, false]);
+    send(tiers("D", "E", "C"));
+    assert.deepEqual(flags(), [true, true, false], "the best weak card stays as the fallback");
+    // A card without a tier: no advice at all (unknown is not weak).
+    send({ew: tiers("A", "D", "B").ew, wh: tiers("A", "D", "B").wh});
+    assert.deepEqual(flags(), [null, null, null]);
 });

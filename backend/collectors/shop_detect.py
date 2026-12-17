@@ -43,16 +43,20 @@ def _longest_run(line: np.ndarray) -> tuple[int, int]:
     return int(lengths[i]), int(starts[i])
 
 
-def shop_frame_found(image) -> bool:
-    """True when a shop-sized gold frame is visible anywhere in the client."""
+def shop_frame_rect(image) -> tuple[float, float, float, float] | None:
+    """Client-relative (x, y, w, h) fractions of the shop frame, or None.
+
+    Redesign 03/12: the build drawer docks next to the shop wherever the
+    player dragged it, so the frame's position is returned, not just a yes.
+    """
     try:
         rgb = np.asarray(image.convert("RGB"))
     except (AttributeError, ValueError, OSError):
-        return False
+        return None
     if rgb.ndim != 3 or rgb.shape[0] < 200 or rgb.shape[1] < 200:
-        return False
+        return None
     mask = _pool(_gold(rgb))
-    height = mask.shape[0]
+    height, width = mask.shape
     need = MIN_BORDER_H * height
     # Candidate rows: cheap row sums first, exact runs only where possible.
     for y in np.flatnonzero(mask.sum(axis=1) >= need):
@@ -60,14 +64,35 @@ def shop_frame_found(image) -> bool:
         if length < need:
             continue
         side_need = MIN_SIDE_OF_BORDER * length
-        reach = max(4, round(SIDE_SEARCH * mask.shape[1]))
-        ok = []
+        reach = max(4, round(SIDE_SEARCH * width))
+        sides = []
         for x_end in (start, start + length - 1):
-            lo, hi = max(0, x_end - reach), min(mask.shape[1], x_end + reach + 1)
-            ok.append(any(_longest_run(mask[y:, x])[0] >= side_need for x in range(lo, hi)))
-        if all(ok):
-            return True
-    return False
+            lo, hi = max(0, x_end - reach), min(width, x_end + reach + 1)
+            best = max(_longest_run(mask[y:, x])[0] for x in range(lo, hi))
+            sides.append(best)
+        if all(side >= side_need for side in sides):
+            frame_h = min(sides)
+            return (start / width, int(y) / height, length / width, frame_h / height)
+    return None
+
+
+def shop_frame_found(image) -> bool:
+    """True when a shop-sized gold frame is visible anywhere in the client."""
+    return shop_frame_rect(image) is not None
+
+
+def probe_shop_rect() -> tuple[bool | None, tuple[float, float, float, float] | None]:
+    """One synchronous look: (seen, frame rect fractions); seen None = unknown."""
+    from backend.collectors.screen_ocr import find_league_window
+    from backend.collectors.window_capture import capture_league_client
+    game = find_league_window()
+    if game is None:
+        return None, None
+    capture = capture_league_client(game)
+    if capture.reason != "ok" or capture.image is None:
+        return None, None
+    rect = shop_frame_rect(capture.image)
+    return rect is not None, rect
 
 
 def probe_shop() -> bool | None:

@@ -95,6 +95,20 @@ TRANSIENT_CAPTURE_REASONS = frozenset(("invalid_frame", "backend_unavailable"))
 _logged_resolution = False
 
 
+# Ticks with cards but no identified title before the four bands are tried.
+FOUR_FALLBACK_TICKS = 3
+# Unidentified streak ticks whose title crops are kept (opt-in only).
+UNIDENTIFIED_CROP_TICKS = (3, 8)
+# Field 17/12 (Leona, level 15, prismatic offer): the colour cue said
+# "absent" for 22 ticks while the cards were on screen, so the OCR never ran
+# (41.6 s). The slow offers of 16-17/12 were prismatic; the cue is calibrated
+# on the dark teal background. While a window is open, every third "absent"
+# tick still runs the OCR, and with the opt-in the crops of a long "absent"
+# streak are kept to recalibrate the cue.
+ABSENT_PROBE_EVERY = 3
+ABSENT_CROP_TICKS = (5, 15)
+
+
 def get_augment_region(screen_width: int, screen_height: int) -> tuple[float, float, float, float]:
     """Return the augment screen region adjusted for aspect ratio."""
     # Check config override first
@@ -226,6 +240,11 @@ class ScreenWatcher:
         # the whole game. Separate two-read state for that layout only.
         self._four_last: tuple | None = None
         self._four_offer: tuple | None = None
+        self._unidentified_streak = 0
+        self._absent_cue_streak = 0
+        # Field 14/12 (test match 13:27 and 13:44): once an offer is known to
+        # be four cards it stays in four-card mode until the cards go away.
+        self._four_sticky = False
 
     @property
     def last_scan_stage(self) -> str:
@@ -243,6 +262,10 @@ class ScreenWatcher:
         if stage not in SCAN_STAGES:
             stage = "not_scanned"
         self._last_scan_stage = stage
+        # Field 14/12: consecutive ticks with cards but no identified title.
+        self._unidentified_streak = (self._unidentified_streak + 1
+                                     if stage in ("titles_unidentified", "titles_verifying")
+                                     else 0)
         if self._emit_diagnostics:
             events.transition("ocr_scan_stage", stage=stage)
             self._emit_tick(stage)
@@ -328,6 +351,8 @@ class ScreenWatcher:
             self._last_detected = []
             self._four_last = None
             self._four_offer = None
+            self._four_sticky = False
+            self._absent_cue_streak = 0
             self._set_scan_stage("not_scanned")
             self._last_foreground = "other"
             self._last_capture_backend = None
@@ -469,12 +494,14 @@ class ScreenWatcher:
                     augment_names) -> tuple[str, None]:
         """Two identical reads (second one a fresh capture) verify a 4-card
         offer. The three-slot pipeline stays closed (transition) meanwhile."""
-        def key(reads):
-            return None if reads is None else tuple(r[0] if r else None for r in reads)
+        def news(reads):
+            last = self._four_last or (None,) * 4
+            return any(r is not None and (last[i] is None or last[i][0] != r[0])
+                       for i, r in enumerate(reads))
 
         reads = self._read_four_titles(img, game.rect, width, height, augment_names)
-        if reads is not None and key(reads) != key(self._four_last):
-            self._four_last = reads
+        if reads is not None and news(reads):
+            self._merge_four(reads)
             try:
                 self._sleep(BURST_SECOND_READ_DELAY_S)
             except (OSError, RuntimeError):
@@ -482,18 +509,47 @@ class ScreenWatcher:
             else:
                 second = self._capture(monitor_index, game, after=capture.proof.captured_at)
                 if (self._verified_region(second, game)
-                        and self._four_cards(second.image, game.rect, width, height)):
+                        and (self._four_sticky
+                             or self._four_cards(second.image, game.rect, width, height))):
                     reads = self._read_four_titles(
                         second.image, game.rect, width, height, augment_names)
                 else:
                     reads = None
-        if reads is not None and key(reads) == key(self._four_last) and any(reads):
-            self._four_offer = reads
-        else:
-            self._four_last = reads
+        if reads is not None:
+            self._merge_four(reads)
         return self._layout_abstain("four_unsupported", stage=(
             "four_titles_detected" if self._four_offer is not None
-            and key(self._four_offer) == key(reads) else "four_titles_verifying"))
+            and any(self._four_offer) else "four_titles_verifying"))
+
+    def _four_titles_fallback(self, img, client_rect, width, height, augment_names) -> bool:
+        """Field 14/12 (level 3, 23:51): a four-card offer missed the gap colour
+        test and was read through the three bands for five minutes without a
+        single title. After a few such ticks, the four bands are read once;
+        two or more named cards there mean the layout is four cards."""
+        if self._unidentified_streak < FOUR_FALLBACK_TICKS:
+            return False
+        reads = self._read_four_titles(img, client_rect, width, height, augment_names)
+        return reads is not None and sum(1 for r in reads if r is not None) >= 2
+
+    def _merge_four(self, reads) -> None:
+        """Field 14/12 (four-card matches: verified counts 4, 3, 2, 3, 2 over
+        one offer; after a reroll nothing was recognised): verify each card on
+        its own. A card is accepted when two consecutive reads of that slot
+        agree; an unreadable read (None) never erases an accepted card, and a
+        rerolled card replaces the old one after two agreeing reads."""
+        last = list(self._four_last or (None,) * 4)
+        accepted = list(self._four_offer or (None,) * 4)
+        for i, read in enumerate(reads):
+            if read is None:
+                continue
+            if last[i] is not None and last[i][0] == read[0]:
+                for j, other in enumerate(accepted):
+                    if j != i and other is not None and other[0] == read[0]:
+                        accepted[j] = None   # the same card cannot sit twice
+                accepted[i] = read
+            last[i] = read
+        self._four_last = tuple(last)
+        self._four_offer = tuple(accepted) if any(accepted) else self._four_offer
 
     def _has_three_titles(self) -> bool:
         current = self._temporal.snapshot()
@@ -609,22 +665,40 @@ class ScreenWatcher:
             # matched the four-card gap pattern; the four-card branch reset
             # the three verified titles and the pick was lost. While this
             # offer holds verified three-card titles, it is not four cards.
+            if self._four_sticky:
+                from backend.collectors.card_presence import downsample
+                if card_background_cue(downsample(crops)) == "absent":
+                    # The four cards went away: the next offer starts clean.
+                    self._four_sticky = False
+                    self._four_last = None
+                    self._four_offer = None
             if (self._emit_diagnostics and not self._has_three_titles()
-                    and self._four_cards(img, game.rect, width, height)):
+                    and (self._four_sticky
+                         or self._four_cards(img, game.rect, width, height)
+                         or self._four_titles_fallback(img, game.rect, width, height,
+                                                       augment_names))):
                 # Field 24/11: a four-card offer read through three-card bands
                 # mixes two titles per crop. Its own four bands are read here.
+                self._four_sticky = True
                 return self._check_four(img, capture, game, monitor_index,
                                         width, height, augment_names)
-            self._four_last = None
-            self._four_offer = None
 
+            forced_probe = False
             if self._skip_ocr_without_cards:
                 from backend.collectors.card_presence import downsample
                 if card_background_cue(downsample(crops)) == "absent":
-                    self._transition_open = False
-                    current = self._temporal.snapshot()
-                    self._set_scan_stage("cards_absent")
-                    return ("unchanged" if current is not None else "no_augments", None)
+                    self._absent_cue_streak += 1
+                    if self._emit_diagnostics and self._absent_cue_streak in ABSENT_CROP_TICKS:
+                        save_screenshot(img, label="absent_cue_streak", proof=capture.proof)
+                    forced_probe = (self._emit_diagnostics
+                                    and self._absent_cue_streak % ABSENT_PROBE_EVERY == 0)
+                    if not forced_probe:
+                        self._transition_open = False
+                        current = self._temporal.snapshot()
+                        self._set_scan_stage("cards_absent")
+                        return ("unchanged" if current is not None else "no_augments", None)
+                else:
+                    self._absent_cue_streak = 0
 
             # Record *relative* physical title rectangles once per client
             # dimension, and only after verified capture+valid ROI geometry.
@@ -800,6 +874,18 @@ class ScreenWatcher:
                 self._set_scan_stage("titles_transition")
                 return ("transition", None)
 
+            if forced_probe:
+                # The OCR found nothing either: still no cards, as the cue said.
+                self._transition_open = False
+                self._set_scan_stage("cards_absent")
+                return ("unchanged" if current is not None else "no_augments", None)
+            if current is None and self._unidentified_streak + 1 in UNIDENTIFIED_CROP_TICKS:
+                # Field 17/12: cards on screen but no title read for 41-64 s
+                # (twice in one night), then read at once after the cards
+                # left and came back. With the owner's opt-in
+                # (ocr_debug_screenshots) the title crops of such a tick are
+                # kept, so the next report shows what the OCR saw.
+                save_screenshot(img, label="unidentified_title_slots", proof=capture.proof)
             self._set_scan_stage("titles_unchanged" if current is not None else "titles_unidentified")
             return ("unchanged" if current is not None else "no_augments", None)
 

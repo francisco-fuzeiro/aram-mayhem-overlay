@@ -51,6 +51,14 @@ MEDIUM_HEALERS = _names(
     "Olaf", "Darius", "Nasus", "Trundle", "Volibear", "Kayn",
     "Gwen", "Udyr", "Fiora", "Irelia", "Samira", "Ekko", "Kindred", "Naafiri",
     "Ahri", "Taric", "Renekton", "Tryndamere", "Yorick", "Bel'Veth")
+# Owner 15/12 ("e healing habilities"): self/ally heals in the kit that the
+# lists above miss. Candidates from the League Wiki's ability "heal" tags
+# (CC BY-SA 3.0, via DeepARAM data/wiki), kept by hand where the heal is a
+# real part of the kit [Provável]; each counts half a medium healer.
+LIGHT_HEALERS = _names(
+    "Gragas", "Nidalee", "Master Yi", "Cho'Gath", "Xin Zhao", "Hecarim",
+    "Nocturne", "Rengar", "Viego", "Alistar", "Janna", "Bard", "Rek'Sai",
+    "Tahm Kench")
 SHIELDERS = _names(
     "Lulu", "Janna", "Karma", "Milio", "Shen", "Ivern", "Seraphine", "Lux",
     "Orianna", "Rakan", "Taric", "Sett", "Mordekaiser", "Riven", "Yasuo",
@@ -114,6 +122,10 @@ def sustain_level(champion, item_ids=(), get_item=None) -> float:
 
 
 HEAL_AMP_ITEMS = _names("Spirit Visage")
+# Owner 15/12: enemy items that heal beyond the LifeSteal/SpellVamp tags.
+ENEMY_HEAL_ITEMS = _names("Spirit Visage", "Warmog's Armor", "Sundered Sky", "Riftmaker",
+                          "Redemption", "Moonstone Renewer", "Echoes of Helia",
+                          "Goredrinker", "Ravenous Hydra", "Bloodthirster", "Death's Dance")
 
 
 @dataclass(frozen=True)
@@ -134,6 +146,8 @@ class Facts:
     enemies: int = 0
     magic_share: float = 0.5
     heal_score: float = 0.0
+    heal_kits: int = 0      # enemies whose abilities heal (tracked for the reason)
+    heal_items: int = 0     # enemy items that heal, re-read every poll
     shield_score: float = 0.0
     assassins: int = 0
     fed_assassin: bool = False
@@ -174,9 +188,10 @@ def gather_facts(champion, enemy_states, enemy_profile, owned_items, augment_nam
         champ = get_champion(player.champion_id)
         items = [i for i in (get_item(x) for x in player.item_ids) if i is not None]
         heal_items = sum(bool(_tags(i) & {"LifeSteal", "SpellVamp"})
-                         or _norm(i.name) in _names("Spirit Visage", "Warmog's Armor")
+                         or _norm(i.name) in ENEMY_HEAL_ITEMS
                          for i in items)
         f.heal_score += 0.5 * heal_items
+        f.heal_items += heal_items
         f.shield_score += sum(_norm(i.name) in SHIELD_ITEMS for i in items)
         f.enemy_gw |= any(_norm(i.name) in GW_ITEMS for i in items)
         f.crit_enemies += sum("CriticalStrike" in _tags(i) for i in items) >= 2
@@ -190,7 +205,10 @@ def gather_facts(champion, enemy_states, enemy_profile, owned_items, augment_nam
         f.enemies += 1
         name = _norm(champ.name)
         role = (champ.role or "").lower()
-        f.heal_score += 2 if name in STRONG_HEALERS else 1 if name in MEDIUM_HEALERS else 0
+        kit = (2 if name in STRONG_HEALERS else 1 if name in MEDIUM_HEALERS
+               else 0.5 if name in LIGHT_HEALERS else 0)
+        f.heal_score += kit
+        f.heal_kits += kit > 0
         f.shield_score += name in SHIELDERS
         f.suppressors += name in SUPPRESSORS
         f.magic_burst += name in MAGIC_BURST
@@ -211,6 +229,15 @@ def gather_facts(champion, enemy_states, enemy_profile, owned_items, augment_nam
     elif profile.get("enemies_analyzed"):
         f.magic_share = float(profile.get("magic_pressure") or 0.5)
     return f
+
+
+def _heal_detail(f: Facts) -> str:
+    parts = []
+    if f.heal_kits:
+        parts.append(f"{f.heal_kits} healing kit" + ("s" if f.heal_kits != 1 else ""))
+    if f.heal_items:
+        parts.append(f"{f.heal_items} healing item" + ("s" if f.heal_items != 1 else ""))
+    return f" ({', '.join(parts)})" if parts else ""
 
 
 def fire_rules(f: Facts) -> list[Rule]:
@@ -237,9 +264,10 @@ def fire_rules(f: Facts) -> list[Rule]:
                 else ("Chempunk Chainsword", "Mortal Reminder"))
     if not venom and not f.has_gw:  # GW3: wounds do not stack
         if f.heal_score >= t["heal_score_urgent"]:
-            add("GW2", 1, gw_items, "heavy enemy healing: cut it now with Grievous Wounds")
+            add("GW2", 1, gw_items, "heavy enemy healing" + _heal_detail(f)
+                + ": cut it now with Grievous Wounds")
         elif f.heal_score >= t["heal_score"]:
-            add("GW1", 2, gw_items, "enemies heal a lot: Grievous Wounds")
+            add("GW1", 2, gw_items, "enemies heal a lot" + _heal_detail(f) + ": Grievous Wounds")
     if f.suppressors and carry and not aegis:
         add("CC1", 1, ("Mercurial Scimitar", "Quicksilver Sash") if ad
             else ("Quicksilver Sash",), "suppression ult: keep a cleanse")

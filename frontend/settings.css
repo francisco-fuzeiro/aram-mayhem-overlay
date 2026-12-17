@@ -223,3 +223,60 @@ kbd { color: var(--text); border-radius: 4px; padding: 2px 7px; border: 1px soli
 .preview-example-head { font-size: 8px; color: #8de9e7; font-weight: 700; }
 @media(max-width:560px) { .overlay-controls{grid-template-columns:1fr}
     .overlay-controls .field:first-child{grid-column:auto} }
+
+/* Tier list tab (owner 14/12): tiers and marks only, never win rates or game counts. */
+:root {
+    --t-OP: #ff6fb5; --t-S: #b28bff; --t-A: #5db2ff; --t-B: #57d18b;
+    --t-C: #f2c94c; --t-D: #a0a4ab; --t-E: #5b6270;
+    --r-prismatic: #c9a7ff; --r-gold: #e8c46a; --r-silver: #c3ccd6;
+}
+.tl-toolbar { display: flex; gap: 10px; align-items: center; }
+.tl-search {
+    flex: 1; min-width: 0; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--text);
+}
+.tl-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tl-groups { display: grid; gap: 10px; }
+.tl-group { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.tl-tier { display: flex; align-items: center; justify-content: center; border-radius: 8px;
+    font-weight: 800; font-size: 18px; color: #0b101c; height: 46px; align-self: start;
+    position: sticky; top: 8px; }
+.tl-tier.OP { background: var(--t-OP); } .tl-tier.S { background: var(--t-S); }
+.tl-tier.A { background: var(--t-A); } .tl-tier.B { background: var(--t-B); }
+.tl-tier.C { background: var(--t-C); } .tl-tier.D { background: var(--t-D); }
+.tl-tier.E { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 2px var(--t-E); }
+.tl-items { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.tl-champ { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px;
+    border-radius: 999px; border: 1px solid var(--border); background: var(--panel-raised);
+    color: var(--text); cursor: pointer; font-size: 13px; }
+.tl-champ:hover, .tl-champ:focus-visible { border-color: var(--accent); outline: none; }
+.tl-icon { width: 28px; height: 28px; border-radius: 50%; flex: none; object-fit: cover;
+    background: #0b101c; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--muted); }
+.tl-list { display: grid; gap: 4px; }
+.tl-aug { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 8px;
+    background: var(--panel-raised); font-size: 13px; }
+.tl-aug .tl-icon { border-radius: 6px; }
+.tl-aug-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tl-rarity { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--t-E); }
+.tl-rarity.prismatic { background: var(--r-prismatic); } .tl-rarity.gold { background: var(--r-gold); }
+.tl-rarity.silver { background: var(--r-silver); }
+.tl-mark { font-size: 11px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.tl-mark.owner { color: #0b101c; background: var(--cyan); font-weight: 700; }
+.tl-mark.few { color: var(--muted); border: 1px dashed var(--faint); }
+.tl-mark.combo { color: var(--cyan); border: 1px solid var(--cyan); }
+.tl-mark.trap { color: #ff8a8a; border: 1px solid #ff8a8a; }
+.tl-potential { color: var(--faint); font-size: 12px; }
+.tl-credit { color: var(--faint); font-size: 11px; margin: 4px 0 0; }
+.tl-builds { display: grid; gap: 8px; margin-bottom: 10px; }
+.tl-build { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.tl-build.default { border-color: var(--accent); }
+.tl-build-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.tl-build-items { display: flex; flex-wrap: wrap; gap: 6px; }
+.tl-build-item { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px;
+    border-radius: 8px; background: var(--panel-raised); font-size: 12px; border: 1px solid transparent; }
+.tl-build-item .tl-icon { border-radius: 6px; width: 24px; height: 24px; }
+.tl-build-item.core { border-color: var(--cyan); }
+.tl-build-item.boots { color: var(--muted); }
+.tl-credit a { color: var(--cyan); }

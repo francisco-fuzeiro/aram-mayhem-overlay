@@ -46,6 +46,8 @@ CREATE TABLE IF NOT EXISTS participants (
     damage_to_champions INTEGER,
     heal_shield         INTEGER,
     heal_total          INTEGER,
+    damage_taken        INTEGER,
+    damage_mitigated    INTEGER,
     kills               INTEGER,
     deaths              INTEGER,
     assists             INTEGER,
@@ -63,9 +65,19 @@ CREATE TABLE IF NOT EXISTS local_meta (
 MIN_GAME_SECS = 300  # shorter games are remakes
 _PARTICIPANT_FIELDS = (
     "game", "duration", "team", "champion_id", "win", "augments", "items",
-    "damage_to_champions", "heal_shield", "heal_total", "kills", "deaths",
-    "assists", "is_self",
+    "damage_to_champions", "heal_shield", "heal_total", "damage_taken",
+    "damage_mitigated", "kills", "deaths", "assists", "is_self",
 )
+# Columns added after the first release; older databases get them on open.
+_PARTICIPANT_ADDED = {"damage_taken": "INTEGER", "damage_mitigated": "INTEGER"}
+
+
+def _ensure_schema(con: sqlite3.Connection) -> None:
+    con.executescript(SCHEMA)
+    have = {row[1] for row in con.execute("PRAGMA table_info(participants)")}
+    for column, kind in _PARTICIPANT_ADDED.items():
+        if column not in have:
+            con.execute(f"ALTER TABLE participants ADD COLUMN {column} {kind}")
 
 
 def init_db(db_path: Path | None = None) -> None:
@@ -73,7 +85,7 @@ def init_db(db_path: Path | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
         with _connect(path) as con:
-            con.executescript(SCHEMA)
+            _ensure_schema(con)
     except sqlite3.Error as e:
         logger.error("Failed to initialize database at %s: %s", path, e, exc_info=True)
 
@@ -257,21 +269,23 @@ def record_participants(game_id: str, duration: int, rows: list[dict],
     now = datetime.now(timezone.utc).isoformat()
     try:
         with _connect(db_path or DB_PATH) as con:
+            _ensure_schema(con)
             key = _game_key(con, str(game_id))
             if con.execute("SELECT 1 FROM participants WHERE game=? LIMIT 1",
                            (key,)).fetchone():
                 return 0
             con.executemany(
                 "INSERT INTO participants (game, slot, duration, team, champion_id, win,"
-                " augments, items, damage_to_champions, heal_shield, heal_total, kills,"
-                " deaths, assists, is_self, imported_at)"
-                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                " augments, items, damage_to_champions, heal_shield, heal_total,"
+                " damage_taken, damage_mitigated, kills, deaths, assists, is_self,"
+                " imported_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 [(key, i, int(duration), r.get("team"), r["champion_id"],
                   None if r.get("win") is None else int(bool(r["win"])),
                   json.dumps(list(r.get("augments") or [])),
                   json.dumps(list(r.get("items") or [])),
                   r.get("damage_to_champions"), r.get("heal_shield"),
-                  r.get("heal_total"), r.get("kills"), r.get("deaths"),
+                  r.get("heal_total"), r.get("damage_taken"),
+                  r.get("damage_mitigated"), r.get("kills"), r.get("deaths"),
                   r.get("assists"), int(bool(r.get("is_self"))), now)
                  for i, r in enumerate(rows)],
             )
@@ -285,7 +299,7 @@ def get_participants(db_path: Path | None = None) -> list[dict]:
     """All stored participant rows, oldest import first (for temporal holdouts)."""
     try:
         with _connect(db_path or DB_PATH) as con:
-            con.executescript(SCHEMA)
+            _ensure_schema(con)
             rows = con.execute(
                 "SELECT " + ", ".join(_PARTICIPANT_FIELDS) +
                 " FROM participants ORDER BY imported_at, rowid").fetchall()

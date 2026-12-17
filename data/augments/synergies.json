@@ -1,6 +1,6 @@
 {
-  "version": "kit_synergies_2026-11-25",
-  "status": "Decidido 25/11 (owner): S1-S70 + K1-K34; champion/role-only rules are priors used only when the augment tier does not come from champion games; situational rules share the ±3 pp cap. Corrections to S from AramHex 16.23 applied.",
+  "version": "synergies_2026-12-17",
+  "status": "Decidido 25/11 (owner): S1-S70 + K1-K34; champion/role-only rules are priors used only when the augment tier does not come from champion games; situational rules share the ±3 pp cap. Corrections to S from AramHex 16.23 applied. 15/12 (owner, P1 card): augment packages (same mechanic) - a chosen member raises the others one step; members from the augment descriptions, YOUR.GG pair lists only used to spot the gap. 15/12b: Arena names removed from S rules (R14); R5-R9, R13 rules M* and packages PK_STACKS, PK_SELF_HEAL, PK_HYBRID added (owner approved, site matrix).",
   "source": "research/REGRAS_ITEMIZACAO_SITUACIONAL_2026-11-24.md, Part 2 (S1-S70); effects from the LoL wiki MayhemAugmentData module K rules and S corrections: research/SINERGIAS_KIT_AUGMENTS_2026-11-25.md (AramHex 16.23, League wiki).",
   "settings": {
     "enabled": true,
@@ -510,6 +510,106 @@
     "ULT_ALREADY_CRITS": [
       "Miss Fortune",
       "Jhin"
+    ],
+    "AP_RATIO_HIGH": [
+      "Ahri",
+      "Alistar",
+      "Anivia",
+      "Annie",
+      "Azir",
+      "Bard",
+      "Brand",
+      "Cassiopeia",
+      "Cho'Gath",
+      "Diana",
+      "Ekko",
+      "Fiddlesticks",
+      "Fizz",
+      "Gragas",
+      "Heimerdinger",
+      "Hwei",
+      "Ivern",
+      "Janna",
+      "Karma",
+      "Kassadin",
+      "Kennen",
+      "LeBlanc",
+      "Lissandra",
+      "Lux",
+      "Malphite",
+      "Mel",
+      "Milio",
+      "Morgana",
+      "Nami",
+      "Nautilus",
+      "Neeko",
+      "Orianna",
+      "Rakan",
+      "Rumble",
+      "Ryze",
+      "Sejuani",
+      "Swain",
+      "Syndra",
+      "Tahm Kench",
+      "Taliyah",
+      "Thresh",
+      "Veigar",
+      "Vel'Koz",
+      "Vex",
+      "Xerath",
+      "Zac",
+      "Ziggs",
+      "Zoe",
+      "Zyra"
+    ],
+    "LONG_RANGE_SELF_PEEL": [
+      "Ashe",
+      "Aurelion Sol",
+      "Brand",
+      "Caitlyn",
+      "Corki",
+      "Ezreal",
+      "Heimerdinger",
+      "Hwei",
+      "Jayce",
+      "Jhin",
+      "Karma",
+      "Lissandra",
+      "Lux",
+      "Mel",
+      "Morgana",
+      "Neeko",
+      "Nidalee",
+      "Orianna",
+      "Senna",
+      "Seraphine",
+      "Smolder",
+      "Syndra",
+      "Taliyah",
+      "Varus",
+      "Vel'Koz",
+      "Viktor",
+      "Xerath",
+      "Ziggs",
+      "Zoe",
+      "Zyra"
+    ],
+    "MIXED_RANGE": [
+      "Nidalee",
+      "Elise",
+      "Jayce",
+      "Gnar",
+      "Kayle"
+    ],
+    "AS_CARRIES": [
+      "vayne",
+      "twitch",
+      "kindred",
+      "xayah",
+      "varus",
+      "ashe",
+      "masteryi",
+      "tryndamere"
     ]
   },
   "rules": [
@@ -540,9 +640,7 @@
     {
       "id": "S48",
       "augments": [
-        "Snowball Upgrade",
-        "Biggest Snowball Ever",
-        "Snowball Roulette"
+        "Biggest Snowball Ever"
       ],
       "effect": "block",
       "reason": "needs the Mark spell",
@@ -589,14 +687,24 @@
           "Ultimate Revolution",
           "Ultimate Awakening",
           "Can't Touch This",
-          "Ultimate Unstoppable"
+          "Ultimate Unstoppable",
+          "Final Form",
+          "It's Killing Time",
+          "Fey Magic",
+          "Ultimate Recursion",
+          "Arcane Axiom",
+          "Jeweled Bracelet",
+          "Mosh Monster",
+          "Pentakill: DOOM",
+          "RISE",
+          "Stuck in Here With Me"
         ]
-      }
+      },
+      "evidence": "wiki: Back To Basics locks the ultimate; these augments trigger on casting it (R9 15/12)"
     },
     {
       "id": "S1",
       "augments": [
-        "Twice Thrice",
         "Typhoon",
         "Dual Wield",
         "Firebrand",
@@ -614,7 +722,6 @@
     {
       "id": "S1d",
       "augments": [
-        "Twice Thrice",
         "Typhoon",
         "Dual Wield",
         "Firebrand",
@@ -634,7 +741,6 @@
     {
       "id": "S2",
       "augments": [
-        "Twice Thrice",
         "Typhoon",
         "Dual Wield",
         "Firebrand",
@@ -653,60 +759,6 @@
           "Ethereal Weapon"
         ]
       }
-    },
-    {
-      "id": "S3",
-      "augments": [
-        "Lightning Strikes"
-      ],
-      "effect": 1,
-      "reason": "you reach the attack speed it needs",
-      "confidence": "certo",
-      "any_of": [
-        {
-          "chosen_min": {
-            "names": [
-              "Deft",
-              "Tap Dancer",
-              "Dual Wield",
-              "Critical Rhythm"
-            ],
-            "n": 2
-          }
-        },
-        {
-          "build_tag_min": {
-            "AttackSpeed": 2
-          }
-        }
-      ]
-    },
-    {
-      "id": "S3n",
-      "augments": [
-        "Lightning Strikes"
-      ],
-      "effect": -1,
-      "reason": "needs 4 attacks per second",
-      "confidence": "certo",
-      "none_of": [
-        {
-          "chosen_min": {
-            "names": [
-              "Deft",
-              "Tap Dancer",
-              "Dual Wield",
-              "Critical Rhythm"
-            ],
-            "n": 2
-          }
-        },
-        {
-          "build_tag_min": {
-            "AttackSpeed": 2
-          }
-        }
-      ]
     },
     {
       "id": "S5",
@@ -738,54 +790,6 @@
       "confidence": "provavel",
       "when": {
         "champ": "@MYSTIC_PUNCH"
-      }
-    },
-    {
-      "id": "S7",
-      "augments": [
-        "Slow And Steady"
-      ],
-      "effect": 1,
-      "reason": "attack speed becomes damage",
-      "confidence": "provavel",
-      "when": {
-        "champ": [
-          "Jhin",
-          "Graves"
-        ]
-      }
-    },
-    {
-      "id": "S7n",
-      "augments": [
-        "Slow And Steady"
-      ],
-      "effect": -1,
-      "reason": "cancels your attack speed",
-      "confidence": "certo",
-      "when": {
-        "chosen_any": [
-          "Twice Thrice",
-          "Typhoon",
-          "Dual Wield",
-          "Firebrand",
-          "Light 'Em Up!",
-          "Tap Dancer",
-          "Deft",
-          "Lightning Strikes"
-        ]
-      }
-    },
-    {
-      "id": "S7c",
-      "augments": [
-        "Slow And Steady"
-      ],
-      "effect": -1,
-      "reason": "cancels your attack speed",
-      "confidence": "provavel",
-      "when": {
-        "champ": "@ON_HIT"
       }
     },
     {
@@ -825,41 +829,6 @@
           "Volibear",
           "Warwick",
           "Sion"
-        ]
-      }
-    },
-    {
-      "id": "S10",
-      "augments": [
-        "Gash"
-      ],
-      "effect": 1,
-      "reason": "armor becomes true damage",
-      "confidence": "provavel",
-      "when": {
-        "champ": [
-          "Malphite",
-          "Rammus",
-          "Taric",
-          "Shen",
-          "Leona"
-        ]
-      }
-    },
-    {
-      "id": "S11",
-      "augments": [
-        "ReEnergize"
-      ],
-      "effect": 1,
-      "reason": "boosts your Energize items",
-      "confidence": "certo",
-      "when": {
-        "build_any": [
-          "3094",
-          "3087",
-          "3095",
-          "6699"
         ]
       }
     },
@@ -935,11 +904,7 @@
         {
           "chosen_any": [
             "Firebrand",
-            "Infernal Conduit",
-            "Slow Cooker",
-            "Tormentor",
-            "Holy Fire",
-            "Feel the Burn"
+            "Infernal Conduit"
           ]
         }
       ]
@@ -1009,11 +974,7 @@
       "id": "S18",
       "augments": [
         "Firebrand",
-        "Infernal Conduit",
-        "Slow Cooker",
-        "Tormentor",
-        "Holy Fire",
-        "Feel the Burn"
+        "Infernal Conduit"
       ],
       "effect": 1,
       "reason": "your burns can crit",
@@ -1025,31 +986,11 @@
       }
     },
     {
-      "id": "S19",
-      "augments": [
-        "Slow Cooker"
-      ],
-      "effect": 1,
-      "reason": "damage aura for who stays in the fight",
-      "confidence": "provavel",
-      "when": {
-        "champ": [
-          "Amumu",
-          "Sejuani",
-          "Zac",
-          "Singed",
-          "Rammus"
-        ]
-      }
-    },
-    {
       "id": "S20",
       "augments": [
         "Courage of the Colossus",
         "Guilty Pleasure",
-        "Tormentor",
         "Cruelty",
-        "Adamant",
         "Slap Around"
       ],
       "effect": 1,
@@ -1064,9 +1005,7 @@
       "augments": [
         "Courage of the Colossus",
         "Guilty Pleasure",
-        "Tormentor",
         "Cruelty",
-        "Adamant",
         "Slap Around"
       ],
       "effect": -1,
@@ -1074,44 +1013,6 @@
       "confidence": "certo",
       "when": {
         "hard_cc_max": 0
-      }
-    },
-    {
-      "id": "S21",
-      "augments": [
-        "Frost Wraith"
-      ],
-      "effect": 1,
-      "reason": "the auto-root triggers your augments",
-      "confidence": "certo",
-      "when": {
-        "chosen_any": [
-          "Courage of the Colossus",
-          "Guilty Pleasure",
-          "Tormentor",
-          "Cruelty",
-          "Adamant",
-          "Slap Around"
-        ]
-      }
-    },
-    {
-      "id": "S21b",
-      "augments": [
-        "Courage of the Colossus",
-        "Guilty Pleasure",
-        "Tormentor",
-        "Cruelty",
-        "Adamant",
-        "Slap Around"
-      ],
-      "effect": 1,
-      "reason": "the auto-root triggers this augment",
-      "confidence": "certo",
-      "when": {
-        "chosen_any": [
-          "Frost Wraith"
-        ]
       }
     },
     {
@@ -1147,8 +1048,6 @@
     {
       "id": "S23",
       "augments": [
-        "Rabble Rousing",
-        "Restless Restoration",
         "Guilty Pleasure",
         "Dawnbringer's Resolve"
       ],
@@ -1160,22 +1059,6 @@
       }
     },
     {
-      "id": "S25",
-      "augments": [
-        "Restless Restoration"
-      ],
-      "effect": 1,
-      "reason": "more speed, more healing",
-      "confidence": "certo",
-      "when": {
-        "chosen_any": [
-          "Leg Day",
-          "With Haste",
-          "Homeguard"
-        ]
-      }
-    },
-    {
       "id": "S26",
       "augments": [
         "Circle of Death"
@@ -1184,11 +1067,6 @@
       "reason": "your healing becomes damage",
       "confidence": "certo",
       "any_of": [
-        {
-          "chosen_any": [
-            "Perseverance"
-          ]
-        },
         {
           "build_any": [
             "3083",
@@ -1216,68 +1094,6 @@
       }
     },
     {
-      "id": "S27",
-      "augments": [
-        "Perseverance"
-      ],
-      "effect": 1,
-      "reason": "huge regeneration with your items",
-      "confidence": "certo",
-      "when": {
-        "build_any": [
-          "3083",
-          "3065"
-        ]
-      }
-    },
-    {
-      "id": "S27c",
-      "augments": [
-        "Perseverance"
-      ],
-      "effect": 1,
-      "reason": "huge regeneration",
-      "confidence": "provavel",
-      "when": {
-        "champ": [
-          "Dr. Mundo"
-        ]
-      }
-    },
-    {
-      "id": "S28",
-      "augments": [
-        "Vampirism"
-      ],
-      "effect": -1,
-      "reason": "you lose regeneration",
-      "confidence": "certo",
-      "any_of": [
-        {
-          "chosen_any": [
-            "Perseverance"
-          ]
-        },
-        {
-          "build_any": [
-            "3083"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "S28a",
-      "augments": [
-        "Vampirism"
-      ],
-      "effect": -1,
-      "reason": "you lose your enchanter's healing",
-      "confidence": "provavel",
-      "when": {
-        "allies_any": "@ENCHANTERS"
-      }
-    },
-    {
       "id": "S29",
       "augments": [
         "Glass Cannon"
@@ -1293,13 +1109,10 @@
         },
         {
           "chosen_any": [
-            "Rabble Rousing",
-            "Restless Restoration",
             "Guilty Pleasure",
             "Dawnbringer's Resolve",
             "Goredrink",
-            "Circle of Death",
-            "Perseverance"
+            "Circle of Death"
           ]
         }
       ]
@@ -1320,14 +1133,26 @@
       }
     },
     {
+      "id": "S29r",
+      "augments": [
+        "Glass Cannon"
+      ],
+      "effect": 1,
+      "reason": "long range and self-peel keep you safe at low health",
+      "confidence": "certo",
+      "evidence": "owner 15/12 (Lux test): long-range champions with self-peel (CC, shield, blink) stay safe behind, so the health cap costs little; Kog'Maw left out (no self-peel)",
+      "use": "situational",
+      "when": {
+        "champ": "@LONG_RANGE_SELF_PEEL"
+      }
+    },
+    {
       "id": "S30",
       "augments": [
         "First-Aid Kit",
         "All For You",
-        "Holy Fire",
         "Sonic Boom",
         "Windspeaker's Blessing",
-        "I'm a Baby Kitty Where is Mama",
         "Empyrean Promise"
       ],
       "effect": 1,
@@ -1342,10 +1167,8 @@
       "augments": [
         "First-Aid Kit",
         "All For You",
-        "Holy Fire",
         "Sonic Boom",
         "Windspeaker's Blessing",
-        "I'm a Baby Kitty Where is Mama",
         "Empyrean Promise",
         "Critical Healing"
       ],
@@ -1464,8 +1287,7 @@
       "augments": [
         "Outlaw's Grit",
         "Shadow Runner",
-        "Swift and Safe",
-        "Bodyguard"
+        "Swift and Safe"
       ],
       "effect": 1,
       "reason": "your kit has dashes",
@@ -1479,8 +1301,7 @@
       "augments": [
         "Outlaw's Grit",
         "Shadow Runner",
-        "Swift and Safe",
-        "Bodyguard"
+        "Swift and Safe"
       ],
       "effect": -1,
       "reason": "your kit has no dash",
@@ -1877,7 +1698,9 @@
           "3078",
           "3100",
           "6662",
-          "3877"
+          "3877",
+          "2510",
+          "3508"
         ]
       }
     },
@@ -1895,7 +1718,9 @@
           "3078",
           "3100",
           "6662",
-          "3877"
+          "3877",
+          "2510",
+          "3508"
         ]
       }
     },
@@ -1968,46 +1793,6 @@
       }
     },
     {
-      "id": "S59",
-      "augments": [
-        "Upgrade Cutlass"
-      ],
-      "effect": 1,
-      "reason": "boosts Lifeline and Cutlass",
-      "confidence": "certo",
-      "when": {
-        "build_any": [
-          "4004",
-          "3053",
-          "6673",
-          "3156",
-          "6692",
-          "2504",
-          "3155"
-        ]
-      }
-    },
-    {
-      "id": "S59n",
-      "augments": [
-        "Upgrade Cutlass"
-      ],
-      "effect": -1,
-      "reason": "no Lifeline item in your build",
-      "confidence": "certo",
-      "when": {
-        "build_none": [
-          "4004",
-          "3053",
-          "6673",
-          "3156",
-          "6692",
-          "2504",
-          "3155"
-        ]
-      }
-    },
-    {
       "id": "S60",
       "augments": [
         "Upgrade Immolate"
@@ -2066,48 +1851,6 @@
         "build_none": [
           "3157",
           "2420"
-        ]
-      }
-    },
-    {
-      "id": "S62",
-      "augments": [
-        "Upgrade Hubris"
-      ],
-      "effect": 1,
-      "reason": "fits your Hubris",
-      "confidence": "certo",
-      "when": {
-        "build_any": [
-          "6697"
-        ]
-      }
-    },
-    {
-      "id": "S62n",
-      "augments": [
-        "Upgrade Hubris"
-      ],
-      "effect": -1,
-      "reason": "no Hubris in your build",
-      "confidence": "certo",
-      "when": {
-        "build_none": [
-          "6697"
-        ]
-      }
-    },
-    {
-      "id": "S63",
-      "augments": [
-        "Upgrade Mikael's Blessing"
-      ],
-      "effect": 1,
-      "reason": "cleanses and heals the team",
-      "confidence": "certo",
-      "when": {
-        "role": [
-          "support"
         ]
       }
     },
@@ -2186,25 +1929,6 @@
           "Corki",
           "Katarina",
           "Gwen"
-        ]
-      }
-    },
-    {
-      "id": "S67",
-      "augments": [
-        "Executioner"
-      ],
-      "effect": 1,
-      "reason": "takedowns reset your cooldowns",
-      "confidence": "provavel",
-      "when": {
-        "champ": [
-          "Katarina",
-          "Master Yi",
-          "Darius",
-          "Pyke",
-          "Kha'Zix",
-          "Akali"
         ]
       }
     },
@@ -2567,6 +2291,20 @@
     {
       "id": "K11b",
       "augments": [
+        "No Mana, No Problem"
+      ],
+      "effect": -1,
+      "reason": "your abilities scale with bonus mana, which it turns into AP",
+      "confidence": "certo",
+      "use": "situational",
+      "evidence": "wiki (Mana page, champion pages): Ryze, Kassadin and others scale with bonus/maximum mana; the augment converts item mana into AP (field 15/12, Ryze)",
+      "when": {
+        "champ": "@MANA_SCALERS"
+      }
+    },
+    {
+      "id": "K11m",
+      "augments": [
         "Overflow",
         "Mind to Matter",
         "Double Time",
@@ -2601,7 +2339,6 @@
             "Tap Dancer",
             "Dual Wield",
             "Critical Rhythm",
-            "Lightning Strikes",
             "Flow of Spirit",
             "Zealot"
           ]
@@ -2937,6 +2674,767 @@
           "3143"
         ]
       }
+    },
+    {
+      "id": "M5",
+      "augments": [
+        "Jeweled Bracelet"
+      ],
+      "effect": 1,
+      "reason": "crits together with Jeweled Gauntlet",
+      "confidence": "certo",
+      "evidence": "wiki: both roll crit together and the ultimate can crit twice (R5)",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Jeweled Gauntlet"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "M5b",
+      "augments": [
+        "Jeweled Gauntlet"
+      ],
+      "effect": 1,
+      "reason": "crits together with Jeweled Bracelet",
+      "confidence": "certo",
+      "evidence": "wiki (R5)",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Jeweled Bracelet"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "M6",
+      "augments": [
+        "Don't Blink"
+      ],
+      "effect": 1,
+      "reason": "Ice Cold slows open the speed gap",
+      "confidence": "certo",
+      "evidence": "wiki: Ice Cold -75 move speed; Don't Blink 1% per 10 speed over the target (R6)",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Ice Cold"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "M6b",
+      "augments": [
+        "Ice Cold"
+      ],
+      "effect": 1,
+      "reason": "your slows feed Don't Blink",
+      "confidence": "certo",
+      "evidence": "wiki (R6)",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Don't Blink"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "M7",
+      "augments": [
+        "Glass Cannon"
+      ],
+      "effect": "block",
+      "reason": "Glass Cannon locks your health",
+      "confidence": "certo",
+      "evidence": "wiki: health threshold cannot be modified nor exceeded (R7)",
+      "when": {
+        "chosen_any": [
+          "Goliath",
+          "Celestial Body",
+          "Tank Engine",
+          "Quest: Steel Your Heart",
+          "Mind to Matter",
+          "Soul Eater"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "M7b",
+      "augments": [
+        "Goliath",
+        "Celestial Body",
+        "Tank Engine",
+        "Quest: Steel Your Heart",
+        "Mind to Matter",
+        "Soul Eater"
+      ],
+      "effect": "block",
+      "reason": "Glass Cannon locks your health",
+      "confidence": "certo",
+      "evidence": "wiki (R7)",
+      "when": {
+        "chosen_any": [
+          "Glass Cannon"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "M8",
+      "augments": [
+        "Ominous Pact"
+      ],
+      "effect": -1,
+      "reason": "abilities cost health, your mana augments go unused",
+      "confidence": "certo",
+      "evidence": "wiki: abilities get a health cost (R8)",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Overflow",
+          "Mind to Matter",
+          "Blue Barrier",
+          "Double Time"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "M8b",
+      "augments": [
+        "Overflow",
+        "Mind to Matter",
+        "Blue Barrier",
+        "Double Time"
+      ],
+      "effect": -1,
+      "reason": "Ominous Pact makes abilities cost health",
+      "confidence": "certo",
+      "evidence": "wiki (R8)",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Ominous Pact"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "M9",
+      "augments": [
+        "Ultimate Revolution",
+        "Ultimate Awakening",
+        "Can't Touch This",
+        "Ultimate Unstoppable",
+        "Final Form",
+        "It's Killing Time",
+        "Fey Magic",
+        "Ultimate Recursion",
+        "Arcane Axiom",
+        "Jeweled Bracelet",
+        "Mosh Monster",
+        "Pentakill: DOOM",
+        "RISE",
+        "Stuck in Here With Me"
+      ],
+      "effect": "block",
+      "reason": "Back To Basics removed your ultimate",
+      "confidence": "certo",
+      "evidence": "wiki: Back To Basics locks the ultimate (R9)",
+      "when": {
+        "chosen_any": [
+          "Back To Basics"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12; owner 15/12 (Lux): every ultimate augment (wiki text names the ultimate)"
+    },
+    {
+      "id": "M13",
+      "augments": [
+        "Mystic Punch"
+      ],
+      "effect": 1,
+      "reason": "Ethereal Weapon lets abilities trigger it",
+      "confidence": "certo",
+      "evidence": "arammayhem.com combos (8 champions) + expcarry; wiki says basic attacks on-hit: confirm in a match (R13)",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Ethereal Weapon"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "M13b",
+      "augments": [
+        "Ethereal Weapon"
+      ],
+      "effect": 1,
+      "reason": "abilities trigger Mystic Punch",
+      "confidence": "certo",
+      "evidence": "R13",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Mystic Punch"
+        ]
+      },
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12"
+    },
+    {
+      "id": "SCALE_AP_HIGH",
+      "augments": [
+        "Phenomenal Evil",
+        "ADAPt",
+        "Quest: Wooglet's Witchcap"
+      ],
+      "effect": 1,
+      "reason": "keeps scaling your Ability Power; your abilities have high AP ratios",
+      "confidence": "certo",
+      "evidence": "wiki: permanent AP stacks / +15% AP / Wooglet's Witchcap; AP ratios from data/champions/scaling_ratios.json (Riot game data via DeepARAM, MIT)",
+      "use": "situational",
+      "when": {
+        "champ": "@AP_RATIO_HIGH",
+        "build_tag_min": {
+          "SpellDamage": 3
+        }
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+    },
+    {
+      "id": "SCALE_AP_HIGH_NM",
+      "augments": [
+        "No Mana, No Problem"
+      ],
+      "effect": 1,
+      "reason": "keeps scaling your Ability Power; your abilities have high AP ratios",
+      "confidence": "certo",
+      "evidence": "wiki: permanent AP stacks / +15% AP / Wooglet's Witchcap; AP ratios from data/champions/scaling_ratios.json (Riot game data via DeepARAM, MIT)",
+      "use": "situational",
+      "when": {
+        "champ": "@AP_RATIO_HIGH",
+        "build_tag_min": {
+          "SpellDamage": 3
+        },
+        "champ_not": "@MANA_SCALERS"
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+    },
+    {
+      "id": "SCALE_AP",
+      "augments": [
+        "Phenomenal Evil",
+        "ADAPt",
+        "Quest: Wooglet's Witchcap"
+      ],
+      "effect": 1,
+      "reason": "keeps scaling your Ability Power",
+      "confidence": "certo",
+      "evidence": "wiki: permanent AP stacks / +15% AP / Wooglet's Witchcap",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "SpellDamage": 3
+        }
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale",
+      "vote_scale": 0.5
+    },
+    {
+      "id": "SCALE_AP_NM",
+      "augments": [
+        "No Mana, No Problem"
+      ],
+      "effect": 1,
+      "reason": "keeps scaling your Ability Power",
+      "confidence": "certo",
+      "evidence": "wiki: permanent AP stacks / +15% AP / Wooglet's Witchcap",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "SpellDamage": 3
+        },
+        "champ_not": "@MANA_SCALERS"
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale",
+      "vote_scale": 0.5
+    },
+    {
+      "id": "SCALE_HP",
+      "augments": [
+        "Tank Engine",
+        "Stay Resolute",
+        "Quest: Steel Your Heart"
+      ],
+      "effect": 1,
+      "reason": "stacks without limit",
+      "confidence": "certo",
+      "evidence": "wiki: stacking infinitely / Heartsteel stacks",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "Health": 2
+        }
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+    },
+    {
+      "id": "SCALE_MANA",
+      "augments": [
+        "Double Time"
+      ],
+      "effect": 1,
+      "reason": "permanently grows your mana",
+      "confidence": "certo",
+      "evidence": "wiki: permanently increase your maximum mana",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "Mana": 1
+        }
+      },
+      "source": "owner 15/12 (Lux test): augments that keep growing (stacks, % amps, quests) end up broken; he plays long games to scale"
+    },
+    {
+      "id": "RESET_HASTE",
+      "augments": [
+        "Recursion",
+        "Apex Inventor",
+        "Bread and Butter",
+        "Bread and Cheese",
+        "Bread and Jam"
+      ],
+      "effect": -1,
+      "reason": "takedown resets already refresh your abilities",
+      "confidence": "certo",
+      "evidence": "kit: Katarina passive / Master Yi passive reset cooldowns on takedown",
+      "use": "situational",
+      "when": {
+        "champ": [
+          "Katarina",
+          "Master Yi"
+        ]
+      },
+      "source": "owner 15/12: Katarina's passive resets cooldowns, haste is not that interesting"
+    },
+    {
+      "id": "K40",
+      "augments": [
+        "Big Shot"
+      ],
+      "effect": 1,
+      "reason": "with Weapon of Destiny or Upgrade Infinity Edge your crits one-shot",
+      "confidence": "certo",
+      "evidence": "owner 17/12: Vayne Q + auto with Big Shot, Weapon of Destiny and Upgrade IE one-shots; alone Big Shot is -4 to -5.6 pp on these attack-speed carries (AramHex 16.24), so it rises only with the combo",
+      "use": "situational",
+      "when": {
+        "champ": "@AS_CARRIES",
+        "chosen_any": [
+          "Weapon of Destiny",
+          "Upgrade Infinity Edge"
+        ]
+      },
+      "source": "owner approved 17/12 (thread 'Corrigir OCR lento, Anvils presas e Big Shot')"
+    },
+    {
+      "id": "C1",
+      "augments": [
+        "Big Shot"
+      ],
+      "effect": 1,
+      "reason": "more attack speed becomes more crit damage",
+      "confidence": "certo",
+      "evidence": "wiki: Big Shot converts 75% of total attack speed into crit damage; Flow of Spirit 60-120% AS, Still Here up to 200% AS, Lonely Warrior 15% AS per enemy",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Flow of Spirit",
+          "Still Here",
+          "Lonely Warrior"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "C2",
+      "augments": [
+        "One Hit Wonder"
+      ],
+      "effect": 1,
+      "reason": "your ability haste becomes damage",
+      "confidence": "certo",
+      "evidence": "wiki note: haste from Bread and X, Dashing, Pursuit of Haste, Pentakill and Spin To Win counts for One Hit Wonder",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_HASTE",
+          "Pentakill: HEAVY",
+          "Pentakill: POWER",
+          "Pentakill: THRASH",
+          "Pentakill: DOOM",
+          "Dashing",
+          "Spin To Win",
+          "Pursuit of Haste",
+          "Bread And Butter",
+          "Bread and Cheese",
+          "Bread And Jam"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_HP_IN",
+      "augments": [
+        "Gift of the Drowned",
+        "Lich Brain",
+        "Squishy Slappy Grab",
+        "Pressure Cooker"
+      ],
+      "effect": 1,
+      "reason": "converts the bonus health you already stack",
+      "confidence": "certo",
+      "evidence": "wiki: Gift (bonus health to lethality), Lich Brain (4% bonus health AP), Squishy Slappy Grab (15% bonus health), Pressure Cooker (max health)",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_TANK_HP",
+          "Mind to Matter",
+          "Gift of the Drowned",
+          "Lich Brain",
+          "Squishy Slappy Grab",
+          "Pressure Cooker"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_HP_OUT",
+      "augments": [
+        "Mind to Matter"
+      ],
+      "effect": 1,
+      "reason": "its health feeds your health scalers",
+      "confidence": "certo",
+      "evidence": "Mind to Matter turns mana into health; health augments scale with it",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_TANK_HP",
+          "Gift of the Drowned",
+          "Lich Brain",
+          "Squishy Slappy Grab",
+          "Pressure Cooker"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "C4",
+      "augments": [
+        "Squishy Slappy Grab",
+        "Armored Impact"
+      ],
+      "effect": 1,
+      "reason": "scales with the bonus armor and magic resist you stack",
+      "confidence": "certo",
+      "evidence": "wiki: Squishy Slappy Grab shield 70% bonus armor + 70% bonus MR; Armored Impact 220% bonus armor",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "Fortified",
+          "Mystic Guard",
+          "Stay Resolute",
+          "Steadfaster Presence",
+          "Outlaw's Grit",
+          "Titan's Resolve"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_AP_OUT",
+      "augments": [
+        "Eureka",
+        "No Mana, No Problem"
+      ],
+      "effect": 1,
+      "reason": "converts or amplifies the ability power you stack",
+      "confidence": "certo",
+      "evidence": "Eureka turns AP into haste; No Mana, No Problem turns item mana into AP and +15% AP",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_AP_SCALING"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_AP_ITEMS",
+      "augments": [
+        "Eureka"
+      ],
+      "effect": 1,
+      "reason": "your build stacks ability power",
+      "confidence": "certo",
+      "evidence": "Eureka turns AP into haste",
+      "use": "situational",
+      "when": {
+        "build_tag_min": {
+          "SpellDamage": 3
+        }
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "CONV_AS_OUT",
+      "augments": [
+        "Tickle Monster"
+      ],
+      "effect": 1,
+      "reason": "its attack speed feeds your on-hit augments",
+      "confidence": "provavel",
+      "evidence": "wiki: Tickle Monster turns all bonus AD into attack speed (1.75% per AD) + on-hit magic damage",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_ON_HIT"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    },
+    {
+      "id": "A1",
+      "augments": [
+        "ADAPt"
+      ],
+      "effect": -1,
+      "reason": "it would turn your attack damage augments into ability power",
+      "confidence": "certo",
+      "evidence": "wiki: ADAPt converts all bonus AD into AP",
+      "use": "situational",
+      "when": {
+        "chosen_any": [
+          "@PK_AD",
+          "@PK_CRIT"
+        ]
+      },
+      "source": "owner 17/12: approved combos C1-C4 + A1; converters rise when the stat category they convert (or feed) is already chosen"
+    }
+  ],
+  "packages": [
+    {
+      "id": "PK_TANK_HP",
+      "reason": "health package: scales with max Health",
+      "confidence": "certo",
+      "augments": [
+        "Quest: Steel Your Heart",
+        "Goliath",
+        "Tank Engine",
+        "Heavy Hitter",
+        "Celestial Body",
+        "Upgrade Immolate",
+        "Circle of Death"
+      ]
+    },
+    {
+      "id": "PK_ON_HIT",
+      "reason": "on-hit package: attacks and on-hit effects",
+      "confidence": "certo",
+      "augments": [
+        "Typhoon",
+        "Dual Wield",
+        "Firebrand",
+        "Light 'Em Up!",
+        "Tap Dancer",
+        "Deft",
+        "Mystic Punch",
+        "Ethereal Weapon"
+      ]
+    },
+    {
+      "id": "PK_CRIT",
+      "reason": "crit package: more crit chance or more things that crit (owner 15/12, category CRIT)",
+      "confidence": "certo",
+      "augments": [
+        "Tank It Or Leave It",
+        "Critical Healing",
+        "Critical Rhythm",
+        "It's Critical",
+        "Soul Siphon",
+        "Upgrade Infinity Edge",
+        "Vulnerability",
+        "Jeweled Gauntlet",
+        "Double Tap",
+        "Twin Fire",
+        "Zealot",
+        "Big Shot",
+        "Jeweled Bracelet"
+      ]
+    },
+    {
+      "id": "PK_HASTE",
+      "reason": "ability haste package",
+      "confidence": "certo",
+      "augments": [
+        "Recursion",
+        "Infinite Recursion",
+        "Eureka",
+        "With Haste"
+      ]
+    },
+    {
+      "id": "PK_MANA",
+      "reason": "max mana package (owner 15/12, category MANA)",
+      "confidence": "certo",
+      "augments": [
+        "Mind to Matter",
+        "Overflow",
+        "Juiced",
+        "Double Time",
+        "Blue Barrier",
+        "No Mana, No Problem"
+      ]
+    },
+    {
+      "id": "PK_HEAL_SHIELD",
+      "reason": "ally support package: heals, shields and buffs on allies (owner 15/12, category ALLY)",
+      "confidence": "certo",
+      "augments": [
+        "First-Aid Kit",
+        "Sonic Boom",
+        "All For You",
+        "Critical Healing",
+        "Divine Intervention",
+        "Searing Dawn",
+        "Empyrean Promise",
+        "Windspeaker's Blessing",
+        "Empowered By The Faithful",
+        "Sonata",
+        "Upgrade Sword of Blossoming Dawn",
+        "Bolstered",
+        "Mercy's Strike",
+        "Wee Woo Wee Woo",
+        "Spirit Bomb",
+        "Sound Barrier",
+        "Salvation",
+        "Fruitify",
+        "Group Hug",
+        "Enchanting Butterflies"
+      ]
+    },
+    {
+      "id": "PK_BURN",
+      "reason": "burn package: burns stack and Infernal Conduit cuts cooldowns (owner 15/12)",
+      "confidence": "certo",
+      "augments": [
+        "Firebrand",
+        "Infernal Conduit",
+        "Pressure Cooker"
+      ]
+    },
+    {
+      "id": "PK_AP_SCALING",
+      "reason": "ability power package (owner 15/12, category AP)",
+      "confidence": "certo",
+      "augments": [
+        "ADAPt",
+        "Witchful Thinking",
+        "Big Brain",
+        "Marksmage",
+        "Eureka",
+        "Jeweled Gauntlet",
+        "Master of Duality",
+        "Ominous Pact",
+        "Quest: Wooglet's Witchcap",
+        "Phenomenal Evil",
+        "Warlock Juicebox",
+        "Titan's Resolve",
+        "No Mana, No Problem",
+        "Lich Brain",
+        "Heavy Is The Crown",
+        "Upgrade Stormsurge"
+      ],
+      "weights": {
+        "Ominous Pact": 0.4,
+        "Witchful Thinking": 0.5,
+        "Lich Brain": 0.5,
+        "Heavy Is The Crown": 0.5
+      }
+    },
+    {
+      "id": "PK_AD",
+      "reason": "attack damage package (owner 15/12, category AD)",
+      "confidence": "certo",
+      "augments": [
+        "Blunt Force",
+        "EscAPADe",
+        "Draw Your Sword",
+        "Master of Duality",
+        "Titan's Resolve",
+        "Big Shot",
+        "Gift of the Drowned",
+        "Heavy Is The Crown"
+      ]
+    },
+    {
+      "id": "PK_CC_TRIGGER",
+      "reason": "immobilize trigger package: rewards for rooting, stunning or grounding champions (owner 15/12)",
+      "confidence": "certo",
+      "augments": [
+        "Guilty Pleasure",
+        "Courage of the Colossus",
+        "Cruelty",
+        "Soul Eater",
+        "Slap Around",
+        "Ravenous Bind"
+      ]
+    },
+    {
+      "id": "PK_STACKS",
+      "reason": "takedown and stack package: grows over the game",
+      "confidence": "certo",
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12",
+      "augments": [
+        "Shrink Engine",
+        "Infinite Recursion",
+        "Phenomenal Evil",
+        "Slap Around",
+        "Soul Eater",
+        "Tank Engine"
+      ]
+    },
+    {
+      "id": "PK_SELF_HEAL",
+      "reason": "self-heal package: heal power feeds the others",
+      "confidence": "certo",
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12",
+      "augments": [
+        "Protein Shake",
+        "First-Aid Kit",
+        "Critical Healing",
+        "Circle of Death"
+      ]
+    },
+    {
+      "id": "PK_HYBRID",
+      "reason": "hybrid package: attacks and abilities both scale",
+      "confidence": "certo",
+      "source": "site matrix 15/12 (research/sites/MATRIZ_SITES_PADROES_2026-12-15.md), owner approved 15/12",
+      "augments": [
+        "Master of Duality",
+        "Zealot",
+        "Marksmage",
+        "Dual Wield",
+        "Tap Dancer"
+      ]
     }
   ]
 }

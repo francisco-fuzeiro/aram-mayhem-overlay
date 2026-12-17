@@ -76,5 +76,12 @@ def run_anvil_check(title_names: dict[str, str],
     if action == "detected":
         return action, slot_ids(matches)
     if action == "unchanged":
+        if getattr(watcher, "last_scan_stage", None) == "cards_absent":
+            # Field 15/12 (Anvil overlay never went away): with no card
+            # background on screen the watcher answers "unchanged" and its
+            # current slots are the LAST popup's shards. Those stale ids kept
+            # the offer alive (or reopened it) every few seconds after the
+            # pick. No cards on screen is no offer.
+            return "no_augments", None
         return action, slot_ids(watcher.current_slots)
     return action, None

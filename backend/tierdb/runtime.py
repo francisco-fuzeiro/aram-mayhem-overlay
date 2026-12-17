@@ -98,6 +98,100 @@ def _apply_rank_tiers(entries: list[dict], by_share: bool = True) -> None:
             e["rank_total"] = total
 
 
+def _place_borrowed(entries: list[dict], effects: list[float]) -> None:
+    """Owner 14/12: an augment with no games on the champion gets the tier its
+    class/global effect would take in the champion's own list (cap A via
+    LEVEL_CAP), instead of a blanket E. Its rank stays after the champion
+    rows, so a tie with champion data still goes to the measured augment."""
+    from backend.tierdb.situational_score import position_of
+    if not effects:
+        return
+    for e in entries:
+        if e.get("level") != "borrowed" or not isinstance(e.get("effect_pp"), (int, float)):
+            continue
+        position = position_of(float(e["effect_pp"]), None, effects)
+        e["tier"] = rank_tier(position, "borrowed", e.get("tier"), len(effects))
+        e["estimated_rank"] = position
+
+
+OWNER_OVERRIDES_FILE = (Path(__file__).resolve().parents[2] / "data" / "augments"
+                        / "owner_overrides.json")
+
+
+def _norm(text) -> str:
+    return "".join(ch for ch in str(text or "").lower() if ch.isalnum())
+
+
+def load_owner_overrides(path: Path | None = None) -> dict[tuple[str, str], dict]:
+    """(normalized champion, augment id) -> {tier, note}. The id matches the
+    export; the name in the file is for people."""
+    try:
+        doc = json.loads((path or OWNER_OVERRIDES_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    from backend.tierdb.augment_tiers import TIER_ORDER
+    out = {}
+    for row in doc.get("overrides") or []:
+        if isinstance(row, dict) and row.get("tier") in TIER_ORDER and row.get("augment_id"):
+            out[(_norm(row.get("champion")), str(row["augment_id"]))] = {
+                "tier": row["tier"], "note": str(row.get("note") or "")}
+    return out
+
+
+def _apply_owner_overrides(champion: str, entries: list[dict], overrides: dict) -> None:
+    """Owner 14/12 (option 3): the owner's tier replaces the data tier and the
+    entry is marked ``owner_pick``; the data tier stays in ``data_tier``."""
+    for e in entries:
+        o = overrides.get((_norm(champion), str(e.get("augment_id"))))
+        if o is not None:
+            e["data_tier"], e["tier"], e["owner_pick"] = e.get("tier"), o["tier"], True
+
+
+def load_item_rules(path: Path | None = None) -> list[dict]:
+    """Owner rules "augment X is tier T on champions whose build has item I"."""
+    try:
+        doc = json.loads((path or OWNER_OVERRIDES_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    from backend.tierdb.augment_tiers import TIER_ORDER
+    return [r for r in doc.get("item_rules") or []
+            if isinstance(r, dict) and r.get("tier") in TIER_ORDER
+            and r.get("augment_id") and r.get("item_id")]
+
+
+def _apply_item_rules(augments: dict, items: dict, rules: list[dict]) -> None:
+    """Owner 14/12 (Steel Your Heart on Heartsteel champions is OP): the
+    owner's tier for an augment when its item is in the champion's measured
+    build (reference or any style build)."""
+    from backend.tierdb.augment_tiers import TIER_ORDER
+
+    def built(champ, iid):
+        it = items.get(champ) or {}
+        return iid in it.get("reference", []) or any(
+            iid in s.get("items", []) for s in (it.get("styles") or {}).values())
+
+    for rule in rules:
+        aid, iid, tier = str(rule["augment_id"]), str(rule["item_id"]), rule["tier"]
+        # floor: "at least this tier" (owner 14/12, item upgrades at least A);
+        # without data the augment gets the floor where the item is built.
+        floor = bool(rule.get("floor"))
+        for (champ, a), e in augments.items():
+            if a != aid or e.get("owner_pick") or not built(champ, iid):
+                continue
+            current = e.get("tier")
+            if floor and current in TIER_ORDER and TIER_ORDER.index(current) <= TIER_ORDER.index(tier):
+                continue
+            e["data_tier"], e["tier"], e["owner_pick"] = current, tier, True
+        if floor and rule.get("rarity"):
+            for champ in items:
+                if (champ, aid) not in augments and built(champ, iid):
+                    augments[(champ, aid)] = {
+                        "rank": None, "tie_group": None, "tier": tier, "level": "owner",
+                        "confidence": "low", "effect_pp": None, "rarity": rule["rarity"],
+                        "rank_scope": "owner", "rank_total": None, "tie_end": None,
+                        "data_tier": None, "owner_pick": True}
+
+
 class TierListProvider:
     def __init__(self, export_path: Path | None = None, enabled=None):
         self.export_path = Path(export_path) if export_path else DEFAULT_EXPORT_FILE
@@ -125,6 +219,7 @@ class TierListProvider:
             cols = doc["augment_columns"]
             augments = {}
             effects: dict[str, list[float]] = {}
+            overrides = load_owner_overrides()
             for champ, by_rarity in doc["augments"].items():
                 every = []
                 for rarity, rows in by_rarity.items():
@@ -155,6 +250,8 @@ class TierListProvider:
                     (float(e["effect_pp"]) for e in every
                      if isinstance(e.get("effect_pp"), (int, float))
                      and e.get("level") != "borrowed"), reverse=True)
+                _place_borrowed(every, effects[champ])
+                _apply_owner_overrides(champ, every, overrides)
                 for entry in every:
                     entry.pop("rank_all", None)
                     aid = entry.pop("augment_id")
@@ -178,11 +275,17 @@ class TierListProvider:
                     "boots_reference": entry.get("boots_reference"),
                     "stat_demand": dict(entry.get("stat_demand") or {}),
                     "fate": {k: list(v) for k, v in (entry.get("fate") or {}).items()},
+                    "styles": {k: {"share": v.get("share"), "items": list(v.get("items") or []),
+                                   "core": list(v.get("core") or [])}
+                               for k, v in (entry.get("styles") or {}).items()},
+                    "default_style": entry.get("default_style"),
+                    "by_share": list(entry.get("by_share") or []),
                 }
         except (OSError, ValueError, KeyError, TypeError) as exc:
             logger.warning("Invalid tier list export %s: %s", self.export_path, exc)
             diag.record("tierdb.load", "failed", "export_invalid")
             return
+        _apply_item_rules(augments, items, load_item_rules())
         self._augments, self._champions, self._mtime = augments, champions, mtime
         self._effects = effects
         self._items = items
@@ -224,3 +327,44 @@ class TierListProvider:
         self._load()
         entry = self._champions.get(champion_id)
         return dict(entry) if entry else None
+
+    # -- Read-only browse view for the desktop "Tier list" tab (owner 14/12) --
+    # Only tiers, order and marks: never win rates, effects or sample sizes
+    # (decision 23/11), and never a bulk export (AramMeta terms, 25/11).
+
+    def champion_list(self) -> list[dict]:
+        """Champions best first: id, tier, potential (word), position."""
+        if not self._enabled():
+            return []
+        self._load()
+        rows = [{"champion_id": cid, "tier": e.get("tier"), "rank": e.get("rank"),
+                 "potential": e.get("potential")} for cid, e in self._champions.items()]
+        return sorted(rows, key=lambda r: (r["rank"] if isinstance(r["rank"], int) else 10**6,
+                                           r["champion_id"]))
+
+    def augment_list(self, champion_id: str) -> list[dict]:
+        """One list for the champion across rarities, ordered by shown tier.
+
+        Owner picks keep their tier; augments without champion games (few
+        data) come after measured ones of the same tier."""
+        if not self._enabled():
+            return []
+        self._load()
+        from backend.tierdb.augment_tiers import TIER_ORDER
+        rows = []
+        for (champ, aid), e in self._augments.items():
+            if champ != champion_id:
+                continue
+            tier = e.get("tier") if e.get("tier") in TIER_ORDER else "E"
+            few = e.get("level") == "borrowed" or (tier == "E" and not e.get("rank"))
+            rows.append({"augment_id": aid, "tier": tier, "rarity": e.get("rarity"),
+                         "owner_pick": bool(e.get("owner_pick")), "few_data": few,
+                         "_order": (TIER_ORDER.index(tier),
+                                    0 if e.get("owner_pick") else 2 if few else 1,
+                                    e.get("rank") if isinstance(e.get("rank"), int) else 10**6,
+                                    aid)})
+        rows.sort(key=lambda r: r["_order"])
+        for r in rows:
+            r.pop("_order")
+        return rows
+

@@ -1,0 +1,915 @@
+{
+ "version": "arammayhem_combos_2026-12-14",
+ "source": "https://arammayhem.com/data/v1/latest/combos.json (releaseId website:20261214_040248)",
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Data: arammayhem.com (https://arammayhem.com/data/)",
+ "note": "Derived seed: single-augment combos with an editorial tag (god/strong/trap) whose augment is in the current Mayhem catalogue. Changed from the source: tags collapsed to god/strong/trap, multi-augment combos and untagged rows left out, names mapped to the wiki catalogue. The desktop app refreshes it from the per-patch snapshot (backend/tierdb/arammayhem.py).",
+ "combos": [
+  {
+   "champion": "Brand",
+   "augment": "Infernal Conduit",
+   "tag": "god"
+  },
+  {
+   "champion": "Brand",
+   "augment": "Magic Missile",
+   "tag": "god"
+  },
+  {
+   "champion": "Ryze",
+   "augment": "ADAPt",
+   "tag": "god"
+  },
+  {
+   "champion": "Ryze",
+   "augment": "Mind to Matter",
+   "tag": "god"
+  },
+  {
+   "champion": "Graves",
+   "augment": "Back to Basics",
+   "tag": "god"
+  },
+  {
+   "champion": "AurelionSol",
+   "augment": "Ice Cold",
+   "tag": "god"
+  },
+  {
+   "champion": "Rell",
+   "augment": "Cruelty",
+   "tag": "god"
+  },
+  {
+   "champion": "Rell",
+   "augment": "Courage of the Colossus",
+   "tag": "god"
+  },
+  {
+   "champion": "Lillia",
+   "augment": "Spin To Win",
+   "tag": "god"
+  },
+  {
+   "champion": "Kayle",
+   "augment": "Ethereal Weapon",
+   "tag": "god"
+  },
+  {
+   "champion": "Smolder",
+   "augment": "Jeweled Gauntlet",
+   "tag": "god"
+  },
+  {
+   "champion": "Kayn",
+   "augment": "Dashing",
+   "tag": "god"
+  },
+  {
+   "champion": "Tristana",
+   "augment": "Draw Your Sword",
+   "tag": "god"
+  },
+  {
+   "champion": "Aurora",
+   "augment": "Ethereal Weapon",
+   "tag": "god"
+  },
+  {
+   "champion": "Aurora",
+   "augment": "Dashing",
+   "tag": "god"
+  },
+  {
+   "champion": "Ekko",
+   "augment": "Ethereal Weapon",
+   "tag": "god"
+  },
+  {
+   "champion": "Gangplank",
+   "augment": "Back to Basics",
+   "tag": "god"
+  },
+  {
+   "champion": "Gangplank",
+   "augment": "Don't Blink",
+   "tag": "god"
+  },
+  {
+   "champion": "Yunara",
+   "augment": "Master of Duality",
+   "tag": "god"
+  },
+  {
+   "champion": "Yunara",
+   "augment": "Tap Dancer",
+   "tag": "god"
+  },
+  {
+   "champion": "Sylas",
+   "augment": "Marksmage",
+   "tag": "god"
+  },
+  {
+   "champion": "Aphelios",
+   "augment": "Back to Basics",
+   "tag": "god"
+  },
+  {
+   "champion": "Jhin",
+   "augment": "Back to Basics",
+   "tag": "god"
+  },
+  {
+   "champion": "Pantheon",
+   "augment": "Back to Basics",
+   "tag": "god"
+  },
+  {
+   "champion": "Ambessa",
+   "augment": "Back to Basics",
+   "tag": "god"
+  },
+  {
+   "champion": "Maokai",
+   "augment": "Circle of Death",
+   "tag": "god"
+  },
+  {
+   "champion": "Naafiri",
+   "augment": "Infernal Conduit",
+   "tag": "god"
+  },
+  {
+   "champion": "Naafiri",
+   "augment": "Ethereal Weapon",
+   "tag": "god"
+  },
+  {
+   "champion": "Draven",
+   "augment": "Spin To Win",
+   "tag": "god"
+  },
+  {
+   "champion": "Zac",
+   "augment": "Circle of Death",
+   "tag": "god"
+  },
+  {
+   "champion": "Akshan",
+   "augment": "Dual Wield",
+   "tag": "god"
+  },
+  {
+   "champion": "Elise",
+   "augment": "Dashing",
+   "tag": "god"
+  },
+  {
+   "champion": "Azir",
+   "augment": "Magic Missile",
+   "tag": "god"
+  },
+  {
+   "champion": "Graves",
+   "augment": "Draw Your Sword",
+   "tag": "god"
+  },
+  {
+   "champion": "Vayne",
+   "augment": "Dual Wield",
+   "tag": "god"
+  },
+  {
+   "champion": "Ryze",
+   "augment": "Overflow",
+   "tag": "god"
+  },
+  {
+   "champion": "AurelionSol",
+   "augment": "Stackosaurus Rex",
+   "tag": "god"
+  },
+  {
+   "champion": "Corki",
+   "augment": "Jeweled Gauntlet",
+   "tag": "god"
+  },
+  {
+   "champion": "Renata",
+   "augment": "Slap Around",
+   "tag": "god"
+  },
+  {
+   "champion": "Renata",
+   "augment": "Cruelty",
+   "tag": "god"
+  },
+  {
+   "champion": "Samira",
+   "augment": "Draw Your Sword",
+   "tag": "god"
+  },
+  {
+   "champion": "Hecarim",
+   "augment": "Ethereal Weapon",
+   "tag": "god"
+  },
+  {
+   "champion": "Gwen",
+   "augment": "Ethereal Weapon",
+   "tag": "god"
+  },
+  {
+   "champion": "MasterYi",
+   "augment": "Mystic Punch",
+   "tag": "god"
+  },
+  {
+   "champion": "Lucian",
+   "augment": "Jeweled Gauntlet",
+   "tag": "god"
+  },
+  {
+   "champion": "Twitch",
+   "augment": "Fey Magic",
+   "tag": "god"
+  },
+  {
+   "champion": "Udyr",
+   "augment": "Jeweled Gauntlet",
+   "tag": "god"
+  },
+  {
+   "champion": "Azir",
+   "augment": "Marksmage",
+   "tag": "god"
+  },
+  {
+   "champion": "Shaco",
+   "augment": "Clown College",
+   "tag": "god"
+  },
+  {
+   "champion": "JarvanIV",
+   "augment": "Dive Bomber",
+   "tag": "god"
+  },
+  {
+   "champion": "Mel",
+   "augment": "Skilled Sniper",
+   "tag": "god"
+  },
+  {
+   "champion": "Yone",
+   "augment": "Critical Healing",
+   "tag": "god"
+  },
+  {
+   "champion": "Vladimir",
+   "augment": "Infernal Conduit",
+   "tag": "god"
+  },
+  {
+   "champion": "Karthus",
+   "augment": "Clown College",
+   "tag": "god"
+  },
+  {
+   "champion": "Rumble",
+   "augment": "Vulnerability",
+   "tag": "god"
+  },
+  {
+   "champion": "Senna",
+   "augment": "Stackosaurus Rex",
+   "tag": "god"
+  },
+  {
+   "champion": "Samira",
+   "augment": "Ethereal Weapon",
+   "tag": "god"
+  },
+  {
+   "champion": "Jayce",
+   "augment": "Purist - Caster",
+   "tag": "god"
+  },
+  {
+   "champion": "Evelynn",
+   "augment": "Bread And Butter",
+   "tag": "god"
+  },
+  {
+   "champion": "Karthus",
+   "augment": "Ultimate Revolution",
+   "tag": "god"
+  },
+  {
+   "champion": "Karthus",
+   "augment": "Infinite Recursion",
+   "tag": "god"
+  },
+  {
+   "champion": "Shyvana",
+   "augment": "Marksmage",
+   "tag": "trap"
+  },
+  {
+   "champion": "Smolder",
+   "augment": "Draw Your Sword",
+   "tag": "trap"
+  },
+  {
+   "champion": "Mel",
+   "augment": "Infernal Conduit",
+   "tag": "trap"
+  },
+  {
+   "champion": "TwistedFate",
+   "augment": "Ethereal Weapon",
+   "tag": "trap"
+  },
+  {
+   "champion": "Garen",
+   "augment": "Deft",
+   "tag": "trap"
+  },
+  {
+   "champion": "Darius",
+   "augment": "Blade Waltz",
+   "tag": "trap"
+  },
+  {
+   "champion": "Viktor",
+   "augment": "Ethereal Weapon",
+   "tag": "trap"
+  },
+  {
+   "champion": "Ambessa",
+   "augment": "Ethereal Weapon",
+   "tag": "trap"
+  },
+  {
+   "champion": "Ambessa",
+   "augment": "Dashing",
+   "tag": "trap"
+  },
+  {
+   "champion": "Twitch",
+   "augment": "Infernal Conduit",
+   "tag": "trap"
+  },
+  {
+   "champion": "Twitch",
+   "augment": "Ethereal Weapon",
+   "tag": "trap"
+  },
+  {
+   "champion": "Sivir",
+   "augment": "Vulnerability",
+   "tag": "trap"
+  },
+  {
+   "champion": "Riven",
+   "augment": "Ethereal Weapon",
+   "tag": "trap"
+  },
+  {
+   "champion": "Pyke",
+   "augment": "Dashing",
+   "tag": "trap"
+  },
+  {
+   "champion": "Heimerdinger",
+   "augment": "It's Killing Time",
+   "tag": "trap"
+  },
+  {
+   "champion": "Fiddlesticks",
+   "augment": "Light 'em Up!",
+   "tag": "trap"
+  },
+  {
+   "champion": "Thresh",
+   "augment": "Cruelty",
+   "tag": "trap"
+  },
+  {
+   "champion": "Nunu",
+   "augment": "Overflow",
+   "tag": "trap"
+  },
+  {
+   "champion": "Azir",
+   "augment": "Minionmancer",
+   "tag": "trap"
+  },
+  {
+   "champion": "Azir",
+   "augment": "Scopiest Weapons",
+   "tag": "trap"
+  },
+  {
+   "champion": "Bard",
+   "augment": "Ethereal Weapon",
+   "tag": "trap"
+  },
+  {
+   "champion": "Kayle",
+   "augment": "Draw Your Sword",
+   "tag": "trap"
+  },
+  {
+   "champion": "Samira",
+   "augment": "Vulnerability",
+   "tag": "trap"
+  },
+  {
+   "champion": "Neeko",
+   "augment": "From Beginning to End",
+   "tag": "trap"
+  },
+  {
+   "champion": "Garen",
+   "augment": "Jeweled Gauntlet",
+   "tag": "trap"
+  },
+  {
+   "champion": "Sivir",
+   "augment": "Ethereal Weapon",
+   "tag": "trap"
+  },
+  {
+   "champion": "DrMundo",
+   "augment": "Protein Shake",
+   "tag": "trap"
+  },
+  {
+   "champion": "Morgana",
+   "augment": "Skilled Sniper",
+   "tag": "strong"
+  },
+  {
+   "champion": "Fizz",
+   "augment": "Infernal Conduit",
+   "tag": "strong"
+  },
+  {
+   "champion": "Lillia",
+   "augment": "Infernal Conduit",
+   "tag": "strong"
+  },
+  {
+   "champion": "Veigar",
+   "augment": "Eureka",
+   "tag": "strong"
+  },
+  {
+   "champion": "Smolder",
+   "augment": "Scopiest Weapons",
+   "tag": "strong"
+  },
+  {
+   "champion": "Smolder",
+   "augment": "Scopier Weapons",
+   "tag": "strong"
+  },
+  {
+   "champion": "Smolder",
+   "augment": "Scoped Weapons",
+   "tag": "strong"
+  },
+  {
+   "champion": "Lucian",
+   "augment": "Vulnerability",
+   "tag": "strong"
+  },
+  {
+   "champion": "Ornn",
+   "augment": "Fey Magic",
+   "tag": "strong"
+  },
+  {
+   "champion": "Malzahar",
+   "augment": "Infernal Conduit",
+   "tag": "strong"
+  },
+  {
+   "champion": "Jax",
+   "augment": "Upgrade Sheen",
+   "tag": "strong"
+  },
+  {
+   "champion": "Kaisa",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Singed",
+   "augment": "Infernal Conduit",
+   "tag": "strong"
+  },
+  {
+   "champion": "MissFortune",
+   "augment": "Skilled Sniper",
+   "tag": "strong"
+  },
+  {
+   "champion": "Corki",
+   "augment": "Vulnerability",
+   "tag": "strong"
+  },
+  {
+   "champion": "Garen",
+   "augment": "Blade Waltz",
+   "tag": "strong"
+  },
+  {
+   "champion": "Hwei",
+   "augment": "Cruelty",
+   "tag": "strong"
+  },
+  {
+   "champion": "Kalista",
+   "augment": "Dashing",
+   "tag": "strong"
+  },
+  {
+   "champion": "Rumble",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Hecarim",
+   "augment": "Ultimate Awakening",
+   "tag": "strong"
+  },
+  {
+   "champion": "Sylas",
+   "augment": "Dashing",
+   "tag": "strong"
+  },
+  {
+   "champion": "Sylas",
+   "augment": "Final Form",
+   "tag": "strong"
+  },
+  {
+   "champion": "Sylas",
+   "augment": "Ultimate Awakening",
+   "tag": "strong"
+  },
+  {
+   "champion": "Seraphine",
+   "augment": "Slap Around",
+   "tag": "strong"
+  },
+  {
+   "champion": "Senna",
+   "augment": "Dual Wield",
+   "tag": "strong"
+  },
+  {
+   "champion": "Mordekaiser",
+   "augment": "Protein Shake",
+   "tag": "strong"
+  },
+  {
+   "champion": "Lux",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Kindred",
+   "augment": "Back to Basics",
+   "tag": "strong"
+  },
+  {
+   "champion": "Kindred",
+   "augment": "Stackosaurus Rex",
+   "tag": "strong"
+  },
+  {
+   "champion": "Rengar",
+   "augment": "Scopiest Weapons",
+   "tag": "strong"
+  },
+  {
+   "champion": "Rengar",
+   "augment": "Scopier Weapons",
+   "tag": "strong"
+  },
+  {
+   "champion": "Rengar",
+   "augment": "Scoped Weapons",
+   "tag": "strong"
+  },
+  {
+   "champion": "Talon",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Ezreal",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Viego",
+   "augment": "Jeweled Gauntlet",
+   "tag": "strong"
+  },
+  {
+   "champion": "Urgot",
+   "augment": "Blade Waltz",
+   "tag": "strong"
+  },
+  {
+   "champion": "Swain",
+   "augment": "Slap Around",
+   "tag": "strong"
+  },
+  {
+   "champion": "Swain",
+   "augment": "Cruelty",
+   "tag": "strong"
+  },
+  {
+   "champion": "Aatrox",
+   "augment": "Slap Around",
+   "tag": "strong"
+  },
+  {
+   "champion": "Fiddlesticks",
+   "augment": "Clown College",
+   "tag": "strong"
+  },
+  {
+   "champion": "Katarina",
+   "augment": "Master of Duality",
+   "tag": "strong"
+  },
+  {
+   "champion": "Katarina",
+   "augment": "Vulnerability",
+   "tag": "strong"
+  },
+  {
+   "champion": "Udyr",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Briar",
+   "augment": "Dashing",
+   "tag": "strong"
+  },
+  {
+   "champion": "Samira",
+   "augment": "Blade Waltz",
+   "tag": "strong"
+  },
+  {
+   "champion": "Illaoi",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Illaoi",
+   "augment": "Glass Cannon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Gragas",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Kennen",
+   "augment": "Clown College",
+   "tag": "strong"
+  },
+  {
+   "champion": "Yorick",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Lissandra",
+   "augment": "Don't Blink",
+   "tag": "strong"
+  },
+  {
+   "champion": "Rammus",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Zeri",
+   "augment": "Fey Magic",
+   "tag": "strong"
+  },
+  {
+   "champion": "Leblanc",
+   "augment": "Dashing",
+   "tag": "strong"
+  },
+  {
+   "champion": "Nunu",
+   "augment": "Circle of Death",
+   "tag": "strong"
+  },
+  {
+   "champion": "Yuumi",
+   "augment": "Circle of Death",
+   "tag": "strong"
+  },
+  {
+   "champion": "Sivir",
+   "augment": "Skilled Sniper",
+   "tag": "strong"
+  },
+  {
+   "champion": "Kalista",
+   "augment": "Shadow Runner",
+   "tag": "strong"
+  },
+  {
+   "champion": "Senna",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Braum",
+   "augment": "Blade Waltz",
+   "tag": "strong"
+  },
+  {
+   "champion": "Fizz",
+   "augment": "Dashing",
+   "tag": "strong"
+  },
+  {
+   "champion": "Gangplank",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Zeri",
+   "augment": "Upgrade Infinity Edge",
+   "tag": "strong"
+  },
+  {
+   "champion": "MonkeyKing",
+   "augment": "Blade Waltz",
+   "tag": "strong"
+  },
+  {
+   "champion": "Katarina",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  },
+  {
+   "champion": "Fiddlesticks",
+   "augment": "Blade Waltz",
+   "tag": "strong"
+  },
+  {
+   "champion": "Samira",
+   "augment": "Clown College",
+   "tag": "strong"
+  },
+  {
+   "champion": "XinZhao",
+   "augment": "Master of Duality",
+   "tag": "strong"
+  },
+  {
+   "champion": "Fiddlesticks",
+   "augment": "Upgrade Zhonya's",
+   "tag": "strong"
+  },
+  {
+   "champion": "Leona",
+   "augment": "Infernal Conduit",
+   "tag": "strong"
+  },
+  {
+   "champion": "Nautilus",
+   "augment": "Courage of the Colossus",
+   "tag": "strong"
+  },
+  {
+   "champion": "Malphite",
+   "augment": "Ultimate Revolution",
+   "tag": "strong"
+  },
+  {
+   "champion": "Sett",
+   "augment": "Clown College",
+   "tag": "strong"
+  },
+  {
+   "champion": "Illaoi",
+   "augment": "Blade Waltz",
+   "tag": "strong"
+  },
+  {
+   "champion": "Sett",
+   "augment": "Jeweled Gauntlet",
+   "tag": "strong"
+  },
+  {
+   "champion": "Yasuo",
+   "augment": "Swift and Safe",
+   "tag": "strong"
+  },
+  {
+   "champion": "Syndra",
+   "augment": "Cruelty",
+   "tag": "strong"
+  },
+  {
+   "champion": "Udyr",
+   "augment": "Scopiest Weapons",
+   "tag": "strong"
+  },
+  {
+   "champion": "Diana",
+   "augment": "Critical Healing",
+   "tag": "strong"
+  },
+  {
+   "champion": "Zaahen",
+   "augment": "Blade Waltz",
+   "tag": "strong"
+  },
+  {
+   "champion": "Sett",
+   "augment": "Back to Basics",
+   "tag": "strong"
+  },
+  {
+   "champion": "Shaco",
+   "augment": "Back to Basics",
+   "tag": "strong"
+  },
+  {
+   "champion": "Shaco",
+   "augment": "Don't Blink",
+   "tag": "strong"
+  },
+  {
+   "champion": "Morgana",
+   "augment": "Infernal Conduit",
+   "tag": "strong"
+  },
+  {
+   "champion": "Janna",
+   "augment": "Skilled Sniper",
+   "tag": "strong"
+  },
+  {
+   "champion": "DrMundo",
+   "augment": "Heavy Hitter",
+   "tag": "strong"
+  },
+  {
+   "champion": "Senna",
+   "augment": "Draw Your Sword",
+   "tag": "strong"
+  },
+  {
+   "champion": "Karthus",
+   "augment": "Eureka",
+   "tag": "strong"
+  },
+  {
+   "champion": "MissFortune",
+   "augment": "Quest: Wooglet's Witchcap",
+   "tag": "strong"
+  },
+  {
+   "champion": "Kayle",
+   "augment": "Marksmage",
+   "tag": "strong"
+  },
+  {
+   "champion": "Teemo",
+   "augment": "Marksmage",
+   "tag": "strong"
+  },
+  {
+   "champion": "Twitch",
+   "augment": "Marksmage",
+   "tag": "strong"
+  },
+  {
+   "champion": "Zyra",
+   "augment": "Ethereal Weapon",
+   "tag": "strong"
+  }
+ ]
+}

@@ -1,0 +1,1163 @@
+{
+ "champions": {
+  "aatrox": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "ahri": {
+   "ap": 3.415,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "akali": {
+   "ap": 4.02,
+   "share": {
+    "ad": 0.347,
+    "ap": 0.653
+   }
+  },
+  "akshan": {
+   "ap": 0.6,
+   "share": {
+    "ad": 0.737,
+    "ap": 0.263
+   }
+  },
+  "alistar": {
+   "ap": 2.5,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "ambessa": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "amumu": {
+   "ap": 1.75,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "anivia": {
+   "ap": 2.312,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "annie": {
+   "ap": 2.845,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "aphelios": {
+   "ap": 0.5,
+   "share": {
+    "ad": 0.118,
+    "ap": 0.882
+   }
+  },
+  "ashe": {
+   "ap": 0.6,
+   "share": {
+    "ad": 0.526,
+    "ap": 0.474
+   }
+  },
+  "aurelionsol": {
+   "ap": 1.385,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "aurora": {
+   "ap": 1.85,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "azir": {
+   "ap": 2.938,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "bard": {
+   "ap": 2.0,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "belveth": {
+   "ap": 1.5,
+   "share": {
+    "ad": 0.474,
+    "ap": 0.526
+   }
+  },
+  "blitzcrank": {
+   "ap": 2.95,
+   "share": {
+    "ad": 0.311,
+    "ap": 0.689
+   }
+  },
+  "brand": {
+   "ap": 2.125,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "braum": {
+   "ap": 0.3,
+   "share": {
+    "ap": 0.706,
+    "hp": 0.294
+   }
+  },
+  "briar": {
+   "ap": 1.25,
+   "share": {
+    "ad": 0.563,
+    "ap": 0.237,
+    "hp": 0.199
+   }
+  },
+  "caitlyn": {
+   "ap": 0.8,
+   "share": {
+    "ad": 0.742,
+    "ap": 0.258
+   }
+  },
+  "camille": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "cassiopeia": {
+   "ap": 2.485,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "chogath": {
+   "ap": 2.85,
+   "share": {
+    "ap": 0.919,
+    "hp": 0.081
+   }
+  },
+  "corki": {
+   "ap": 1.0,
+   "share": {
+    "ad": 0.748,
+    "ap": 0.252
+   }
+  },
+  "darius": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "diana": {
+   "ap": 2.94,
+   "share": {
+    "ap": 0.808,
+    "hp": 0.192
+   }
+  },
+  "draven": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "drmundo": {
+   "ap": 0.0,
+   "share": {
+    "hp": 1.0
+   }
+  },
+  "ekko": {
+   "ap": 4.875,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "elise": {
+   "ap": 0.75,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "evelynn": {
+   "ap": 1.125,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "ezreal": {
+   "ap": 2.75,
+   "share": {
+    "ad": 0.466,
+    "ap": 0.534
+   }
+  },
+  "fiddlesticks": {
+   "ap": 2.2,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "fiora": {
+   "ap": 1.0,
+   "share": {
+    "ad": 0.492,
+    "ap": 0.508
+   }
+  },
+  "fizz": {
+   "ap": 2.875,
+   "share": {
+    "ad": 0.188,
+    "ap": 0.812
+   }
+  },
+  "galio": {
+   "ap": 3.05,
+   "share": {
+    "ap": 0.691,
+    "hp": 0.226,
+    "mr": 0.083
+   }
+  },
+  "gangplank": {
+   "ap": 1.1,
+   "share": {
+    "ad": 0.548,
+    "ap": 0.452
+   }
+  },
+  "garen": {
+   "ap": 0.0,
+   "share": {
+    "ad": 0.801,
+    "hp": 0.199
+   }
+  },
+  "gnar": {
+   "ap": 1.5,
+   "share": {
+    "ad": 0.372,
+    "ap": 0.523,
+    "hp": 0.105
+   }
+  },
+  "gragas": {
+   "ap": 2.5,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "graves": {
+   "ap": 0.6,
+   "share": {
+    "ad": 0.791,
+    "ap": 0.209
+   }
+  },
+  "gwen": {
+   "ap": 1.45,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "hecarim": {
+   "ap": 1.3,
+   "share": {
+    "ad": 0.458,
+    "ap": 0.542
+   }
+  },
+  "heimerdinger": {
+   "ap": 3.708,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "hwei": {
+   "ap": 2.675,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "illaoi": {
+   "ap": 1.56,
+   "share": {
+    "ad": 0.66,
+    "ap": 0.34
+   }
+  },
+  "irelia": {
+   "ap": 2.5,
+   "share": {
+    "ad": 0.282,
+    "ap": 0.718
+   }
+  },
+  "ivern": {
+   "ap": 2.3,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "janna": {
+   "ap": 2.45,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "jarvaniv": {
+   "ap": 0.8,
+   "share": {
+    "ad": 0.718,
+    "ap": 0.282
+   }
+  },
+  "jax": {
+   "ap": 2.1,
+   "share": {
+    "ad": 0.241,
+    "ap": 0.759
+   }
+  },
+  "jayce": {
+   "ap": 1.0,
+   "share": {
+    "ad": 0.61,
+    "ap": 0.39
+   }
+  },
+  "jhin": {
+   "ap": 1.6,
+   "share": {
+    "ad": 0.561,
+    "ap": 0.439
+   }
+  },
+  "jinx": {
+   "ap": 1.0,
+   "share": {
+    "ad": 0.536,
+    "ap": 0.464
+   }
+  },
+  "kaisa": {
+   "ap": 1.508,
+   "share": {
+    "ad": 0.618,
+    "ap": 0.382
+   }
+  },
+  "kalista": {
+   "ap": 1.15,
+   "share": {
+    "ad": 0.566,
+    "ap": 0.434
+   }
+  },
+  "karma": {
+   "ap": 2.6,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "karthus": {
+   "ap": 1.95,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "kassadin": {
+   "ap": 3.835,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "katarina": {
+   "ap": 3.075,
+   "share": {
+    "ad": 0.424,
+    "ap": 0.576
+   }
+  },
+  "kayle": {
+   "ap": 1.55,
+   "share": {
+    "ad": 0.359,
+    "ap": 0.641
+   }
+  },
+  "kayn": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "kennen": {
+   "ap": 3.638,
+   "share": {
+    "ad": 0.18,
+    "ap": 0.82
+   }
+  },
+  "khazix": {
+   "ap": 0.5,
+   "share": {
+    "ad": 0.797,
+    "ap": 0.203
+   }
+  },
+  "kindred": {
+   "ap": 0.2,
+   "share": {
+    "ad": 0.8,
+    "ap": 0.2
+   }
+  },
+  "kled": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0,
+    "hp": 0.0
+   }
+  },
+  "kogmaw": {
+   "ap": 1.775,
+   "share": {
+    "ad": 0.123,
+    "ap": 0.877
+   }
+  },
+  "ksante": {
+   "ap": 0.0,
+   "share": {
+    "armor": 0.166,
+    "hp": 0.724,
+    "mr": 0.11
+   }
+  },
+  "leblanc": {
+   "ap": 4.2,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "leesin": {
+   "ap": 0.8,
+   "share": {
+    "ad": 0.776,
+    "ap": 0.224
+   }
+  },
+  "leona": {
+   "ap": 1.5,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "lillia": {
+   "ap": 1.75,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "lissandra": {
+   "ap": 2.425,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "locke": {
+   "ap": 1.8,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "lucian": {
+   "ap": 2.55,
+   "share": {
+    "ad": 0.532,
+    "ap": 0.468
+   }
+  },
+  "lulu": {
+   "ap": 1.675,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "lux": {
+   "ap": 2.9,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "malphite": {
+   "ap": 2.15,
+   "share": {
+    "ap": 0.86,
+    "armor": 0.14
+   }
+  },
+  "malzahar": {
+   "ap": 1.75,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "maokai": {
+   "ap": 1.475,
+   "share": {
+    "ap": 0.855,
+    "hp": 0.145
+   }
+  },
+  "masteryi": {
+   "ap": 1.0,
+   "share": {
+    "ad": 0.53,
+    "ap": 0.47
+   }
+  },
+  "mel": {
+   "ap": 2.59,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "milio": {
+   "ap": 2.25,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "missfortune": {
+   "ap": 3.2,
+   "share": {
+    "ad": 0.607,
+    "ap": 0.393
+   }
+  },
+  "monkeyking": {
+   "ap": 1.0,
+   "share": {
+    "ad": 0.556,
+    "ap": 0.444
+   }
+  },
+  "mordekaiser": {
+   "ap": 1.85,
+   "share": {
+    "ad": 0.219,
+    "ap": 0.507,
+    "hp": 0.274
+   }
+  },
+  "morgana": {
+   "ap": 2.6,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "naafiri": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "nami": {
+   "ap": 2.3,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "nasus": {
+   "ap": 1.2,
+   "share": {
+    "ad": 0.357,
+    "ap": 0.643
+   }
+  },
+  "nautilus": {
+   "ap": 2.85,
+   "share": {
+    "ap": 0.826,
+    "hp": 0.174
+   }
+  },
+  "neeko": {
+   "ap": 2.7,
+   "share": {
+    "ad": 0.069,
+    "ap": 0.931
+   }
+  },
+  "nidalee": {
+   "ap": 1.95,
+   "share": {
+    "ad": 0.35,
+    "ap": 0.65
+   }
+  },
+  "nilah": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "nocturne": {
+   "ap": 1.0,
+   "share": {
+    "ad": 0.639,
+    "ap": 0.361
+   }
+  },
+  "nunu": {
+   "ap": 4.77,
+   "share": {
+    "ap": 0.732,
+    "hp": 0.268
+   }
+  },
+  "olaf": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "orianna": {
+   "ap": 3.365,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "ornn": {
+   "ap": 0.2,
+   "share": {
+    "ad": 0.579,
+    "ap": 0.158,
+    "armor": 0.158,
+    "mr": 0.105
+   }
+  },
+  "pantheon": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0,
+    "ap": 0.0,
+    "hp": 0.0
+   }
+  },
+  "poppy": {
+   "ap": 0.7,
+   "share": {
+    "ad": 0.75,
+    "ap": 0.25
+   }
+  },
+  "pyke": {
+   "ap": 0.0,
+   "share": {
+    "ad": 0.972,
+    "lethality": 0.028
+   }
+  },
+  "qiyana": {
+   "ap": 0.75,
+   "share": {
+    "ad": 0.688,
+    "ap": 0.312
+   }
+  },
+  "quinn": {
+   "ap": 0.5,
+   "share": {
+    "ad": 0.703,
+    "ap": 0.297
+   }
+  },
+  "rakan": {
+   "ap": 2.3,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "rammus": {
+   "ap": 1.3,
+   "share": {
+    "ap": 0.94,
+    "armor": 0.036,
+    "mr": 0.024
+   }
+  },
+  "reksai": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "rell": {
+   "ap": 1.75,
+   "share": {
+    "ap": 0.747,
+    "armor": 0.011,
+    "hp": 0.235,
+    "mr": 0.007
+   }
+  },
+  "renata": {
+   "ap": 1.85,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "renekton": {
+   "ap": 0.05,
+   "share": {
+    "ad": 0.983,
+    "ap": 0.017
+   }
+  },
+  "rengar": {
+   "ap": 0.8,
+   "share": {
+    "ad": 0.696,
+    "ap": 0.304
+   }
+  },
+  "riven": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "rumble": {
+   "ap": 2.09,
+   "share": {
+    "ap": 0.913,
+    "hp": 0.087
+   }
+  },
+  "ryze": {
+   "ap": 2.5,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "samira": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "sejuani": {
+   "ap": 2.95,
+   "share": {
+    "ap": 0.831,
+    "hp": 0.169
+   }
+  },
+  "senna": {
+   "ap": 0.6,
+   "share": {
+    "ad": 0.717,
+    "ap": 0.283
+   }
+  },
+  "seraphine": {
+   "ap": 1.6,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "sett": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "shaco": {
+   "ap": 1.165,
+   "share": {
+    "ad": 0.532,
+    "ap": 0.468
+   }
+  },
+  "shen": {
+   "ap": 0.0,
+   "share": {
+    "ap": 0.001,
+    "hp": 0.999
+   }
+  },
+  "shyvana": {
+   "ap": 4.25,
+   "share": {
+    "ad": 0.346,
+    "ap": 0.573,
+    "hp": 0.081
+   }
+  },
+  "singed": {
+   "ap": 0.975,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "sion": {
+   "ap": 1.35,
+   "share": {
+    "ad": 0.393,
+    "ap": 0.443,
+    "hp": 0.164
+   }
+  },
+  "sivir": {
+   "ap": 1.2,
+   "share": {
+    "ad": 0.514,
+    "ap": 0.486
+   }
+  },
+  "skarner": {
+   "ap": 1.3,
+   "share": {
+    "ad": 0.465,
+    "ap": 0.302,
+    "hp": 0.233
+   }
+  },
+  "smolder": {
+   "ap": 1.675,
+   "share": {
+    "ad": 0.669,
+    "ap": 0.331
+   }
+  },
+  "sona": {
+   "ap": 1.5,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "soraka": {
+   "ap": 1.8,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "swain": {
+   "ap": 2.2,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "sylas": {
+   "ap": 4.0,
+   "share": {
+    "ad": 0.169,
+    "ap": 0.782,
+    "hp": 0.049
+   }
+  },
+  "syndra": {
+   "ap": 2.35,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "tahmkench": {
+   "ap": 3.0,
+   "share": {
+    "ap": 0.938,
+    "hp": 0.062
+   }
+  },
+  "taliyah": {
+   "ap": 2.4,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "talon": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "taric": {
+   "ap": 0.65,
+   "share": {
+    "ap": 0.413,
+    "armor": 0.206,
+    "hp": 0.381
+   }
+  },
+  "teemo": {
+   "ap": 1.4,
+   "share": {
+    "ad": 0.045,
+    "ap": 0.955
+   }
+  },
+  "thresh": {
+   "ap": 2.0,
+   "share": {
+    "ad": 0.077,
+    "ap": 0.923
+   }
+  },
+  "tristana": {
+   "ap": 2.0,
+   "share": {
+    "ad": 0.496,
+    "ap": 0.504
+   }
+  },
+  "trundle": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0,
+    "ap": 0.0
+   }
+  },
+  "tryndamere": {
+   "ap": 1.1,
+   "share": {
+    "ad": 0.377,
+    "ap": 0.623
+   }
+  },
+  "twistedfate": {
+   "ap": 1.75,
+   "share": {
+    "ad": 0.344,
+    "ap": 0.532,
+    "crit": 0.124
+   }
+  },
+  "twitch": {
+   "ap": 4.35,
+   "share": {
+    "ad": 0.243,
+    "ap": 0.757
+   }
+  },
+  "udyr": {
+   "ap": 0.83,
+   "share": {
+    "ad": 0.328,
+    "ap": 0.454,
+    "hp": 0.218
+   }
+  },
+  "urgot": {
+   "ap": 0.0,
+   "share": {
+    "ad": 0.821,
+    "hp": 0.179
+   }
+  },
+  "varus": {
+   "ap": 0.8,
+   "share": {
+    "ad": 0.478,
+    "ap": 0.522
+   }
+  },
+  "vayne": {
+   "ap": 0.5,
+   "share": {
+    "ad": 0.7,
+    "ap": 0.3
+   }
+  },
+  "veigar": {
+   "ap": 2.175,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "velkoz": {
+   "ap": 3.175,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "vex": {
+   "ap": 2.95,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "vi": {
+   "ap": 1.0,
+   "share": {
+    "ad": 0.589,
+    "ap": 0.411
+   }
+  },
+  "viego": {
+   "ap": 1.15,
+   "share": {
+    "ad": 0.465,
+    "ap": 0.535
+   }
+  },
+  "viktor": {
+   "ap": 3.375,
+   "share": {
+    "ad": 0.283,
+    "ap": 0.717
+   }
+  },
+  "vladimir": {
+   "ap": 2.45,
+   "share": {
+    "ap": 0.658,
+    "hp": 0.342
+   }
+  },
+  "volibear": {
+   "ap": 2.435,
+   "share": {
+    "ad": 0.555,
+    "ap": 0.396,
+    "hp": 0.049
+   }
+  },
+  "warwick": {
+   "ap": 1.1,
+   "share": {
+    "ad": 0.57,
+    "ap": 0.43
+   }
+  },
+  "xayah": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "xerath": {
+   "ap": 2.9,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "xinzhao": {
+   "ap": 3.25,
+   "share": {
+    "ad": 0.483,
+    "ap": 0.517
+   }
+  },
+  "yasuo": {
+   "ap": 0.75,
+   "share": {
+    "ad": 0.64,
+    "ap": 0.36
+   }
+  },
+  "yone": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "yorick": {
+   "ap": 0.0,
+   "share": {
+    "ad": 0.999,
+    "ap": 0.001
+   }
+  },
+  "yunara": {
+   "ap": 1.2,
+   "share": {
+    "ad": 0.48,
+    "ap": 0.52
+   }
+  },
+  "yuumi": {
+   "ap": 0.95,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "zaahen": {
+   "ap": 0.0,
+   "share": {
+    "ad": 0.872,
+    "hp": 0.128
+   }
+  },
+  "zac": {
+   "ap": 2.2,
+   "share": {
+    "ap": 0.88,
+    "hp": 0.12
+   }
+  },
+  "zed": {
+   "ap": 0.0,
+   "share": {
+    "ad": 1.0
+   }
+  },
+  "zeri": {
+   "ap": 1.25,
+   "share": {
+    "ad": 0.462,
+    "ap": 0.538
+   }
+  },
+  "ziggs": {
+   "ap": 2.55,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "zilean": {
+   "ap": 0.9,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "zoe": {
+   "ap": 2.24,
+   "share": {
+    "ap": 1.0
+   }
+  },
+  "zyra": {
+   "ap": 4.16,
+   "share": {
+    "ap": 1.0
+   }
+  }
+ },
+ "note": "ap = per-cast AP ratio summed over Q/W/E/passive, ultimate x0.5; share = scaling share by Stat Anvil stat at typical late-game stats",
+ "patch": "16.24",
+ "source": "DeepARAM simulator/data/champions.json (MIT), parsed from Riot game data"
+}

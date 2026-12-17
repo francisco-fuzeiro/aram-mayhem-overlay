@@ -38,9 +38,9 @@ def test_blocks_need_the_data_and_come_first():
     assert table.evaluate("Overflow", energy)[:2] == (BLOCK, "needs mana")
     assert table.evaluate("Overflow", ctx(champion_id="ryze", resource="mana"))[0] == 0
     no_mark = ctx(spells=frozenset({"flash", "heal"}))
-    assert table.evaluate("Snowball Upgrade", no_mark)[0] == BLOCK
+    assert table.evaluate("Biggest Snowball Ever", no_mark)[0] == BLOCK
     assert table.evaluate("Flashy", no_mark)[0] == 0
-    assert table.evaluate("Snowball Upgrade", ctx(spells=frozenset({"mark", "flash"})))[0] == 0
+    assert table.evaluate("Biggest Snowball Ever", ctx(spells=frozenset({"mark", "flash"})))[0] == 0
 
 
 def test_data_rules_apply_now():
@@ -52,11 +52,8 @@ def test_data_rules_apply_now():
     assert table.evaluate("Courage of the Colossus", ctx(hard_cc=2))[0] == 1
     assert table.evaluate("Courage of the Colossus", ctx(hard_cc=0))[0] == -1
     assert table.evaluate("Courage of the Colossus", ctx(hard_cc=1))[0] == 0
-    assert table.evaluate("Frost Wraith", ctx(chosen=frozenset({"cruelty"})))[0] == 1
-    # Lightning Strikes: +1 with two attack-speed augments, -1 otherwise.
-    two = ctx(chosen=frozenset({"deft", "tapdancer"}))
-    assert table.evaluate("Lightning Strikes", two)[0] == 1
-    assert table.evaluate("Lightning Strikes", ctx())[0] == -1
+    # 15/12 (R14): Arena-only augments (Frost Wraith...) are gone from the table.
+    assert table.evaluate("Frost Wraith", ctx(chosen=frozenset({"cruelty"})))[0] == 0
 
 
 def test_curated_lists_need_confirming_history():
@@ -122,7 +119,7 @@ def test_kit_only_rules_are_priors_skipped_with_champion_games():
     table = load_table()
     rules = {r["id"]: r for r in json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))["rules"]}
     assert SynergyTable.is_prior(rules["S41"]) and not SynergyTable.is_prior(rules["K1"])
-    assert not SynergyTable.is_prior(rules["S21"])           # depends on chosen augments
+    assert not SynergyTable.is_prior(rules["M5"])           # depends on chosen augments
     garen = ctx(champion_id="garen")
     assert table.evaluate("Spin To Win", garen, (20, 30), 0.5)[0] == 1
     assert table.evaluate("Spin To Win", garen, (20, 30), 0.5, champion_level=True)[0] == 0
@@ -135,3 +132,101 @@ def test_corrections_from_aramhex_are_applied():
     assert "Goredrink" not in rules["S23"]["augments"]
     assert rules["S43"]["confidence"] == "por_confirmar"
     assert "gwen" not in table.lists["SPIN"]
+
+
+def test_synergy_arrow_survives_when_the_tier_cannot_move(monkeypatch):
+    """Owner 03/12: an OP augment with a kit synergy still shows the up arrow."""
+    from backend.api import server
+    monkeypatch.setattr(server.tier_service, "enabled", lambda: True)
+    monkeypatch.setattr(server.tier_service.provider, "augment_tier",
+                        lambda c, a: {"tier": "OP", "rank": 2, "level": "champion"})
+    out = server._augment_tier_payload("sett", ["1"], adjust=lambda a: (1, "your damage comes from Q"))
+    t = out["augment_tiers"]["1"]
+    assert t["adjust"] == 0 and t["adjust_reason"] is None
+    assert t["signal"] == 1 and t["signal_reason"] == "your damage comes from Q"
+    out = server._augment_tier_payload("sett", ["1"], adjust=lambda a: (0, None))
+    assert out["augment_tiers"]["1"]["signal"] == 0
+
+
+def test_packages_raise_augments_of_the_chosen_package():
+    """Owner 15/12 (P1): a chosen augment raises the other members of its
+    package by one step. Packages come from the augment mechanics, not from
+    any third-party pair list."""
+    table = load_table()
+    data = json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))
+    packages = data["packages"]
+    assert {p["id"] for p in packages} >= {"PK_TANK_HP", "PK_ON_HIT", "PK_CRIT", "PK_HASTE",
+                                           "PK_MANA", "PK_HEAL_SHIELD", "PK_BURN"}
+    for pack in packages:
+        assert len(pack["augments"]) >= 2 and pack["reason"] and pack["confidence"] == "certo"
+    tank = ctx(chosen=frozenset({"goliath"}))
+    step, _reason, rule_id = table.evaluate("Heavy Hitter", tank)
+    assert step == 1 and rule_id == "PK_TANK_HP"
+    assert table.evaluate("Heavy Hitter", ctx())[0] == 0
+    assert table.evaluate("Eureka", ctx(chosen=frozenset({"recursion"})))[2] == "PK_HASTE"
+    assert table.evaluate("Jeweled Gauntlet", ctx(chosen=frozenset({"vulnerability"})))[0] == 1
+    # A package never lifts a blocked augment (Overflow without mana).
+    mana_pick = ctx(chosen=frozenset({"mindtomatter"}), resource="energy")
+    assert table.evaluate("Overflow", mana_pick)[0] == BLOCK
+    # Packages are situational (chosen augments), so they also apply at champion level.
+    assert table.evaluate("Heavy Hitter", tank, champion_level=True)[0] == 1
+
+
+def test_packages_can_be_switched_off():
+    data = json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))
+    data["settings"] = {**data["settings"], "packages_enabled": False}
+    table = SynergyTable(data)
+    assert table.evaluate("Heavy Hitter", ctx(chosen=frozenset({"goliath"})))[0] == 0
+
+
+def test_package_members_are_mayhem_augments():
+    """Owner 15/12: package members must exist in the Mayhem catalog (Arena
+    names such as Slow Cooker or Holy Fire never fire), and the new packages
+    from the 12 categories (ally support, AP, AD, mana, immobilize trigger)
+    are present."""
+    from backend.engine.augment_synergies import _norm
+    catalog_file = SYNERGY_FILE.parent / "mayhem_catalog_wiki.json"
+    catalog = {_norm(a["name"]) for a in json.loads(catalog_file.read_text(encoding="utf-8"))["augments"]}
+    data = json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))
+    ids = {p["id"] for p in data["packages"]}
+    assert ids >= {"PK_AP_SCALING", "PK_AD", "PK_CC_TRIGGER", "PK_MANA", "PK_HEAL_SHIELD", "PK_BURN"}
+    for pack in data["packages"]:
+        missing = [a for a in pack["augments"] if _norm(a) not in catalog]
+        assert not missing, (pack["id"], missing)
+    table = load_table()
+    assert table.evaluate("Cruelty", ctx(chosen=frozenset({"souleater"})))[2] == "PK_CC_TRIGGER"
+    assert table.evaluate("Goliath", ctx(chosen=frozenset({"queststeelyourheart"})))[0] == 1
+
+
+def test_site_matrix_rules_15_12():
+    """Owner 15/12 (site matrix R5-R9, R13, packages): mechanic-confirmed pairs."""
+    table = load_table()
+    def chosen(*names):
+        return ctx(chosen=frozenset(n.lower().replace(" ", "").replace("'", "").replace(":", "") for n in names))
+    assert table.evaluate("Jeweled Bracelet", chosen("Jeweled Gauntlet"))[0] == 1
+    assert table.evaluate("Don't Blink", chosen("Ice Cold"))[0] == 1
+    assert table.evaluate("Goliath", chosen("Glass Cannon"))[0] == BLOCK
+    assert table.evaluate("Glass Cannon", chosen("Tank Engine"))[0] == BLOCK
+    assert table.evaluate("Overflow", ctx(resource="mana", chosen=frozenset({"ominouspact"})))[0] == -1
+    assert table.evaluate("Final Form", chosen("Back To Basics"))[0] == BLOCK
+    assert table.evaluate("Back To Basics", chosen("Fey Magic"))[0] == BLOCK
+    assert table.evaluate("Mystic Punch", chosen("Ethereal Weapon"))[0] == 1
+    assert table.evaluate("Phenomenal Evil", chosen("Shrink Engine"))[0] == 1
+    assert table.evaluate("First-Aid Kit", chosen("Protein Shake"))[0] == 1
+    assert table.evaluate("Zealot", chosen("Master of Duality"))[0] == 1
+
+
+def test_no_arena_names_left():
+    """R14: every augment named in the table exists in the Mayhem catalogue."""
+    catalog = json.loads((SYNERGY_FILE.parent / "mayhem_catalog_wiki.json").read_text(encoding="utf-8"))
+    def n(x):
+        return "".join(c for c in x.lower() if c.isalnum())
+    names = {n(a["name"]) for a in catalog["augments"]}
+    names |= {n(a["name"].replace("Quest: ", "")) for a in catalog["augments"]}
+    data = json.loads(SYNERGY_FILE.read_text(encoding="utf-8"))
+    used = [a for r in data["rules"] for a in r["augments"] + (r.get("when") or {}).get("chosen_any", [])]
+    used += [a for p in data["packages"] for a in p["augments"]]
+    packs = {"@" + p["id"] for p in data["packages"]}
+    assert [a for a in used if a.startswith("@") and a not in packs] == []
+    used = [a for a in used if not a.startswith("@")]
+    assert [a for a in used if n(a) not in names] == []

@@ -92,7 +92,7 @@ def test_catalogue_is_patch_pinned_and_fail_closed():
     with pytest.raises(AnvilCatalogError):
         validate_catalog(cat, expected_patch="16.24")
     with pytest.raises(AnvilCatalogError):
-        load_catalog(ROOT, "16.24")
+        load_catalog(ROOT, "16.25")
     no_prismatic = copy.deepcopy(cat)
     no_prismatic["entries"] = [e for e in cat["entries"] if e["tier"] != "prismatic"]
     with pytest.raises(AnvilCatalogError):
@@ -146,6 +146,6 @@ def test_static_data_loads_shards_only_for_matching_patch(monkeypatch):
     assert all(a.tier == AugmentTier.STAT_ANVIL for a in shards.values())
     gold_as = shards["ARAM_GoldStatAnvil_AS"]
     assert gold_as.name == "Attack Speed Shard" and gold_as.contribution.attack_speed > 0
-    empty, status = loader._load_stat_anvils("16.24.1")
+    empty, status = loader._load_stat_anvils("16.25.1")  # no catalogue yet
     assert empty == {} and status["status"] == "skipped"
     assert status["reason"] == "catalog_patch_mismatch"

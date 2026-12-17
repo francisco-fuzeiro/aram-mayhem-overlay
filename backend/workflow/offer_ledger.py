@@ -51,6 +51,8 @@ class Offer:
     # with no known pick. Still open for Alt+N/post-game; never the target
     # of later titles or cursor picks unless its own titles show again.
     superseded: bool = False
+    # Field 13/12: opened by cards seen while every offer was closed.
+    extra: bool = False
 
 
 class OfferLedger:
@@ -114,6 +116,33 @@ class OfferLedger:
             ))
         return self.offers[-1] if self.offers else None
 
+    def open_extra(self, level: int) -> Offer | None:
+        """Field 13/12: cards on screen with every offer already closed.
+
+        Mayhem can show an offer before (or beyond) the level schedule. With
+        no open offer its verified titles had nowhere to go and the overlay
+        showed nothing. The extra offer takes the next scheduled slot.
+        """
+        if type(level) is not int or level < 0 or not self.offers:
+            return None
+        if any(o.state in ("due", "visible", "awaiting_confirm") for o in self.offers):
+            return None
+        offer = Offer(offer_id=len(self.offers) + 1, level=level, epoch=self._next_epoch(),
+                      extra=True)
+        self.offers.append(offer)
+        return offer
+
+    def _drop_replayed_extra(self, offer: Offer, named: set[str]) -> None:
+        """Field 14/12: a cursor pick fired while the cards were still up
+        (picked 23:25:15, same cards read 23:25:20). Cards sharing two titles
+        with the offer just closed are that offer, not a new one."""
+        if not offer.extra or self._named(offer) or len(self.offers) < 2:
+            return
+        previous = self.offers[-2]
+        if len(self._named(previous) & named) >= min(2, len(named)):
+            self.offers.pop()
+            raise LedgerError("offer_closed")
+
     def on_verified_titles(self, slots: dict[str, str | None], epoch: int) -> None:
         if not self.offers:
             raise LedgerError("unknown_offer")
@@ -130,6 +159,8 @@ class OfferLedger:
             raise LedgerError("not_in_offer")
         if len(nonnull) != len(set(nonnull)):
             raise LedgerError("identity_conflict")
+        if offer is self.offers[-1]:
+            self._drop_replayed_extra(offer, set(nonnull))
         offer = self._title_target(set(nonnull), offer)
         # A complete fresh OCR observation may move an identity to a new
         # position while removing it from the old one. Only the post-update

@@ -145,3 +145,65 @@ def test_match_list_stops_when_client_ignores_indices():
 def test_match_list_respects_max_games():
     s = _PagedSession(total=500)
     assert len(history_import._list_matches(s, 50, pause=0)) == 50
+
+
+def test_only_queue_2400_counts_as_mayhem():
+    assert history_import.is_mayhem({"queueId": 2400})
+    assert not history_import.is_mayhem({"queueId": 2450, "gameMode": "MAYHEM"})
+    assert not history_import.is_mayhem({"queueId": 450, "gameMode": "ARAM"})
+    assert history_import.is_mayhem({"gameMode": "MAYHEM"})  # queue id missing
+    assert not history_import.is_mayhem({})
+
+
+def _by_id_session(detail):
+    class Session:
+        base_url = "https://127.0.0.1:1"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def get(self, url, timeout):
+            endpoint = url.split(self.base_url, 1)[-1]
+            data = {"/lol-summoner/v1/current-summoner": {"puuid": "me"},
+                    "/lol-match-history/v1/games/555": detail}
+            response = Mock()
+            response.status_code = 200 if data.get(endpoint) else 404
+            response.json.return_value = data.get(endpoint)
+            return response
+    return Session
+
+
+DETAIL_555 = {
+    "queueId": 2400, "gameDuration": 900,
+    "participantIdentities": [{"participantId": 1, "player": {"puuid": "me"}}],
+    "participants": [{"participantId": 1, "championId": 222, "stats": {
+        "win": True, "playerAugment1": 11, "playerAugment2": 22}}],
+}
+
+
+def test_import_game_by_id_skips_the_cached_list(monkeypatch):
+    monkeypatch.setattr(history_import, "get_lcu_session", _by_id_session(DETAIL_555))
+    monkeypatch.setattr(history_import, "get_champion_id_map", lambda _: {"222": "jinx"})
+    monkeypatch.setattr(history_import, "game_exists", lambda _: False)
+    monkeypatch.setattr(history_import, "participants_exist", lambda _: False)
+    written, stored = [], []
+    monkeypatch.setattr(history_import, "record_game", lambda **kw: written.append(kw))
+    monkeypatch.setattr(history_import, "record_participants",
+                        lambda gid, dur, rows: stored.append(gid) or len(rows))
+    assert history_import.import_game_by_id("lcu:555", "Jinx") == ["11", "22"]
+    assert written[0]["champion_id"] == "jinx" and stored == ["555"]
+    assert history_import.import_game_by_id("555", "garen") is None  # other champion
+    assert history_import.import_game_by_id("lcu:999", None) is None  # not published yet
+    assert history_import.import_game_by_id("lcu:abc", None) is None
+
+
+def test_import_game_by_id_ignores_mayhem_classic(monkeypatch):
+    detail = dict(DETAIL_555, queueId=2450, gameMode="MAYHEM")
+    monkeypatch.setattr(history_import, "get_lcu_session", _by_id_session(detail))
+    monkeypatch.setattr(history_import, "get_champion_id_map", lambda _: {"222": "jinx"})
+    monkeypatch.setattr(history_import, "record_game",
+                        lambda **kw: (_ for _ in ()).throw(AssertionError("stored")))
+    assert history_import.import_game_by_id("555", None) is None

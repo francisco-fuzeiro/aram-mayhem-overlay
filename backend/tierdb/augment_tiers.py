@@ -21,6 +21,8 @@ level and confidence.
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -29,8 +31,12 @@ TIER_ORDER = ("OP", "S", "A", "B", "C", "D", "E")
 LEVELS = ("champion", "role", "global", "curated", "borrowed")
 # "borrowed": no game of this augment on this champion; the score only comes
 # from the class/global/curated levels. Owner decision 24/11 (OP.GG check):
-# such augments rank after every augment with champion games, tier E.
-LEVEL_CAP = {"champion": "OP", "role": "S", "global": "S", "curated": "A", "borrowed": "E"}
+# such augments rank after every augment with champion games. Owner 14/12
+# ("ability augments are among the best on OP.GG but we show E"): their tier
+# comes from the class/global effect placed in the champion's list, at most C
+# (owner 14/12, second pass: 0 games in 15M matches and never in the OP.GG
+# top 3 of the 50 most played champions; a kit affinity may still add one).
+LEVEL_CAP = {"champion": "OP", "role": "S", "global": "S", "curated": "A", "borrowed": "C"}
 LEVEL_CONFIDENCE = {"champion": "high", "role": "medium", "global": "low", "borrowed": "low",
                     "curated": "heuristic"}
 
@@ -54,8 +60,41 @@ class AugmentTierConfig:
     # its games within the rarity) and only slightly negative (>= -floor pp)
     # ranks as neutral instead of sinking. Out-of-sample cost 16.22->16.23:
     # Spearman 0.915 -> 0.914, top-10 ΔWR unchanged. Thresholds decided 24/11 (adjustable after the test).
-    popular_floor_pp: float = 1.0
+    # Owner 14/12 (Miss Fortune + Vulnerability at -1.2 pp, 3rd most picked):
+    # floor widened to 2 pp; holdout 16.23 -> 16.24 top-10 ΔWR +4.88 pp both ways.
+    popular_floor_pp: float = 2.0
     popular_top_share: float = 0.2
+    # Owner 14/12 (option 1, judged on the owner's gold set): how often the
+    # augment is picked on the champion counts. Effect += pp * ln(games /
+    # champion median), the log clipped to +-3; augments picked less than the
+    # median use rare_penalty_pp. Gold good>=A 116 -> 153 of 169, bad<=C 1 -> 5
+    # of 10; holdout 16.23 -> 16.24 top-10 dWR +4.88 -> +4.05 pp.
+    # Owner 15/12: weight 2 (gold 164 -> 166/179, OP.GG top-8 overlap
+    # 10 -> 15/30, holdout tau 0.609 -> 0.576).
+    popularity_pp: float = 2.0
+    rare_penalty_pp: float = 3.0
+    # Owner 30/11 (change 6): quests count as "held at game end" only when the
+    # match lasted until they paid off, so their measured effect is mostly the
+    # match going well (AramHex itself drops one quest for this bias). DOOM
+    # and Hand of Baron rank no higher than the first A position (top 15 %
+    # of the list is OP/S) until the per-round test of 16.24.
+    # Owner 15/12 (DeepARAM D2): simulated performance prior per champion x
+    # augment (data/augments/sim_prior.json, scripts/build_sim_prior.py).
+    # Effect += sim_pp_per_z * z, clipped to +-sim_cap_pp; only augments with
+    # games on the champion. Measured: owner gold 158 -> 158, arammayhem tags
+    # 115 -> 116; holdout 16.23 -> 16.24 tau 0.619 -> 0.621, top-5 lead
+    # 4.66 -> 4.48 pp. 0 switches it off.
+    sim_pp_per_z: float = 0.25
+    sim_cap_pp: float = 2.0
+    capped_augments: tuple[str, ...] = ("3173", "1389")  # DOOM, Hand of Baron
+    capped_top_share: float = 0.15
+    # Owner 15/12 (Lux test, card "Sim, aplica o travão"): an augment whose
+    # measured effect on the champion (blended ΔWR, before the popularity
+    # terms) is <= -brake_pp never ranks above B (first position after the
+    # top 30 %), however popular; the overlay keeps it at B or below too.
+    # 0 switches it off.
+    brake_pp: float = 3.0
+    brake_top_share: float = 0.30
 
 
 @dataclass(frozen=True)
@@ -79,6 +118,8 @@ class AugmentTierRow:
     # only: the situational score (owner 24/11) adds context to it; the
     # overlay never shows it.
     effect_pp: float | None = None
+    # Owner 15/12 (Lux test): measured effect <= -brake_pp; never above B.
+    brake: bool = False
 
 
 def combine_components(z: dict, weights: dict):
@@ -139,7 +180,7 @@ def _popular_floor(champion, augment_ids, effect, pairs, rarity, config) -> dict
     out = {a: float(effect[(champion, a)]) for a in augment_ids}
     floor = config.popular_floor_pp / 25.0
     if floor <= 0 or config.popular_top_share <= 0:
-        return out
+        return _popularity(champion, augment_ids, out, pairs, config)
     by_rarity: dict[str, list[str]] = {}
     for a in augment_ids:
         if (champion, a) in pairs:
@@ -149,6 +190,44 @@ def _popular_floor(champion, augment_ids, effect, pairs, rarity, config) -> dict
         for a in augs[:max(1, round(config.popular_top_share * len(augs)))]:
             if -floor <= out[a] < 0:
                 out[a] = 0.0
+    return _popularity(champion, augment_ids, out, pairs, config)
+
+
+SIM_PRIOR_FILE = Path(__file__).resolve().parents[2] / "data" / "augments" / "sim_prior.json"
+
+
+def _sim_prior() -> dict:
+    try:
+        return json.loads(SIM_PRIOR_FILE.read_text(encoding="utf-8")).get("champions") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _apply_sim_prior(champion, out: dict, config, prior: dict | None = None) -> dict:
+    """Owner 15/12 (DeepARAM D2): simulated performance term on the list effect."""
+    if config.sim_pp_per_z <= 0:
+        return out
+    z = (prior if prior is not None else _sim_prior()).get(champion) or {}
+    cap = config.sim_cap_pp / 25.0
+    for a in out:
+        if a in z:
+            out[a] += max(-cap, min(cap, config.sim_pp_per_z * float(z[a]) / 25.0))
+    return out
+
+
+def _popularity(champion, augment_ids, out, pairs, config) -> dict:
+    """Owner 14/12: pick-rate term on the list effect (see AugmentTierConfig)."""
+    if config.popularity_pp <= 0 and config.rare_penalty_pp <= 0:
+        return out
+    games = [pairs[(champion, a)][1] for a in augment_ids if (champion, a) in pairs]
+    if not games:
+        return out
+    med = max(float(np.median(games)), 1.0)
+    for a in augment_ids:
+        if (champion, a) in pairs:
+            lift = float(np.log(max(pairs[(champion, a)][1], 1) / med))
+            weight = config.rare_penalty_pp if lift < 0 else config.popularity_pp
+            out[a] += weight / 25.0 * max(-3.0, min(3.0, lift))
     return out
 
 
@@ -159,13 +238,18 @@ def build_augment_tiers(
     roles: dict[str, str],
     heuristic: dict[tuple[str, str], float | None],
     config: AugmentTierConfig = AugmentTierConfig(),
+    style_p0: dict[tuple[str, str], float] | None = None,
 ) -> tuple[list[AugmentTierRow], dict[str, dict[str, float]]]:
     """Return (rows, thresholds per rarity).
 
     ``champions``: champion -> (wins, games); ``pairs``: (champion, augment)
     -> (wins, games); ``rarity``: catalog of the patch (every augment listed
     appears for every champion); ``heuristic``: optional curated 0-10 score.
+    ``style_p0``: owner 17/12, baseline of a style augment on a champion
+    played with both AD and AP items (backend/tierdb/style_baseline.py);
+    replaces the champion-level baseline of that pair only.
     """
+    style_p0 = style_p0 or {}
     rng = np.random.default_rng(config.seed)
     D = config.draws
     k1, k2, k3 = config.k_levels
@@ -197,7 +281,7 @@ def build_augment_tiers(
     champ = {}
     for key in sorted(p0):
         w, g = pairs[key]
-        champ[key] = (g, *_delta(w, g, p0[key], config.k_win, rng, D))
+        champ[key] = (g, *_delta(w, g, style_p0.get(key, p0[key]), config.k_win, rng, D))
 
     # Reference distributions per (level, rarity) of posterior medians.
     def refs(stats, aug_of):
@@ -303,6 +387,7 @@ def build_augment_tiers(
                         tier=None, level="none", confidence="none", n_eff=0.0,
                     ))
     # One ranking per champion across every rarity (owner decision 24/11).
+    sim_prior = _sim_prior() if config.sim_pp_per_z > 0 else {}
     from dataclasses import replace as _replace
     by_champ: dict[str, list[int]] = {}
     for idx, row in enumerate(rows):
@@ -311,11 +396,45 @@ def build_augment_tiers(
     for c, idxs in by_champ.items():
         ranked = _popular_floor(c, [rows[i_].augment_id for i_ in idxs], effect, pairs,
                                 rarity, config)
+        measured = {rows[i_].augment_id for i_ in idxs if rows[i_].level != "borrowed"}
+        sim_part = _apply_sim_prior(c, {a: 0.0 for a in measured}, config, sim_prior)
+        for a, extra in sim_part.items():
+            ranked[a] += extra
         idxs.sort(key=lambda i_: (rows[i_].level == "borrowed",
                                   -ranked[rows[i_].augment_id], rows[i_].augment_id))
+        capped = set(config.capped_augments)
+        if capped:
+            # Same rounding as the overlay's rank bands (runtime.rank_tier).
+            with_games = sum(rows[i_].level != "borrowed" for i_ in idxs)
+            first_a = max(1, round(config.capped_top_share * with_games)) + 1
+            head = [i_ for i_ in idxs[:first_a - 1] if rows[i_].augment_id in capped
+                    and rows[i_].level != "borrowed"]
+            if head and len(idxs) >= first_a:
+                rest = [i_ for i_ in idxs if i_ not in head]
+                ceiling = ranked[rows[rest[first_a - 2]].augment_id] if first_a >= 2 else None
+                idxs = rest[:first_a - 1] + head + rest[first_a - 1:]
+                for i_ in head:  # the situational score must not lift it back
+                    if ceiling is not None:
+                        ranked[rows[i_].augment_id] = min(ranked[rows[i_].augment_id], ceiling)
+        braked: set[str] = set()
+        if config.brake_pp > 0:
+            limit = -config.brake_pp / 25.0
+            braked = {rows[i_].augment_id for i_ in idxs if rows[i_].level != "borrowed"
+                      and float(effect[(c, rows[i_].augment_id)]) <= limit}
+            with_games = sum(rows[i_].level != "borrowed" for i_ in idxs)
+            first_b = max(1, round(config.brake_top_share * with_games)) + 1
+            head = [i_ for i_ in idxs[:first_b - 1] if rows[i_].augment_id in braked]
+            if head and with_games - len(head) >= first_b - 1:  # stay above the borrowed tail
+                rest = [i_ for i_ in idxs if i_ not in head]
+                ceiling = ranked[rows[rest[first_b - 2]].augment_id] if first_b >= 2 else None
+                idxs = rest[:first_b - 1] + head + rest[first_b - 1:]
+                for i_ in head:
+                    if ceiling is not None:
+                        ranked[rows[i_].augment_id] = min(ranked[rows[i_].augment_id], ceiling)
         for pos, idx in enumerate(idxs, start=1):
             # effect_pp is the ranking effect, so the in-match situational
             # score places augments on the same scale as the list.
             rows[idx] = _replace(rows[idx], rank_all=pos, effect_pp=round(
-                25.0 * float(ranked[rows[idx].augment_id]), 3))
+                25.0 * float(ranked[rows[idx].augment_id]), 3),
+                brake=rows[idx].augment_id in braked)
     return rows, thresholds

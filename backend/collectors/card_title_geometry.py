@@ -110,6 +110,10 @@ def card_count_from_fractions(teal: dict[float, float]) -> int | None:
 
 FOUR_SLOTS = ("c1", "c2", "c3", "c4")
 _FOUR_OFFSETS = (-1.5, -0.5, 0.5, 1.5)
+# Field 14/12 ("the left card of four stays unread"): the four-card pitch is
+# wider than the three-card one. Fitted to the centres measured on the owner's
+# screenshots (client 2544x1353: 580, 1040, 1502, 1964 -> 461.4 px).
+_FOUR_PITCH = 461.4 / 1353
 
 
 def four_title_bands(
@@ -129,7 +133,7 @@ def four_title_bands(
     _, y, w, h = bands["centre"]
     out = {}
     for slot, k in zip(FOUR_SLOTS, _FOUR_OFFSETS):
-        x = round(width / 2 + k * _PITCH * height - w / 2)
+        x = round(width / 2 + k * _FOUR_PITCH * height - w / 2)
         if x < 0 or x + w > width:
             return None
         out[slot] = (x, y, w, h)

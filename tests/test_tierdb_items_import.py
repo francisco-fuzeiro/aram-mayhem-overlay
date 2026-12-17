@@ -11,7 +11,7 @@ from tests.test_tierdb_aramhex import _write_dataset
 ALIASES = {"1": "annie", "10": "kayle"}
 
 
-def _add_item_files(directory, *, corrupt=None, unknown_hero=False):
+def _add_item_files(directory, *, corrupt=None, unknown_hero=False, aug_ref=None):
     """Mirror the verified 16.23/normal item layout with synthetic numbers."""
     meta_path = directory / "meta.json"
     meta = json.loads(meta_path.read_text())
@@ -48,6 +48,8 @@ def _add_item_files(directory, *, corrupt=None, unknown_hero=False):
                            "items": [{"item": "4645", "games": 30, "wins": 17}]}},
         },
     }
+    if aug_ref is not None:
+        payloads["hero_augment_items.json"]["1"]["3081"] = aug_ref
     if unknown_hero:
         payloads["hero_items.json"]["999"] = {"3118": {"games": 10, "wins": 5}}
     for name, payload in payloads.items():
@@ -154,3 +156,29 @@ def test_download_fetches_listed_item_files(tmp_path):
     out = download_dataset("data-v20", "patches/16.23/normal", tmp_path / "out", fetch=fetch)
     assert {"core_builds.json", "hero_items.json", "item_metadata.json"} <= set(fetched)
     assert (out / "hero_augment_items.json").exists()
+
+
+# 16.24 (13/12): AramHex publishes eligible_total/eligible_wins as null.
+NULL_ELIGIBLE = {"baseline": {"games": 1000, "wins": 500}, "total": 80,
+                 "eligible_total": None, "eligible_wins": None,
+                 "items": [{"item": "4645", "games": 30, "wins": 17}]}
+
+
+@pytest.mark.parametrize("ref", [
+    NULL_ELIGIBLE,
+    {k: v for k, v in NULL_ELIGIBLE.items() if not k.startswith("eligible_")},
+    dict(NULL_ELIGIBLE, eligible_total=80),  # half a pair is not a base
+])
+def test_null_eligible_counts_skip_only_the_base(tmp_path, store, ref):
+    ds = _add_item_files(_write_dataset(tmp_path / "ds"), aug_ref=ref)
+    ingest_aramhex(store, ds, ALIASES)
+    assert _rows(store, "champ_aug_item_base", "annie") == []
+    (fate,) = _rows(store, "champ_aug_item", "annie")
+    assert (fate.augment_id, fate.item_id, fate.wins, fate.n) == ("3081", "4645", 17, 30)
+
+
+def test_bad_eligible_counts_still_rejected(tmp_path, store):
+    ds = _add_item_files(_write_dataset(tmp_path / "ds"),
+                         aug_ref=dict(NULL_ELIGIBLE, eligible_total=-1, eligible_wins=0))
+    with pytest.raises(AramhexFormatError):
+        ingest_aramhex(store, ds, ALIASES)

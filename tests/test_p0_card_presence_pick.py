@@ -183,3 +183,29 @@ def test_field_2411_pick_animation_does_not_hide_the_click():
     trail += [Probe(1.0 + 0.3 * i, "mixed", None) for i in range(1, 6)]
     trail += [Probe(2.8, "absent", None), Probe(3.1, "absent", None)]
     assert infer_pick(trail) == "right"
+
+
+def test_ryze_1512_one_absent_then_mixed_for_seconds_still_closes():
+    # Field 15/12: present -> one absent -> "mixed" for 8 s; Alt+N was needed.
+    trail = _trail((0.0, "present", "right"), (0.3, "present", "centre"),
+                   (0.6, "absent", None), (0.9, "mixed", None),
+                   (2.5, "mixed", None), (4.7, "mixed", None))
+    assert not cp.cards_gone(trail)
+    assert cp.cards_faded(trail)
+    assert cp.infer_pick_faded(trail) == "centre"
+    assert not cp.cards_faded(trail, shop_open=True)
+
+
+def test_brief_absent_while_cards_stay_up_does_not_close():
+    trail = _trail((0.0, "present", "left"), (0.3, "absent", None),
+                   (0.6, "mixed", None), (0.9, "present", "left"),
+                   (1.3, "mixed", None), (2.0, "mixed", None))
+    assert not cp.cards_faded(trail)          # only 1.1 s since the last present
+
+
+def test_second_ryze_pick_only_mixed_for_three_seconds_closes():
+    trail = _trail((0.0, "present", "left"), (0.3, "present", "right"),
+                   (0.6, "mixed", None), (1.5, "mixed", None), (3.2, "mixed", None))
+    assert cp.cards_faded(trail) and cp.infer_pick_faded(trail) == "right"
+    assert not cp.cards_faded(_trail((0.0, "present", "left"), (1.0, "unavailable", None),
+                                     (3.0, "mixed", None)))

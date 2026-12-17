@@ -1,0 +1,11045 @@
+{
+ "source": "DeepARAM data/estimates/skill_orders.json (MIT, Nico Thomas)",
+ "built": "2026-11-28T21:07:37Z",
+ "players": 1268,
+ "note": "Other players' skill max orders in the author's archived Mayhem lobbies; wins dropped.",
+ "champions": {
+  "aatrox": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 80
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 50
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 19
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 6
+     }
+    ]
+   }
+  },
+  "ahri": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 65
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 12
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWERWWEERWEQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 65
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 12
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWERWWEERWEQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "akali": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 41
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 2
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQQREEEERQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 37
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQREEEERQQWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "akshan": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 60
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 7
+    },
+    {
+     "max": "QWE",
+     "levels": "EWQQQRQWQEREWWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 43
+     },
+     {
+      "max": "EQW",
+      "levels": "WQEEEREQEQRQQWW",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "EWQQQRQWQEREWWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 15
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 4
+     }
+    ]
+   }
+  },
+  "alistar": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 54
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWQRWWQWRQQEE",
+     "games": 5
+    },
+    {
+     "max": "QEW",
+     "levels": "EWQQQRQWQEREEEW",
+     "games": 1
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWQREQQE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 6
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWQRWWQWRQQEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 48
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWQRWQQWRWQEE",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "EWQQQRQWQEREEEW",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWQREQQE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "ambessa": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 22
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 17
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQERWWWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "amumu": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 33
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 6
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 6
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 5
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 5
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 8
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREQEWRWWWQ",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QEW",
+      "levels": "EWQQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 23
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 6
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 6
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 4
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 3
+     }
+    ]
+   }
+  },
+  "anivia": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 26
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 3
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEEQREWEW",
+     "games": 3
+    },
+    {
+     "max": "QWE",
+     "levels": "EWQQQRQWQERWWWE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 26
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEEQREWEW",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "EWQWWRWEWEREEQQ",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "EWQQQRQWQERWWWE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "annie": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 43
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 2
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREQERWWQWR",
+     "games": 1
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQWREEEW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 43
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREQERWWQWR",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQWREEEW",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "EQWEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "aphelios": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "EEEQQRQQQQWRWWW",
+     "games": 35
+    },
+    {
+     "max": "QEW",
+     "levels": "QQQEQREQEQEREEW",
+     "games": 12
+    },
+    {
+     "max": "EQW",
+     "levels": "QQWEEREEEEQRQQQ",
+     "games": 3
+    },
+    {
+     "max": "WQE",
+     "levels": "WWWQWRQWQWQRQQE",
+     "games": 1
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEQEREEEEWRQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "EEEQQRQQQQWRWWW",
+      "games": 35
+     },
+     {
+      "max": "QEW",
+      "levels": "QQQEQREQEQEREEW",
+      "games": 9
+     },
+     {
+      "max": "EQW",
+      "levels": "QQWEEREEEEQRQQQ",
+      "games": 3
+     },
+     {
+      "max": "WQE",
+      "levels": "WWWQWRQWQWQRQQE",
+      "games": 1
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEQEREEEEWRQWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QQQEQRQEEQEREEW",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "EEEQERQQQQQREEW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "ashe": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 88
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 30
+    },
+    {
+     "max": "WEQ",
+     "levels": "WWEQWRWWQEREEEQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 20
+     },
+     {
+      "max": "WEQ",
+      "levels": "WWEQWRWWQEREEEQ",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 49
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 21
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WQE",
+      "levels": "QEWWWRWQWQRQQEE",
+      "games": 3
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WQE",
+      "levels": "QEWWERWWWQRQEQQ",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 7
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 9
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 8
+     }
+    ]
+   }
+  },
+  "aurelionsol": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 97
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 8
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 8
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 96
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 8
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 8
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "aurora": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 62
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 62
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "azir": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "WQEWWRWQWQRQQEE",
+     "games": 35
+    },
+    {
+     "max": "QWE",
+     "levels": "WQEQQRQWQWRWWEE",
+     "games": 6
+    },
+    {
+     "max": "EWQ",
+     "levels": "WQEEEREWEWRWWQQ",
+     "games": 1
+    },
+    {
+     "max": "WEQ",
+     "levels": "WQEQWRWWWEREEEQ",
+     "games": 1
+    },
+    {
+     "max": "QEW",
+     "levels": "WQEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "WQEWWRWQWQRQQEE",
+      "games": 33
+     },
+     {
+      "max": "QWE",
+      "levels": "WQEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "WEQ",
+      "levels": "WQEQWRWWWEREEEQ",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "WQEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WQE",
+      "levels": "WQEWWRWQWQRQQEE",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "WQEEEREWEWRWWQQ",
+      "games": 1
+     },
+     {
+      "max": "QWE",
+      "levels": "WQEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "bard": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 41
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEEREWW",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 17
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEEREWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 7
+     },
+     {
+      "max": "WQE",
+      "levels": "",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 14
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQREQQWREEWE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "belveth": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 22
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 16
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 7
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 4
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQERQQQEREEWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 12
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 12
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "blitzcrank": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 86
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 7
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 3
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWEREEEQ",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 40
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "crit": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWEREEEQ",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 44
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQQWWREWWE",
+      "games": 5
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQQERWQQW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "brand": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 79
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 16
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 11
+    },
+    {
+     "max": "EQW",
+     "levels": "EQWEEREQEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQREQWWRQWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 78
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 16
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 11
+     },
+     {
+      "max": "EQW",
+      "levels": "EQWEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQREQWWRQWEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "braum": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 33
+    },
+    {
+     "max": "EQW",
+     "levels": "WQEEEREQEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "enchanter": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 32
+     },
+     {
+      "max": "EQW",
+      "levels": "WQEEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "briar": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 38
+    },
+    {
+     "max": "EWQ",
+     "levels": "WQEEEREWEWRWWQQ",
+     "games": 3
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 2
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "EWQEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 26
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "WQEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "WQE",
+      "levels": "EWQWWRWQWQRQQEE",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 5
+     }
+    ]
+   }
+  },
+  "caitlyn": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 89
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 23
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 4
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQQREEEERQQWW",
+     "games": 1
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEQWRWWWEREEEQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 82
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 22
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQREEEERQQWW",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEQWRWWWEREEEQ",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQERWEEW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "camille": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 29
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEWWRWQQQRQWEE",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQQREEEQERQWW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 23
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEWWRWQQQRQWEE",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQREEEQERQWW",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     }
+    ]
+   }
+  },
+  "cassiopeia": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 26
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 5
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEEERWWWWREQQQ",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWQWQ",
+     "games": 1
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQQQWREEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 26
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEEERWWWWREQQQ",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWQWQ",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQQQWREEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "chogath": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 53
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 17
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 10
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQQRQWWWRWQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 10
+     },
+     {
+      "max": "QEW",
+      "levels": "QEWQQREQQEREWEW",
+      "games": 2
+     },
+     {
+      "max": "WEQ",
+      "levels": "EWQWWRWEWEREEQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 43
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 15
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 10
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQQRQWWWRWQEE",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "corki": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 48
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 5
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEERWEWWREWQQ",
+     "games": 5
+    },
+    {
+     "max": "QWE",
+     "levels": "WEQQQRQWQWRWWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 38
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEERWEWWREWQQ",
+      "games": 5
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "WEQQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 9
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 3
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "darius": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 61
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 5
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 1
+    },
+    {
+     "max": "WEQ",
+     "levels": "EWQEQRQWWWRQWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 52
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 7
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "EWQEQRQWWWRQWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "diana": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 33
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWERQEEQ",
+     "games": 1
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 30
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWERQEEQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "draven": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 62
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQREQQWRWWEE",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 56
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQREQQWRWWEE",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQQEERWEEW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "drmundo": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 71
+    },
+    {
+     "max": "EQW",
+     "levels": "EWQEEREQEQRQQWW",
+     "games": 5
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRQQWW",
+     "games": 1
+    },
+    {
+     "max": "QWE",
+     "levels": "EWQQQRQEQWRWWWE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 71
+     },
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQEQRQQWW",
+      "games": 5
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRQQWW",
+      "games": 1
+     },
+     {
+      "max": "QWE",
+      "levels": "EWQQQRQEQWRWWWE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "ekko": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 58
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQQERQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 57
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQQERQQWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "elise": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 43
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 9
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEQQREEQREQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 41
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 9
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEQQREEQREQWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRQWWQRQQEE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "evelynn": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 15
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQEQERWWWW",
+     "games": 1
+    },
+    {
+     "max": "EQW",
+     "levels": "WEQQQRQEEEREQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 15
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQERWWWW",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "WEQQQRQEEEREQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "ezreal": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 98
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 19
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 4
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 9
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 3
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 3
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 26
+     },
+     {
+      "max": "QWE",
+      "levels": "QEWQQRQWQEREWWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 57
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 10
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQWQERWWEE",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEWQRQQQWRWWEE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "fiddlesticks": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 37
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREQQE",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 2
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEWQRQWQQRWWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 35
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREQQE",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEWQRQWQQRWWEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "fiora": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 14
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 11
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "fizz": {
+   "all": [
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 46
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 14
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 3
+    },
+    {
+     "max": "WEQ",
+     "levels": "EWQWWRWEWEREEQQ",
+     "games": 2
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQWQWREEEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 39
+     },
+     {
+      "max": "EQW",
+      "levels": "QEWEERWEEQRQQQW",
+      "games": 10
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "EWQWWRWEWEREEQQ",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQWQWREEEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 7
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 4
+     }
+    ]
+   }
+  },
+  "galio": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 67
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 10
+    },
+    {
+     "max": "QEW",
+     "levels": "EQWQQRQEQEREEWW",
+     "games": 8
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEQQRWEEE",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQQRQEEWREEQW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 13
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQQRQWWWRWEQE",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "EWQQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 54
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 9
+     },
+     {
+      "max": "QEW",
+      "levels": "EQWQQRQEQEREEWW",
+      "games": 7
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEQQRWEEE",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQRQEEWREEQW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "gangplank": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 76
+    },
+    {
+     "max": "EQW",
+     "levels": "EWQEEREQEQRQQWW",
+     "games": 3
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWEWE",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 10
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWEWE",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEERQEEQRQQWR",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 55
+     },
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "EWQQQRQWWWRQEEW",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEEERQEWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 6
+     }
+    ]
+   }
+  },
+  "garen": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 49
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 13
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEWQREEEERWWQW",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 21
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEWREEEQRQWWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 9
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 19
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 6
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEWQREEEERWWQW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "gnar": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 42
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 3
+    },
+    {
+     "max": "WQE",
+     "levels": "WQEWWRWQWQERQQE",
+     "games": 2
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWEQEREQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "EWQWWRQWWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWEQEREQ",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 23
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "WQEWWRWQWQERQQE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWREWWE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 17
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQWQEREEEW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "gragas": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 40
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 5
+    },
+    {
+     "max": "QWE",
+     "levels": "WEQQQRQWQWRWWEE",
+     "games": 5
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEERWEEQRQQQW",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQWRWWWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 27
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQEREWEERWWQQ",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQWRWWWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QEW",
+      "levels": "EQWQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 12
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "WEQQQRQWQWRWWEE",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEERWEEQRQQQW",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "graves": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 65
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQQREEQEREQWW",
+     "games": 3
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWEREEEQ",
+     "games": 3
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWEREEEQ",
+      "games": 3
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 50
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQREEQEREQWW",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 7
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 8
+     }
+    ]
+   }
+  },
+  "gwen": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 22
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 21
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "hecarim": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 57
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 5
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWQRQEEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 50
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "",
+      "games": 2
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWQRQEEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "heimerdinger": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 50
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 5
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQQREEEERQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 50
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 5
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQREEEERQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "hwei": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 52
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 52
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "illaoi": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 23
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 8
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 2
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQEQERWWEW",
+     "games": 1
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWQRQEEE",
+     "games": 1
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQERQQQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "fighter": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 11
+     },
+     {
+      "max": "EWQ",
+      "levels": "EWQEEREWEWRWWQQ",
+      "games": 3
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQERQQQEREEWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 12
+     },
+     {
+      "max": "EWQ",
+      "levels": "EWQEEREQEQRWWWW",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQERWWEW",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWQRQEEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "irelia": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 19
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 6
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "QEWEEREWERWWWQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "QEWEEREWERWWWQQ",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEEWRWWWEREEQQ",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 14
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWREWWE",
+      "games": 3
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQERWWWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "ivern": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 23
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 20
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "janna": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 20
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 7
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 6
+    },
+    {
+     "max": "WEQ",
+     "levels": "EWQWWRWEWEREEQQ",
+     "games": 3
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "EWQQQRQEQEREEWW",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQWRWWWE",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 18
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 6
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 5
+     },
+     {
+      "max": "WEQ",
+      "levels": "EWQWWRWEWEREEQQ",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "jarvaniv": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 64
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQERQQQERWEWW",
+     "games": 1
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEQQREEEERWWWW",
+     "games": 1
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "EWQQERQQQEREEWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 22
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 25
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 13
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQERQQQERWEWW",
+      "games": 1
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEQQREEEERWWWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "jax": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 27
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 13
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 4
+    },
+    {
+     "max": "EWQ",
+     "levels": "EEWQEREEWWRWWQQ",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 5
+     },
+     {
+      "max": "EWQ",
+      "levels": "EEWQEREEWWRWWQQ",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 17
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 9
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEQWRWWWEREEEQ",
+      "games": 1
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "jayce": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQEQEQEQEEWW",
+     "games": 72
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQWQWQWQWWEE",
+     "games": 33
+    },
+    {
+     "max": "WQE",
+     "levels": "WQEWQWWQWQWQQEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "EWQQQEQEQEQEEWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQEQEQEQEEWW",
+      "games": 10
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQWQWQWQWWEE",
+      "games": 6
+     },
+     {
+      "max": "WQE",
+      "levels": "WQEWQWWQWQWQQEE",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQEQEQEQEEWW",
+      "games": 5
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQWQWQWQWWEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQEQEQEQEEWW",
+      "games": 55
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQWQWQWQWWEE",
+      "games": 24
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQEQEQEQEEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQWQWQWQWWEE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "jhin": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 129
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQWREEEW",
+     "games": 3
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWQRWWWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 116
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQWREEEW",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWQRWWWQRQQEE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQWQEEEREW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 11
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "jinx": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 100
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 5
+    },
+    {
+     "max": "QEW",
+     "levels": "EWQQQRQEQEREEWW",
+     "games": 4
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 91
+     },
+     {
+      "max": "QEW",
+      "levels": "EWQQQRQEQEREEWW",
+      "games": 4
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 3
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 7
+     }
+    ]
+   }
+  },
+  "kaisa": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 50
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 30
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 20
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEQWRWWWERQEEE",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "EWQEEREWEWRWWQQ",
+     "games": 1
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREWEWRQQQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 44
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 6
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEQWRWWWERQEEE",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "WQEQQRQEQEREWWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQWRWWWE",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "WQEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWWQRWWER",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QQWEQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 28
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 9
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 6
+     },
+     {
+      "max": "EWQ",
+      "levels": "EWQEEREWEWRWWQQ",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREWEWRQQQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "kalista": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 48
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 10
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "EQW",
+      "levels": "QWEEERQEQERQQWW",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 36
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "karma": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 34
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 18
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 7
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 5
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 30
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 7
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEQRQEEQRWEQW",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 17
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 5
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ]
+   }
+  },
+  "karthus": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 76
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 8
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 4
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQQWWREWEW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 76
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 8
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQQWWREWEW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "kassadin": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 31
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 7
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 2
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQEQWRWEWW",
+     "games": 2
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 31
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 7
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQWRWEWW",
+      "games": 2
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "katarina": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 42
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 11
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "EWQEEREWEWRWWQQ",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 26
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQREEEERQQWW",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 14
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 8
+     },
+     {
+      "max": "EWQ",
+      "levels": "EWQEEREWEWRWWQQ",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "kayle": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 60
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 13
+    },
+    {
+     "max": "WEQ",
+     "levels": "EWQWWRWEWEREEQQ",
+     "games": 2
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 21
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREQEWRWQWQ",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "crit": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "EWQWWRWEWEREEQQ",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 37
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWQWQ",
+      "games": 5
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEEWREWEWRWEQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREQEWRWWWQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "kayn": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 40
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 8
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 29
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQWRQWWWRQQEE",
+      "games": 2
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 10
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 6
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QEWQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "kennen": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 28
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 1
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQWRQWWQRWQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 27
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQWRQWWQRWQEE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "khazix": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 37
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 19
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQEWRQQQE",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WQE",
+      "levels": "WEQQQRWWWQRWQEE",
+      "games": 5
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "lethality": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 29
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 16
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "kindred": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 25
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 7
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 21
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 7
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "kled": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 16
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 2
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEQQRWEWWERWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 7
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEQQRWEWWERWEE",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 8
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "kogmaw": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 37
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 11
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 7
+    },
+    {
+     "max": "EWQ",
+     "levels": "EEWQEREWEWRWWQQ",
+     "games": 4
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEEQREEWW",
+     "games": 2
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 11
+     },
+     {
+      "max": "EWQ",
+      "levels": "EEWQEREWEWRWWQQ",
+      "games": 4
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEEQREEWW",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWQRWWWQRQQEE",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WEQ",
+      "levels": "EWQWERWWWERQEEQ",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 32
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "ksante": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 14
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 9
+    }
+   ],
+   "styles": {
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 14
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 9
+     }
+    ]
+   }
+  },
+  "leblanc": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 34
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 10
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 33
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 10
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "leesin": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 47
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 23
+    },
+    {
+     "max": "WEQ",
+     "levels": "WQEWWRWEWEREEQQ",
+     "games": 3
+    },
+    {
+     "max": "WQE",
+     "levels": "WQEWWRWEWQRQQQE",
+     "games": 2
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WEQ",
+      "levels": "WQEWWRWEWEREEQQ",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQERQQQWRWWWE",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "WQEWWRWEWQRQQQE",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 27
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 16
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 18
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRWWWQRQWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "leona": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 33
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 18
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 3
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQERWEEW",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREQEWRWWWQ",
+     "games": 1
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 33
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 18
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQERWEEW",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREQEWRWWWQ",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "lillia": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 89
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 8
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 4
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 88
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 8
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 4
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "lissandra": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 46
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQEERQQREEWW",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "WQEWWRWQWQREQEQ",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 46
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQEERQQREEWW",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "WQEWWRWQWQREQEQ",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "locke": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 55
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQQREEEERQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 55
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQREEEERQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "lucian": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 97
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 5
+    },
+    {
+     "max": "WEQ",
+     "levels": "WWEEWRWEWEREQQQ",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WEQ",
+      "levels": "WWEEWRWEWEREQQQ",
+      "games": 3
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 81
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQWRWQQQREWWE",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 6
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQERWWWQRQQEW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     }
+    ]
+   }
+  },
+  "lulu": {
+   "all": [
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 31
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQERQEWEREQWQ",
+     "games": 2
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQEREEWQRQQWE",
+     "games": 2
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRQWWEQREEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EWQ",
+      "levels": "EWQEEREWEWRWWQQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQERQEWEREQWQ",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 28
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQEREEWQRQQWE",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEWRQQWQ",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRQWWEQREEE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EWQ",
+      "levels": "",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "lux": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 61
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 10
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 3
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 60
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 10
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 3
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQWWREQQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "malphite": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 75
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 28
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 5
+    },
+    {
+     "max": "QWE",
+     "levels": "EWQQWRQQQWRWEEW",
+     "games": 5
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 4
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 62
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "EWQQWRQQQWRWEEW",
+      "games": 2
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 27
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 13
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEWQREWWW",
+      "games": 3
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "malzahar": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 57
+    },
+    {
+     "max": "EWQ",
+     "levels": "WQEEEREQEWRWWWQ",
+     "games": 10
+    },
+    {
+     "max": "QWE",
+     "levels": "EWQQQREQWQRWEWE",
+     "games": 3
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEEEREQWQRQQWE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 57
+     },
+     {
+      "max": "EWQ",
+      "levels": "WQEEEREQEWRWWWQ",
+      "games": 10
+     },
+     {
+      "max": "QWE",
+      "levels": "EWQQQREQWQRWEWE",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEEEREQWQRQQWE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "maokai": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 27
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 25
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 8
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 4
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 3
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWEREEEQ",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 8
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 27
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 17
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 8
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWEREEEQ",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "masteryi": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 42
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 22
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 6
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 14
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRWQQW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "mel": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 80
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 5
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 4
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 80
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 5
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     }
+    ]
+   }
+  },
+  "milio": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 23
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 22
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 5
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQWQWREEEW",
+     "games": 3
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQQRQWWWRWQEE",
+     "games": 2
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEERQQEWREQWQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 17
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRQWQWRQEEE",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQWQWREEEW",
+      "games": 2
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 20
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 5
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQQRQWWWRWQEE",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEERQQEWREQWQ",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QQEWQRQEQERWEEW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "missfortune": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 42
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 40
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 14
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 11
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 37
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 12
+     }
+    ],
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 27
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQERQQQEREEWW",
+      "games": 7
+     },
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQEQRQQWW",
+      "games": 4
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 11
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEQWREEWQREEWW",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "EEWQEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "monkeyking": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 49
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQEEEEQRQWWR",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 38
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QEWQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     }
+    ]
+   }
+  },
+  "mordekaiser": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 51
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 4
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQWRWWWQRQQEE",
+     "games": 1
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQQERQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 10
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 40
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQWRWWWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQQERQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "morgana": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 73
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 26
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQWQERWWEE",
+     "games": 4
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWQREEQE",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "WQEEEREQEQRQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 73
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 26
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQWQERWWEE",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWQREEQE",
+      "games": 3
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EQW",
+      "levels": "WQEEEREQEQRQQWW",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "naafiri": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 33
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 27
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "nami": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 55
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 12
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 7
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 12
+     },
+     {
+      "max": "WQE",
+      "levels": "EWQWWRWQWQREQQE",
+      "games": 5
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 43
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 7
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     }
+    ]
+   }
+  },
+  "nasus": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 19
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 15
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 11
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 11
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 11
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 9
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQWQEREWWE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QEWQQRQWQWRWWEE",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREWEWRWQQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 15
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 12
+     },
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQQERQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "nautilus": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 54
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 12
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 9
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEQWRWWWQREEEE",
+     "games": 4
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEQWREEEWREWQW",
+     "games": 4
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQWRWWWE",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 51
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 9
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 9
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEQWRWWWQREEEE",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEQWREEEWREWQW",
+      "games": 4
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "neeko": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 36
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRQWWQREQQE",
+     "games": 1
+    },
+    {
+     "max": "WEQ",
+     "levels": "EWQWWRWEWEREEQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 36
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRQWWQREQQE",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "EWQWWRWEWEREEQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "nidalee": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 70
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 5
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEWRQQQW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 69
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEWRQQQW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "EWQQQRQEQEREEWR",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "nilah": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 19
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 19
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "nocturne": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 26
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 8
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 7
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 14
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQEREWWW",
+      "games": 3
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "nunu": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 37
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 6
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 4
+    },
+    {
+     "max": "WEQ",
+     "levels": "WWQEWRWEWEREEQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 33
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "WWQEWRWEWEREEQQ",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "EQWQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQEQE",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     }
+    ]
+   }
+  },
+  "olaf": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 14
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 5
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREQEWRQWWW",
+     "games": 3
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEEWREEQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QEWQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 11
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREQEWRQWWW",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEEWREEQQ",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "orianna": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 51
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 8
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQWRWEEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 51
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 8
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQWRWEEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "ornn": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 20
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 9
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 4
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEWEREEQWREQQQ",
+     "games": 1
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QEWQQRQWQERWWWE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 19
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 9
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 4
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEWEREEQWREQQQ",
+      "games": 1
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "pantheon": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 32
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 25
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 28
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 15
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 8
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "poppy": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 36
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 4
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWWERWWQQ",
+     "games": 1
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQQEREEEWW",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 30
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWWERWWQQ",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "pyke": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 90
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 89
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "qiyana": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 37
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 4
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 34
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "EWQQQRQWWWRQWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "quinn": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 24
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "EWQWWRWQWQRQQEE",
+     "games": 2
+    },
+    {
+     "max": "QWE",
+     "levels": "EWQQQRQEQWRWWWE",
+     "games": 2
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 21
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "EWQWWRWQWQRQQEE",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "EWQQQRQEQWRWWWE",
+      "games": 2
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEWQEEEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "rakan": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 25
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQWRWWWQRQQEE",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 1
+    },
+    {
+     "max": "QEW",
+     "levels": "",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "WEQWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 9
+     },
+     {
+      "max": "QEW",
+      "levels": "",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 16
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQWRWWWQRQQEE",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "rammus": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 17
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 6
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQEWWRQWWE",
+     "games": 2
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEQWRWEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 17
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 6
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEWWRQWWE",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEQWRWEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "reksai": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 19
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWEWQRQQEE",
+     "games": 1
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 7
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 9
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWEWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "rell": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 40
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 9
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 5
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WQE",
+      "levels": "QWEQQRQWWWRWQEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 40
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 7
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "renata": {
+   "all": [
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 32
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 5
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQERWEEW",
+     "games": 4
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 4
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQEQWRWWWE",
+     "games": 1
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 25
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 4
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQERWEEW",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQWRWWWE",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 4
+     }
+    ]
+   }
+  },
+  "renekton": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 37
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 8
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 31
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 7
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQWRWWWE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "rengar": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 54
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 14
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 9
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 8
+     }
+    ],
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 11
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 8
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQQWRQQEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 35
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQWREEEW",
+      "games": 5
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "EWQQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "riven": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 19
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEERQEEQRQWWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 15
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEERQEEQRQWWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "rumble": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 42
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 5
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 42
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 3
+     }
+    ]
+   }
+  },
+  "ryze": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 67
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQQREQEEERQWW",
+     "games": 3
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQEQEWWRWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 64
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQQREQEEERQWW",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQEWWRWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWR",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "samira": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 58
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 4
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 57
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "sejuani": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 15
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 6
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 15
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "senna": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 118
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 6
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQQRWQWWRWQEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 80
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQQRWQWWRWQEE",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 8
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 8
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 14
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQWQEREEEW",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQEQE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     }
+    ]
+   }
+  },
+  "seraphine": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 49
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWEWE",
+     "games": 10
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 9
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 8
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWEREQQE",
+     "games": 4
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 48
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 7
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWEWE",
+      "games": 6
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 4
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWEREQQE",
+      "games": 3
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 5
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEWWRQWWE",
+      "games": 4
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEERQEEQRQQWW",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEEQREEWW",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "WEQEWRWWWEREEQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "sett": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 66
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 23
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 8
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 17
+     },
+     {
+      "max": "WEQ",
+      "levels": "EWQWWRWEWEREEQQ",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 49
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 19
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     }
+    ]
+   }
+  },
+  "shaco": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 49
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 34
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 22
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 13
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 5
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQWRWQQQREWWE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 29
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 13
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQWREQWQWREQE",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 21
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 10
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQWRWQQQREWWE",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWRQQQEE",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEWRWEEERWWQQ",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 25
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 11
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRQWWQ",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREWEQRQQQW",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQERWEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "shen": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 42
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 36
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQQWWRWWEE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 42
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 36
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQQWWRWWEE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "shyvana": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 38
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 14
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 6
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQERWWEE",
+     "games": 3
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQQRQWWWRWQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 8
+     },
+     {
+      "max": "EWQ",
+      "levels": "EWQEEREWEWRWWQQ",
+      "games": 5
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     }
+    ],
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 17
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 5
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQERWWEE",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQQRQWWWRWQEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 16
+     },
+     {
+      "max": "QEW",
+      "levels": "",
+      "games": 1
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQEWRQQWQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "singed": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 76
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 6
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 42
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 32
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 6
+     }
+    ]
+   }
+  },
+  "sion": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 67
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 6
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 5
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWERQEEQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 7
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 53
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 5
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQERWWEE",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWERQEEQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "sivir": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 69
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 7
+    },
+    {
+     "max": "WEQ",
+     "levels": "WWQEWRWQWEREEQE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 55
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 6
+     },
+     {
+      "max": "WEQ",
+      "levels": "WWQEWRWQWEREEQE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQQWRQQEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 9
+     }
+    ]
+   }
+  },
+  "skarner": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 21
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQQRWWWWRQQEE",
+     "games": 2
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 18
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQQRWWWWRQQEE",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "smolder": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 97
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 7
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 4
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     }
+    ],
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 57
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWR",
+      "games": 3
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 36
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWE",
+      "levels": "QWEWQRQQQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "sona": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 24
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 24
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWERWWWEREEQQ",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 8
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 23
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 15
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWERWWWEREEQQ",
+      "games": 3
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWWQERWWE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "soraka": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 38
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 7
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 5
+    },
+    {
+     "max": "QEW",
+     "levels": "QEWQQRQWQEREEEW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "",
+      "games": 1
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWERQEEQ",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 27
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QEWQQRQWQEREEEW",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 7
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "swain": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 52
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 29
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 5
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQR",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 31
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 17
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREWEQRQQQW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 21
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 12
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQR",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "sylas": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 64
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 5
+    },
+    {
+     "max": "QEW",
+     "levels": "WQEQQRQWQWREWEE",
+     "games": 3
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 57
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 5
+     },
+     {
+      "max": "QEW",
+      "levels": "WQEQQRQWQWREWEE",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 6
+     }
+    ]
+   }
+  },
+  "syndra": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 49
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 13
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQEREQEQREQWW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 49
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 13
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQEREQEQREQWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "tahmkench": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 79
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 13
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEQREEEQRWWWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 8
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 71
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 13
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEQREEEQRWWWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "taliyah": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 39
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 39
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "talon": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 30
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 9
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WQE",
+      "levels": "WQEWWRWQWQRQQER",
+      "games": 2
+     }
+    ],
+    "lethality": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 27
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 9
+     }
+    ]
+   }
+  },
+  "taric": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 16
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEQREEEQRQWWW",
+     "games": 4
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQERQEQERQEWW",
+     "games": 3
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQERWWWE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "enchanter": [
+     {
+      "max": "EQW",
+      "levels": "QWEEQREEEQRQQWW",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 14
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEQREEEQRQWWW",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQERQEQERQEWW",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQERWWWE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "teemo": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 52
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 19
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWEEW",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 49
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 14
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWEEW",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQEQRQQWW",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQWREEEW",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEQRWWWQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "EQW",
+      "levels": "QWEQEREEEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "thresh": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 86
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 10
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 8
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 81
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 8
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQREQWQREWEW",
+      "games": 7
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 3
+     }
+    ]
+   }
+  },
+  "tristana": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 74
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 10
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWREWWE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 68
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 8
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWREWWE",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 5
+     },
+     {
+      "max": "QEW",
+      "levels": "EWQEQRQQQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "EQW",
+      "levels": "EWQEQREEEQQRQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "trundle": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 30
+    },
+    {
+     "max": "EQW",
+     "levels": "EWQEEREQEQRQQWW",
+     "games": 24
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 7
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 7
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQEQRQQWW",
+      "games": 11
+     },
+     {
+      "max": "EWQ",
+      "levels": "EWEQEREWEWRWWQQ",
+      "games": 5
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQEQRQQWW",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "QEWEERQQQQRWWWW",
+      "games": 1
+     },
+     {
+      "max": "EWQ",
+      "levels": "EWQEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 16
+     },
+     {
+      "max": "QEW",
+      "levels": "WQEQQRQEQEREEWW",
+      "games": 1
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWR",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 12
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 8
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "tryndamere": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 31
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREWEQRQQQW",
+     "games": 5
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 21
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEQREEEQRQQWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     },
+     {
+      "max": "EQW",
+      "levels": "EWQQQRQEEEREQWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREWEQRQQQW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "twistedfate": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 74
+    },
+    {
+     "max": "EWQ",
+     "levels": "WEEWEREWEWRWQQQ",
+     "games": 11
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWEREEEQ",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQEREEEQRQWQW",
+     "games": 3
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 2
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 70
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 2
+     },
+     {
+      "max": "WEQ",
+      "levels": "EQWWWRWEWEREQEQ",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "EWQ",
+      "levels": "WEEWEREWEWRWQQQ",
+      "games": 5
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWEREEEQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQEREEEQRQWQW",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QWE",
+      "levels": "",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 6
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQWRWWWE",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQEREWEERQQQW",
+      "games": 2
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "twitch": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 74
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 11
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEWQREEEW",
+     "games": 5
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEEWRWWWEREEQQ",
+     "games": 1
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 8
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 5
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEEWRWWWEREEQQ",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 69
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEWQREEEW",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "udyr": {
+   "all": [
+    {
+     "max": "RWQE",
+     "levels": "REWRRWRWRWRWWEE",
+     "games": 15
+    },
+    {
+     "max": "RWEQ",
+     "levels": "RWERRWRWRWRWWEE",
+     "games": 14
+    },
+    {
+     "max": "QWER",
+     "levels": "QWEQQWQWQWQWWEE",
+     "games": 6
+    },
+    {
+     "max": "REQW",
+     "levels": "REQWRRRQREREEEW",
+     "games": 5
+    },
+    {
+     "max": "QEWR",
+     "levels": "QQEWQRQEQRQEEEE",
+     "games": 2
+    },
+    {
+     "max": "RQWE",
+     "levels": "QERWRRRQRQRQQQW",
+     "games": 1
+    },
+    {
+     "max": "REWQ",
+     "levels": "WERRREREREREEWW",
+     "games": 1
+    },
+    {
+     "max": "WREQ",
+     "levels": "REWRRQRWRWWWWRE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "RWEQ",
+      "levels": "RWERRWRWRWRWWEE",
+      "games": 12
+     },
+     {
+      "max": "RWQE",
+      "levels": "WERRRWRWRWRWWEE",
+      "games": 10
+     },
+     {
+      "max": "REQW",
+      "levels": "REQWRRRQREREEEW",
+      "games": 5
+     },
+     {
+      "max": "RQWE",
+      "levels": "QERWRRRQRQRQQQW",
+      "games": 1
+     },
+     {
+      "max": "REWQ",
+      "levels": "WERRREREREREEWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QWER",
+      "levels": "QQWEQWQWQWQWWEE",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QWER",
+      "levels": "QWEQQWQWQWQWWEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QWER",
+      "levels": "QWERQQQWQWQWWWE",
+      "games": 2
+     },
+     {
+      "max": "QEWR",
+      "levels": "QQEWQRQEQRQEEEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "RWQE",
+      "levels": "REWRRWRWRWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "RWEQ",
+      "levels": "RRWWRWRWRWRWEEE",
+      "games": 2
+     },
+     {
+      "max": "QEWR",
+      "levels": "QWERQQEEQEQEWQE",
+      "games": 1
+     },
+     {
+      "max": "QWER",
+      "levels": "QEWQQWQWQWQWWEE",
+      "games": 1
+     },
+     {
+      "max": "WREQ",
+      "levels": "REWRRQRWRWWWWRE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "urgot": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 21
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 6
+    },
+    {
+     "max": "QEW",
+     "levels": "EWQQQREQQEREEWW",
+     "games": 1
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEWEREEEWRWWQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "fighter": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 5
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEWEREEEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWEREEEQ",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "EWQQQREQQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 15
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "varus": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 63
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 28
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 9
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 6
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 14
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 8
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 24
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 11
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 22
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 6
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRQWQWRQQEE",
+      "games": 3
+     }
+    ]
+   }
+  },
+  "vayne": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 56
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 41
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 20
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 19
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 33
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 18
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "WQQEQRQWQWRWWEE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "veigar": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 53
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 14
+    },
+    {
+     "max": "WEQ",
+     "levels": "WEQEEREWWWRWEQQ",
+     "games": 2
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 53
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 14
+     },
+     {
+      "max": "WEQ",
+      "levels": "WEQEEREWWWRWEQQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "velkoz": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 62
+    },
+    {
+     "max": "QEW",
+     "levels": "QQEWQRQWQEREEWE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 62
+     },
+     {
+      "max": "QEW",
+      "levels": "QQEWQRQWQEREEWE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "vex": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 29
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 7
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 29
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 7
+     }
+    ]
+   }
+  },
+  "vi": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 21
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 11
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 8
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 6
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QWE",
+      "levels": "EWQQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ]
+   }
+  },
+  "viego": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQWERQEWQEWR",
+     "games": 1
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQWWQWWRQEWWQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQWWQWWRQEWWQ",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQWERQEWQEWR",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "viktor": {
+   "all": [
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 52
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEWWRQQQEWQRWE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 52
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEWWRQQQEWQRWE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "vladimir": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 51
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQEREQEQREQWW",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 47
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQEREQEQREQWW",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     }
+    ]
+   }
+  },
+  "volibear": {
+   "all": [
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 32
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 7
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWQWEREEER",
+     "games": 5
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 5
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 5
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 8
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 5
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 3
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWERQEEQ",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRWQQWRWWEE",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 3
+     },
+     {
+      "max": "QWE",
+      "levels": "EWQQQRQWQWRWWEE",
+      "games": 2
+     }
+    ],
+    "tank": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 21
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEWWREWEEREWQQ",
+      "games": 4
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWQWEREEER",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "warwick": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 26
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEERQEEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWREWWE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWREWWE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 11
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEWWRQQQQRWWEE",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QEWQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 9
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEERQEEQRQQWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "xayah": {
+   "all": [
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 51
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 3
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEQREEQQREQWW",
+     "games": 1
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWEWQRQQEQ",
+     "games": 1
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWWWERQWE",
+     "games": 1
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 44
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 3
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEQREEQQREQWW",
+      "games": 1
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWWWERQWE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 4
+     }
+    ],
+    "lethality": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWQQQ",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWEWQRQQEQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "xerath": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 67
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 5
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEQWRWQWQRWQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 67
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEQWRWQWQRWQEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "xinzhao": {
+   "all": [
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 38
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 4
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEWREEWRWWQQ",
+     "games": 3
+    },
+    {
+     "max": "QWE",
+     "levels": "",
+     "games": 1
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 6
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWQRWWWQREEQQ",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 18
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 3
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEWEREEEWRWWQQ",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 10
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEWREEWRWWQQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "EWQEEREQEQRQQWW",
+      "games": 2
+     },
+     {
+      "max": "QWE",
+      "levels": "",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 4
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "yasuo": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 67
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 8
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWREWWE",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "EQWEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 42
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 7
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWREWWE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 6
+     },
+     {
+      "max": "QWE",
+      "levels": "EQWQQRQWQEREWWW",
+      "games": 1
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEEQREEWW",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 15
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     }
+    ]
+   }
+  },
+  "yone": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 50
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 6
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 40
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 3
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 8
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQERWWWE",
+      "games": 3
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWR",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "yorick": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 19
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEQEREEEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQEQWRWWWE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 5
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 3
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 10
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEQEREEEQRQQWW",
+      "games": 1
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQWRWWWE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "yunara": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 60
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 14
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 4
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 53
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 13
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQWREWEW",
+      "games": 2
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQWQEREEEW",
+      "games": 4
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWREWWE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "yuumi": {
+   "all": [
+    {
+     "max": "EWQ",
+     "levels": "QEEWEREWEWRWQQQ",
+     "games": 21
+    },
+    {
+     "max": "QEW",
+     "levels": "QEQEQRQEQERQEWW",
+     "games": 13
+    },
+    {
+     "max": "EQW",
+     "levels": "QEQEQRQEQEREQWW",
+     "games": 13
+    },
+    {
+     "max": "WEQ",
+     "levels": "QEWQWRWEWEREEQQ",
+     "games": 7
+    },
+    {
+     "max": "WQE",
+     "levels": "WQEQWRWQWQRQQEE",
+     "games": 6
+    },
+    {
+     "max": "QWE",
+     "levels": "QEQWQRQWQWRQWEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QEWQQRQEQERQWEE",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QEWEWREEEWRWQQQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QEQEQRQEQEREQWW",
+      "games": 1
+     },
+     {
+      "max": "QWE",
+      "levels": "QEQWQRQWQWRQWEE",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "EWQ",
+      "levels": "QEEWEREWEWRWQQQ",
+      "games": 18
+     },
+     {
+      "max": "EQW",
+      "levels": "QEEQEREQEWRQQQW",
+      "games": 12
+     },
+     {
+      "max": "QEW",
+      "levels": "QEQEQRQEQERQEWW",
+      "games": 8
+     },
+     {
+      "max": "WEQ",
+      "levels": "QEWQWRWEWEREEQQ",
+      "games": 7
+     },
+     {
+      "max": "WQE",
+      "levels": "WQEQWRWQWQRQQEE",
+      "games": 6
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "",
+      "games": 1
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWQQQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "zaahen": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 50
+    },
+    {
+     "max": "EQW",
+     "levels": "WEQWEERQEQREQQW",
+     "games": 1
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 48
+     },
+     {
+      "max": "EQW",
+      "levels": "WEQWEERQEQREQQW",
+      "games": 1
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ]
+   }
+  },
+  "zac": {
+   "all": [
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREWEWRWWQQ",
+     "games": 43
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 2
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEEEREWWWRWEQQ",
+     "games": 2
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "EQW",
+      "levels": "",
+      "games": 1
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 1
+     }
+    ],
+    "tank": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREWEWRWWQQ",
+      "games": 42
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEEEREWWWRWEQQ",
+      "games": 2
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 1
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "zed": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 73
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQEQWRWWWE",
+     "games": 3
+    }
+   ],
+   "styles": {
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "fighter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 2
+     }
+    ],
+    "lethality": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 69
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQEQWRWWWE",
+      "games": 3
+     }
+    ]
+   }
+  },
+  "zeri": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "WEQQRQEQEREEWWR",
+     "games": 27
+    },
+    {
+     "max": "WQE",
+     "levels": "QWWWRWEWQRQQEER",
+     "games": 2
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "WQE",
+      "levels": "",
+      "games": 1
+     }
+    ],
+    "crit": [
+     {
+      "max": "QEW",
+      "levels": "WEQQRQEQEREEWWR",
+      "games": 26
+     },
+     {
+      "max": "WQE",
+      "levels": "QWWWRWEWQRQQEER",
+      "games": 1
+     }
+    ],
+    "onhit": [
+     {
+      "max": "QEW",
+      "levels": "QWEQRQEQEREEWWR",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "ziggs": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 63
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQEREWEW",
+     "games": 2
+    },
+    {
+     "max": "WQE",
+     "levels": "WQEQWRWWWQRQQEE",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 63
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQEREWEW",
+      "games": 2
+     },
+     {
+      "max": "WQE",
+      "levels": "WQEQWRWWWQRQQEE",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "zilean": {
+   "all": [
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 37
+    },
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 10
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 2
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEQEREEEWRWQWW",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 36
+     },
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 9
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 2
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEQEREEEWRWQWW",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "zoe": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 60
+    },
+    {
+     "max": "EQW",
+     "levels": "QEWEEREQEQRQQWW",
+     "games": 3
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREQEWRWWWQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 60
+     },
+     {
+      "max": "EQW",
+      "levels": "QEWEEREQEQRQQWW",
+      "games": 3
+     }
+    ],
+    "fighter": [
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREQEWRWWWQ",
+      "games": 1
+     }
+    ]
+   }
+  },
+  "zyra": {
+   "all": [
+    {
+     "max": "QEW",
+     "levels": "QWEQQRQEQEREEWW",
+     "games": 46
+    },
+    {
+     "max": "QWE",
+     "levels": "QWEQQRQWQWRWWEE",
+     "games": 6
+    },
+    {
+     "max": "EQW",
+     "levels": "QWEEEREQEQRQQWW",
+     "games": 5
+    },
+    {
+     "max": "WQE",
+     "levels": "QWEWWRWQWQRQQEE",
+     "games": 4
+    },
+    {
+     "max": "EWQ",
+     "levels": "QWEEEREQEWRWWWQ",
+     "games": 2
+    },
+    {
+     "max": "WEQ",
+     "levels": "QWEWWRWEWEREEQQ",
+     "games": 1
+    }
+   ],
+   "styles": {
+    "ap": [
+     {
+      "max": "QEW",
+      "levels": "QWEQQRQEQEREEWW",
+      "games": 45
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQWRWWEE",
+      "games": 5
+     },
+     {
+      "max": "EQW",
+      "levels": "QWEEEREQEQRQQWW",
+      "games": 5
+     },
+     {
+      "max": "WQE",
+      "levels": "QWEWWRWQWQRQQEE",
+      "games": 4
+     },
+     {
+      "max": "EWQ",
+      "levels": "QWEEEREQEWRWWWQ",
+      "games": 2
+     },
+     {
+      "max": "WEQ",
+      "levels": "QWEWWRWEWEREEQQ",
+      "games": 1
+     }
+    ],
+    "enchanter": [
+     {
+      "max": "QEW",
+      "levels": "QEWQQRQEQWREEEW",
+      "games": 1
+     },
+     {
+      "max": "QWE",
+      "levels": "QWEQQRQWQEREWWW",
+      "games": 1
+     }
+    ]
+   }
+  }
+ }
+}

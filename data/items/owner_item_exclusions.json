@@ -1,0 +1,5 @@
+{
+ "version": "owner_item_exclusions_2026-12-14",
+ "source": "Owner 14/12: 'Rite of Ruin on Yasuo only makes sense AP, not in the AD crit build' (OP.GG 16.24, all regions, top-5 Yasuo builds without it). AramHex (CN) shows it in 73% of Yasuo games, so this is an owner exception, not a data correction. Excluded items never enter that champion's item tiers or reference build.",
+ "exclusions": {"yasuo": ["123430"]}
+}

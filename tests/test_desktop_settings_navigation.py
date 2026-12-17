@@ -4,7 +4,7 @@ from pathlib import Path
 
 SETTINGS = Path(__file__).resolve().parents[1] / "frontend" / "settings.html"
 SECTIONS = (
-    "general", "overlay", "preferences", "ocr",
+    "general", "tierlist", "overlay", "preferences", "ocr",
     "diagnostics", "feedback", "about",
 )
 

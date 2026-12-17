@@ -1,0 +1,154 @@
+{
+  "version": "owner_overrides_2026-12-17",
+  "status": "Approved 14/12 (owner, option 3): the owner's own tier for a champion + augment pair, applied over the data and shown as the owner's pick. Win-rate data could not place these without hurting every other list (holdout 16.23 -> 16.24).",
+  "overrides": [
+    {
+      "champion": "Miss Fortune",
+      "augment": "Vulnerability",
+      "augment_id": "1092",
+      "tier": "OP",
+      "note": "best augment on Miss Fortune (owner 14/12)"
+    },
+    {
+      "champion": "Nidalee",
+      "augment": "Skilled Sniper",
+      "augment_id": "1113",
+      "tier": "S",
+      "note": "long poke skillshot Q (owner 14/12)"
+    },
+    {
+      "champion": "Lux",
+      "augment": "Glass Cannon",
+      "augment_id": "1325",
+      "tier": "B",
+      "note": "long-range poke with CC and a shield stays safe behind, so the health cap costs little (owner 15/12)"
+    },
+    {
+      "champion": "Shaco",
+      "augment": "Big Shot",
+      "augment_id": "3018",
+      "tier": "OP",
+      "note": "AD crit Shaco: two autos plus E kill a squishy at level 7 (owner 17/12: OP)"
+    }
+  ],
+  "item_rules": [
+    {
+      "augment": "Steel Your Heart",
+      "augment_id": "1152",
+      "item": "Heartsteel",
+      "item_id": "3084",
+      "tier": "OP",
+      "note": "Heartsteel quest on champions that build Heartsteel (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Collector",
+      "augment_id": "1320",
+      "item": "The Collector",
+      "item_id": "6676",
+      "tier": "A",
+      "floor": true,
+      "rarity": "silver",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Death's Dance",
+      "augment_id": "2157",
+      "item": "Death's Dance",
+      "item_id": "6333",
+      "tier": "A",
+      "floor": true,
+      "rarity": "silver",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Infinity Edge",
+      "augment_id": "1336",
+      "item": "Infinity Edge",
+      "item_id": "3031",
+      "tier": "A",
+      "floor": true,
+      "rarity": "gold",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Ravenous Hydra",
+      "augment_id": "2140",
+      "item": "Ravenous Hydra",
+      "item_id": "3074",
+      "tier": "A",
+      "floor": true,
+      "rarity": "gold",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Sundered Sky",
+      "augment_id": "2143",
+      "item": "Sundered Sky",
+      "item_id": "6610",
+      "tier": "A",
+      "floor": true,
+      "rarity": "gold",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Stormsurge",
+      "augment_id": "3150",
+      "item": "Stormsurge",
+      "item_id": "4646",
+      "tier": "A",
+      "floor": true,
+      "rarity": "gold",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Zhonya's",
+      "augment_id": "1318",
+      "item": "Zhonya's Hourglass",
+      "item_id": "3157",
+      "tier": "A",
+      "floor": true,
+      "rarity": "silver",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Hubris",
+      "augment_id": "1338",
+      "item": "Hubris",
+      "item_id": "126697",
+      "tier": "A",
+      "floor": true,
+      "rarity": "gold",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Hubris",
+      "augment_id": "1338",
+      "item": "Hubris",
+      "item_id": "6697",
+      "tier": "A",
+      "floor": true,
+      "rarity": "gold",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Upgrade Mikael's Blessing",
+      "augment_id": "1340",
+      "item": "Mikael's Blessing",
+      "item_id": "3222",
+      "tier": "A",
+      "floor": true,
+      "rarity": "prismatic",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    },
+    {
+      "augment": "Time Warp: Heartsteel",
+      "augment_id": "7010",
+      "item": "Heartsteel",
+      "item_id": "3084",
+      "tier": "A",
+      "floor": true,
+      "rarity": "gold",
+      "note": "item upgrade on a champion that builds the item: at least A (owner 14/12)"
+    }
+  ]
+}

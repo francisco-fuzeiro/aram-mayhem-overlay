@@ -1,7 +1,9 @@
 """F3/F4 augment tier list math (synthetic inputs only)."""
+import numpy as np
 import pytest
 
 from backend.tierdb.augment_tiers import (
+    TIER_ORDER,
     AugmentTierConfig,
     baseline_without,
     build_augment_tiers,
@@ -74,10 +76,10 @@ def test_pair_without_data_falls_back_to_role_level():
     pairs = {("lux", "burn"): (6000, 10000), ("garen", "burn"): (500, 1000)}
     rows, _ = _world(pairs, champions=champions, roles=roles)
     row = _by(rows, "ahri", "burn")
-    # Owner 24/11: no game on the champion -> borrowed score, always tier E.
+    # Owner 24/11: borrowed score; owner 14/12: its tier is capped at C.
     assert row.level == "borrowed"
     assert row.confidence == "low"
-    assert row.tier == "E"
+    assert TIER_ORDER.index(row.tier) >= TIER_ORDER.index("C")
 
 
 def test_augments_without_champion_games_rank_after_those_with_games():
@@ -89,7 +91,7 @@ def test_augments_without_champion_games_rank_after_those_with_games():
              ("yi", "weak"): (900, 2000)}
     rows, _ = _world(pairs, champions=champions, roles=roles)
     great, weak = _by(rows, "rengar", "great"), _by(rows, "rengar", "weak")
-    assert great.level == "borrowed" and great.tier == "E"
+    assert great.level == "borrowed" and TIER_ORDER.index(great.tier) >= TIER_ORDER.index("C")
     assert weak.rank < great.rank
     assert weak.rank_all < great.rank_all
     assert great.tie_group != weak.tie_group
@@ -102,9 +104,9 @@ def test_heuristic_only_without_games_is_borrowed_tier_e():
         {("ahri", "curated"): 10.0, ("ahri", "other"): 1.0}, CFG,
     )
     row = _by(rows, "ahri", "curated")
-    # Owner 24/11: no game of the augment on the champion -> tier E, last.
+    # Owner 24/11: no game of the augment on the champion -> last; 14/12: cap C.
     assert row.level == "borrowed"
-    assert row.tier == "E"
+    assert TIER_ORDER.index(row.tier) >= TIER_ORDER.index("C")
 
 
 def test_no_data_and_no_model_is_explicit_not_zero():
@@ -177,11 +179,40 @@ def test_popular_slightly_negative_augment_ranks_as_neutral():
     pairs = {("c", "pop"): (480, 50000), ("c", "bad"): (400, 40000),
              ("c", "rare"): (10, 200), ("c", "good"): (60, 100), ("c", "x"): (5, 100)}
     rarity = {a: "gold" for _c, a in effect}
-    cfg = AugmentTierConfig(popular_top_share=0.4)   # top 2 of 5 by games
+    cfg = AugmentTierConfig(popular_top_share=0.4, popular_floor_pp=1.0,
+                            popularity_pp=0.0, rare_penalty_pp=0.0)   # top 2 of 5
     out = _popular_floor("c", [a for _c, a in effect], effect, pairs, rarity, cfg)
     assert out["pop"] == 0.0                      # popular + slightly negative
     assert out["rare"] == -0.5 / 25               # same effect, not popular
     assert out["bad"] == -3.0 / 25                # popular but clearly negative
     off = _popular_floor("c", [a for _c, a in effect], effect, pairs, rarity,
-                         AugmentTierConfig(popular_floor_pp=0.0))
+                         AugmentTierConfig(popular_floor_pp=0.0, popularity_pp=0.0,
+                                           rare_penalty_pp=0.0))
     assert off["pop"] == -0.5 / 25
+
+
+def test_popularity_raises_picked_augments_and_sinks_rare_ones():
+    """Owner 14/12 (option 1): pick rate on the champion counts, rare picks more."""
+    from backend.tierdb.augment_tiers import AugmentTierConfig, _popular_floor
+    effect = {("c", "pop"): 0.0, ("c", "mid"): 0.0, ("c", "rare"): 0.0}
+    pairs = {("c", "pop"): (500, 1000), ("c", "mid"): (50, 100), ("c", "rare"): (5, 10)}
+    rarity = {a: "gold" for _c, a in effect}
+    out = _popular_floor("c", ["pop", "mid", "rare"], effect, pairs, rarity, AugmentTierConfig())
+    assert out["mid"] == 0.0
+    assert abs(out["pop"] - 2.0 / 25 * np.log(10)) < 1e-9
+    assert abs(out["rare"] + 3.0 / 25 * np.log(10)) < 1e-9
+
+
+def test_brake_keeps_a_losing_popular_augment_out_of_the_top_30_percent():
+    """Owner 15/12 (Lux test): measured <= -3 pp never ranks above B."""
+    from dataclasses import replace
+    champions = {"lux": (50000, 100000)}
+    pairs = {("lux", f"ok{i}"): (470, 1000) for i in range(9)}   # about -1 pp after shrinkage
+    pairs[("lux", "trap")] = (46500, 100000)       # -3.5 pp, picked 100x more
+    on, _ = _world(pairs, champions=champions, roles={"lux": "mage"})
+    off, _ = _world(pairs, champions=champions, roles={"lux": "mage"},
+                    cfg=replace(CFG, brake_pp=0.0))
+    assert _by(off, "lux", "trap").rank_all <= 3          # popularity lifted it
+    trap = _by(on, "lux", "trap")
+    assert trap.brake and trap.rank_all == 4               # first B position of 10
+    assert not _by(on, "lux", "ok0").brake

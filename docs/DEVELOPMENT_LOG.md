@@ -1,5 +1,87 @@
 # Overlay LoL — Development Log
 
+## 2026-12-17 — Shaco field test: stuck Anvil cards, unread windows, Big Shot C
+
+- The PC ran 2d351f0 (6 commits behind: no 81a64f7 Anvil fix, no a482903/24c0ed1 pick inference). Logs of 3 games (16-17/12 night).
+- Stuck cards: a cards-seen augment window opened on Stat Anvil cards at level 17 read nothing (Anvil titles partial) and stayed open 3 min 21 s (75 of 89 ticks without cards). Such a window now closes after 3 consecutive ticks without cards (`augment.unread_window_close`, ocr_window reason `cards_gone_unread`). An Anvil offer with no full read of its cards for 8 s now closes too (`anvil.offer_expired`): the absence count only ran on ticks that reached the OCR.
+- Slow reads: twice 41-64 s of `titles_unidentified` with cards on screen, then an instant read after the cards left and came back. Not proven from the logs; with `ocr_debug_screenshots` on, the title crops of the 3rd and 8th unidentified tick are now kept.
+- Big Shot on Shaco (AramHex 16.24): 43.4 % vs Shaco 47.6 % -> brake -> C (#84/143). Shaco crit items win ~44 %, AP ~53 %. Owner 17/12 (card): style augments (data/augments/style_baseline.json: crit, AD, AP) on champions bought both AD and AP (>= 20 % each) are measured against that style's win rate on the champion (backend/tierdb/style_baseline.py). Big Shot Shaco C #84 -> A #35. Offline 16.24 run (no roles/heuristic): owner gold 160/179 -> 160/179, arammayhem 117/180 -> 117/180; 230 tier changes in 21 champions (105 up, 125 down). BUILD_VERSION 12.
+- Choosing such an augment now moves the build to that style when the champion has a measured build of it (Big Shot -> AD); stat-only augments still do not.
+- Tests: tests/test_field_shaco_1712.py, tests/test_style_baseline_1712.py.
+
+## 2026-12-15 — Journal says why an augment offer was not drawn
+
+- Field 15/12 (Shaco, level 7): the server read the three cards and attached tiers (one owner pick) but the page sent no `tierdb.offer_shown` at all, so the journal could not say why nothing was drawn. Cause not proven.
+- The page now reports `tierdb.ui_error failed parse|render|hud` when a server message cannot be parsed or rendering throws, and `tierdb.offer_shown skipped no_active_offer` when the scan window is open but the latest ledger offer is not visible.
+
+## 2026-12-15 — Anvil overlay no longer sticks after the pick
+
+- Cause (PC logs, 15/12 evening): with no card background on screen the anvil ScreenWatcher returns "unchanged" (stage `cards_absent`), and `run_anvil_check` handed back the previous popup's shard ids. The server read that as `titles_matched`, reset the absent counter or reopened the offer, so the anvil panel stayed up for minutes.
+- Fix: `run_anvil_check` returns `no_augments` when the last scan stage is `cards_absent`; every anvil close (presence fade, ambiguous cursor, absent ticks) records `anvil_closed_ids` so the same three shards cannot reopen the offer.
+- Test: `tests/test_anvil_stale_slots_1512.py`.
+
+## 2026-12-15 — No Mana, No Problem on mana scalers
+
+- Field 15/12 (Ryze): No Mana, No Problem rose to A ("keeps scaling your AP") on a champion whose abilities scale with bonus mana (wiki Mana page). New rule K11m (-1 on @MANA_SCALERS) and the AP-scaling rules for this augment now skip those champions (SCALE_AP_NM, SCALE_AP_HIGH_NM). Lich Brain (flat AP + per level) stays S on Ryze (measured). Gold 166/179, arammayhem 122/180, holdout 0.577.
+
+## 2026-12-15 — Shred is never "does not use these stats"
+
+- Field 15/12 (Ryze): Erosion (armor and MR shred) read "your build does not use these stats" because its parsed vector was lethality + pen and Ryze buys no pen items. Curated Erosion = pen 0.7, and a pen-only augment never gets the negative build-fit vote (shred helps any damage dealer). Gold 166/179, arammayhem 122/180, holdout unchanged.
+
+## 2026-12-15 — Pick inferred when the cards fade through "mixed"
+
+- Field 15/12 (Ryze, first pick): after the click the title bands read "absent" once and then "mixed" for 8 s, so the two consecutive absent probes never came and Alt+N was needed (same as the Lux "Pick not seen"). Second pick of the same match: only "mixed" for 3 s, no absent at all. Now cards that were present and then read only absent/mixed for 2.5 s (`FADE_S`; "mixed" with the cards up never lasted more than ~0.4 s) also close the offer; the pick is the card under the cursor in the second before the last "present" probe. Not while the shop is open (it covers the cards). Diagnostic `augment.presence_probe ok faded`.
+
+## 2026-12-15 — Kit conversions from the wiki in the Anvils
+
+- Owner 15/12 ("na wiki podes confirmar ... para nao ter que apontar tudo"): `data/champions/stat_conversions.json` lists kit conversions checked on the League wiki, with the shard math. `anvil_stats.with_crit_room` applies them (replaces the Yasuo/Yone/Jhin constants): Pyke health -> AD (0.75 of an AD shard), Vladimir health <-> AP, Rammus armor/MR -> AD, Galio MR -> AP, Malphite armor -> AP, Jhin AS -> AD, Yasuo/Yone/Senna crit past the cap -> AD/life steal, Tryndamere crit counted with full Fury (+50%).
+- Checked, no change: Ashe, Nilah, Kalista, Kog'Maw, Ryze (no mana shard).
+- Full pass through the wiki stat pages (Critical strike, Health, Health/Scaling, Armor, Magic resistance, Attack speed, Mana): Zeri added (60% of bonus attack speed past her 1.5 cap becomes AD, `as_cap`); health/armor/MR scalers have no ratios on those pages and already rank defence first in the measured demand, so no change.
+- Stat order changes on the PC export: Pyke ad>hp>lethality>ah; Malphite ap>armor>hp>ah; Galio mr before armor; Jhin ad>as>crit>lethality; Senna/Tryndamere at full crit drop crit. Augment gold sets unchanged by construction (Anvils only).
+
+## 2026-12-15 — Crit shard worth the crit still missing
+
+- Owner 15/12 (Yasuo/Yone: Infinity Edge plus one crit item already reach 100%): a Crit shard is worth the crit still missing to the cap, read from the Live Client `critChance` (Yasuo/Yone show the doubled value). Above 90% it keeps 5% of its value. Applied to the popup estimates, "Stat order" and the build panel, including the Jeweled Gauntlet boost (`anvil_stats.crit_room` / `with_crit_room`).
+- Pyke (bonus health -> AD) left as is: no owner answer.
+- Conversions (wiki, checked 15/12): Yasuo and Yone double crit and turn every 1% over 100% into 0.5 bonus AD, so past the cap a Crit shard keeps 0.73 of an AD shard's worth (silver: 8% -> 16% -> 8 AD vs 11 AD). Jhin gets +0.3% total AD per 1% bonus attack speed, so an AS shard is valued at 0.8 of an AD shard; his crit still stops at 100%.
+
+## 2026-12-15 — Melee + ranged champions
+
+- Owner 15/12: Nidalee, Elise, Jayce, Gnar and Kayle (melee before 6) have a melee and a ranged form, so range rules must not read them as one or the other from the live attack range. New list MIXED_RANGE in synergies.json; `range_lt`/`range_gte` are false for them (Draw Your Sword is no longer blocked when the live range shows the melee form).
+- Range review: the only range-based rules are S50 (Draw Your Sword, live attack range) and the Serpent's Fang weight by role (mage/marksman). Glass Cannon S29r, Skilled Sniper and From Downtown use curated poke lists (Jayce, Nidalee kept: they poke in ranged form). Thornmail rules depend on enemy healing/auto-attacks, not on our range.
+
+## 2026-12-15 — Kayn form from the items bought; Cassiopeia without boots
+
+- Owner 15/12 ("sim"): a permanent form that changes the build is read from the finished items bought (`data/champions/forms.json`, `backend/engine/champion_forms.py`). Kayn: Black Cleaver, Sterak's, Sundered Sky, Spirit Visage, hydras... -> Rhaast (reference Sundered Sky > Black Cleaver > Sterak's > Death's Dance > Spirit Visage > Maw; bruiser stat demand for Anvils); lethality items -> Shadow Assassin (measured data kept). Ties and no markers: no guess. Overlay line "Form: Rhaast (from your items)"; diagnostic `build.champion_form`.
+- Step 2: `_probe_form_abilities` records per slot whether the Live Client ability name changes after the transform (event `champion_form_probe`, enums only; names go to the console log). Detection through the Live Client is switched on only after a real Kayn game confirms it.
+- Owner 15/12: forms that toggle during the game (Gnar, Shyvana, Kai'Sa, Udyr, Nidalee) are out of scope.
+- Cassiopeia cannot buy boots: no boots line and no boots swap (`NO_BOOTS`); the data had Sorcerer's Shoes.
+
+## 2026-12-15 — Glass Cannon on long-range champions with self-peel
+
+- Owner 15/12: long-range champions with self-peel (CC, shield, blink) stay safe behind, so Glass Cannon's health cap costs little. Rule S29r (+1, situational so it also applies to champions with their own data) on the new list LONG_RANGE_SELF_PEEL (LONG_RANGE_POKE minus Kog'Maw). Owner exception: Lux + Glass Cannon = B.
+- Measured: owner gold 166/179, arammayhem 122/180, holdout τ 0.576 unchanged (no labelled pairs touch Glass Cannon). Shown tier moves D -> C on Ashe, Caitlyn, Ezreal, Heimerdinger, Vel'Koz, Ziggs and C -> B on Jayce, Xerath; the rest stay D (data far below).
+
+## 2026-12-15 — Popularity weight 2 in the augment list (owner decision)
+
+- `popularity_pp` 1 -> 2 (owner card 15/12). Measured with the OP cap: owner gold 164 -> 166/179, arammayhem 123 -> 122/180, holdout τ 0.609 -> 0.576, top-5 4.46 -> 4.23 pp; top-8 overlap with OP.GG 10 -> 15/30. OP per champion 6-9.
+- BUILD_VERSION 11 so the desktop rebuilds its export.
+
+## 2026-12-15 — OP comes from the list, not from context
+
+- Context bonuses (build fit, synergy, affinity, combos) could raise an S augment to OP, giving 6-13 OP per champion (median 8). Now an augment is shown as OP only when its list tier is OP; owner picks keep their tier (`_cap_context_op`, diagnostic `tierdb.op_cap`).
+- Measured with `scripts/evaluate_all_together.py`: owner gold 164/179 and arammayhem 123/180 unchanged, holdout τ 0.609 / top-5 4.46 unchanged; OP per champion 6-9 (median 7) over 30 champions.
+- Top-8 overlap with OP.GG (Teemo, Ezreal, Katarina, Lux) is 10/30 at a93f291, today and with no context, so context bonuses are not the source of the gap. Raising the popularity weight to 2 gives 15/30 and gold 166 but holdout τ 0.576; left to the owner.
+
+## 2026-12-15 — Site matrix: arammayhem.com combos, mechanic pairs, swap slots
+
+- Owner 15/12 chose all site-matrix rules R1-R14 + B1. Only CC BY / permitted data is used: arammayhem.com's `/data/v1/latest/*.json` (CC BY 4.0, pick rates, combos, items). Their page win rates, tiers and builds are not under the licence and are not used.
+- R14: 21 synergy rules used Arena-only augment names (never offered in Mayhem); removed, the rest cleaned. R5-R13: mechanic pairs from the wiki (Jeweled Bracelet↔Gauntlet, Ice Cold↔Don't Blink, Ethereal Weapon↔Mystic Punch +1; Glass Cannon blocks HP augments; Ominous Pact -1 with mana/haste; Back To Basics blocks ultimate augments) and three packages.
+- R2-R4: `backend/tierdb/arammayhem.py` snapshots the dataset per patch (max daily, licence string checked) and `backend/engine/augment_combos.py` applies tags after affinity: trap -1 (never E, blocks win), god/strong +1 only without champion games. Switch `ARAM_ORACLE_ARAMMAYHEM_COMBOS`.
+- R1: `data/augments/arammayhem_gold.json` (180 pairs, 27 bad) as a second gold set.
+- B1: each alternative carries `replaces`/`replaces_slot` (late slots 4-6 not bought; defensive takes a defensive slot).
+- Measured on the 14/12 PC tierlist with the combo step simulated: owner gold 158/179 unchanged (no labelled pair moves); arammayhem gold 115 → 123/180 (bad in C- 13 → 21/27, good in A+ 102 unchanged: +1 from the borrowed cap C only reaches B). Circular, since the tags are that set's source. Holdout and builds unchanged: no export or build-list code changed.
+
 ## 2026-11-25 — Kit synergies K1-K34, priors vs situational rules
 
 - Owner 25/11 approved the separation: rules that depend only on the champion (kit lists, role, resource, CC count) are priors and apply only when the augment's tier does not come from the champion's own games (role/global/borrowed); with champion games their effect is already in the ΔWR and adding it would count it twice. Rules on chosen augments, build, allies, spells or range stay situational inside the ±3 pp cap. Blocks always apply. An explicit `use` field wins; otherwise the condition keys decide.
@@ -1468,3 +1550,211 @@ Use a date/time in Europe/Lisbon, branch/PR, files changed, why, test command an
 
 - `data/augments/mayhem_catalog_wiki.json`: 244 names + rarities from wiki.leagueoflegends.com (CC BY-SA 3.0, confirmed via the wiki's siteinfo API), attribution in THIRD_PARTY_NOTICES. Validation reference only.
 - Cross-check: AramHex 16.23 lists 237 augments; 4 rarity disagreements (Terror, BONK!, Pin Cushion, Flow of Spirit). 10 entries of `curated_effects.json` are not Mayhem augments on the wiki (Arena-only or removed): Fallen Aegis, Grievous Venom, Holy Fire, Lightning Strikes, Quantum Computing, Slow Cooker, Tormentor, Twice Thrice, Warmup Routine, Vampirism.
+
+## 2026-12-13 — Field fixes after the owner match on a23ac74 (PR #110)
+
+- Logs: four-card offers WERE read (`four_titles_detected`, `augment.four_cards ok/verified count=4`, `tierdb.offer_tiers` count 4) but the HUD got `offer: null`: `buildHudModel` required a three-slot ledger entry (`activeOffer()`), which a four-card offer never has, and the panel hides its own augment list while the HUD is alive, so nothing showed anywhere. Fix: a four-card `hudOffer` is gated by `fourOffer(data)` instead.
+- Build drawer: beside the shop it still covered the shop; it now sits in the top-right corner (`drawerPosition` ignores the shop rect).
+- Tests: new JS test (RED without the fix, GREEN with it); JS 110/110, HUD Python 1166 passed. Native: NOT TESTED.
+
+## 2026-12-13 — Field: only the first offer showed (match on bea82d1, PR #110)
+
+- Logs: offers 1 and 2 were read and picked by the cursor probe. At 20:52:59 cards appeared at level 10 (`ocr_window opened cards_seen`) with both ledger offers confirmed: the verified titles raised `offer_closed` inside `_ledger_verified_titles` (swallowed), so the page and HUD had no offer to show for the rest of that window. Fix: `OfferLedger.open_extra` gives off-schedule cards their own offer when no offer is open (takes the next scheduled slot); `_open_augment_scan` fences it to a new epoch and records `augment.extra_offer ok/cards_seen`.
+- Offer 2 (level 7): a poll_tick + JS replay of detect, cursor pick, next-level detect shows it on its epoch and in the HUD model; its short visibility (3 s detected, then hover/verifying until the pick at 20:50:17) is NOT explained by the logs. NOT reproduced.
+- Tests: 2 new Python (extra offer RED without the fix), 1 new JS; JS 111/111; Python 2487 passed, 7 failed that also fail without this change (boot/build/item pool/slot OCR, local environment).
+
+## 2026-12-14 — Field review of the 13/12 evening matches (PR #110)
+
+- All evening matches ran bea82d1 (one `session_start` at 21:07); e7077a5 (extra offers) never ran in a match. Scheduled offers were read (`titles_detected` / `four_titles_detected`) in almost every window; whether the page drew them is not observable (render acks are deduplicated), so `tierdb.offer_shown` now reports ok/rendered or the closed gate that hid an open offer (ocr_mismatch, not_visible, epoch_mismatch, stale, not_detected, no_named_slot).
+- 23:25:15 cursor pick, same cards read 23:25:20: an extra offer over titles sharing two with the offer just closed is dropped (`_drop_replayed_extra`).
+- HUD 20% smaller (`HUD_SCALE` 0.8, tag width 0.235 h), Buy next capsule below the top score bar (0.095 h), drawer below the top-right score strip (82 px at 1080p).
+- Tier data check (16.24 export): Ethereal Weapon is E (#53 gold) on Ryze, OP #1 gold on Teemo and Katarina; Thread the Needle is C on Katarina; 90 of 328 Mayhem augments have no tier row.
+- Tests: JS 112/112; Python 2488 passed, the same 7 local failures as before. Native: NOT TESTED.
+
+## 2026-12-14 — Owner-approved proposals 1-3 and four-card detection (PR #110)
+
+- Proposal 3 (b6733eb): against a team with magic or physical pressure >= 0.75 the first planned resistance item moves to the first open slot after slot 1 (`_defence_first`); Fiora vs full AP now plans Spirit Visage second.
+- Proposal 1 (54b24b4): `LEVEL_CAP["borrowed"]` is A (was E). At load, an augment with no games on the champion is placed by its class/global effect in the champion's own list (`_place_borrowed`), so its tier follows that position, at most A; its rank stays after the champion rows. Synergy blocks still show E. Labels: "Few data on X" / "class/global estimate".
+- Proposal 2 (ad0574a): `data/augments/affinities.json` (champion x stat groups, augment -> stats) and `backend/engine/augment_affinity.py`. An affinity raises the shown tier to one step above the list tier at any data level, never lowers it, never beats a block (`tierdb.affinity ok/raised|signal_only`). Starting lists are the owner's examples; the research catalogue replaces them.
+- Four cards (logs 13/12): verified counts 4, 3, 2, 3, 2 over one offer and nothing after a reroll, because the whole four-card tuple had to read identically twice. Each card is now verified on its own (`_merge_four`): two agreeing reads accept a card, an unreadable read never erases it, a rerolled card replaces the old one after two agreeing reads. At 23:51 a four-card offer missed the gap colour test and the three bands read nothing for five minutes: after 3 such ticks the four bands are read once (`_four_titles_fallback`). `augment.four_slot_unread` reports which card (1-4) is still unread.
+- Tests: JS 112/112; Python 2497 passed, the same 7 local failures. Native: NOT TESTED.
+
+## 2026-12-14 — Owner overrides, popular floor 2 pp, owner gold set (PR #110)
+
+- Miss Fortune + Vulnerability: 3rd most picked on MF (279k games), -1.2 pp in the model, outside the 24/11 popular floor (-1.0 pp). Holdout 16.23 -> 16.24 of six variants: floor 2 pp keeps next-patch top-10 ΔWR at +4.88 pp (rho 0.879 -> 0.876) and lifts it to A (#41); a pick-rate prior costs 0.7-1.8 pp of top-10 ΔWR and still leaves it at #13-#36. Owner chose option 3 (14/12).
+- `popular_floor_pp` 2.0 (rebuilt locally as run 9; MF + Vulnerability A #40).
+- `data/augments/owner_overrides.json`: owner tier per champion + augment id (MF + Vulnerability OP, Nidalee + Skilled Sniper S), applied at load (`data_tier` keeps the data), shown as "owner's pick"; only a synergy block still shows E (`tierdb.owner_pick ok/applied|blocked`).
+- `data/augments/owner_gold.json` + `scripts/evaluate_owner_gold.py`: owner good/bad labels; the data tier agrees on 3/6 labelled pairs now (2/6 before the floor change). 16 pairs from the catalogue thread wait for labels.
+- Tests: JS 112/112; Python 2501 passed, the same 7 local failures. Native: NOT TESTED.
+
+## 2026-12-14 — Popularity term in the augment list (owner option 1, PR #110)
+
+- `AugmentTierConfig.popularity_pp` 1.0 and `rare_penalty_pp` 3.0: list effect += pp * ln(games / champion median games), log clipped to +-3, the rare weight below the median (`_popularity`). Chosen by the owner after a side-by-side on the owner gold set (good>=A 116 -> 153 of 169, bad<=C 1 -> 5 of 10) and the 16.23 -> 16.24 holdout (top-10 ΔWR +4.88 -> +4.05 pp, rho 0.876 -> 0.745). This overrides the 24/11 decision not to weight popularity.
+- Local rebuild run 10: gold agreement 121 -> 158 of 179; 3756 pairs changed tier on the 50 most played champions; Miss Fortune + Vulnerability data tier S (#19). Previous export kept as tierlist.before-popularity.json.
+- Tests: Python 2502 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Few-data augments capped at C (owner, second pass, PR #110)
+
+- `LEVEL_CAP["borrowed"]` A -> C. Few-data = 0 games of the augment on the champion in ~15M AramHex matches; none of the 150 OP.GG top-3 augments of the 50 most played champions is few-data. They still rank after every measured augment; a kit affinity may lift one a single step past the cap (`_apply_affinity`). A 16.23 -> 16.24 check of the estimate found only 3 pairs that gained games, too few to calibrate.
+- Local export unchanged (the cap applies at load): few-data tiers C 15509, D 1061, E 8.
+- Tests: Python 2509 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Four-card pitch and augment-driven items (PR #110)
+
+- Owner: with four cards the left card stayed unread. `four_title_bands` now uses the measured four-card pitch (`_FOUR_PITCH`, 461.4 px at 1353 px client height) instead of the three-card one; the left band moved ~7 px and the outer bands now sit on the measured centres.
+- Proposal 4 (owner yes): `backend/tierdb/augment_items.py` + `data/augments/augment_items.json` (catalogue rules AI1-AI20; AI3 folded into AI2, AI21 not implemented). A chosen augment pulls the best-ranked rule item to the first unbought slot (slot 2+, slot 1 for item-upgrade augments) when that item ranks in the top half of the champion's measured list; at most 2 pulls; `items.augment_pull` diagnostics; payload `augment_pulls`. Examples: Kai'Sa + Ethereal Weapon -> Nashor's Tooth 2nd; Jinx + Upgrade Infinity Edge -> IE 1st.
+- Tests: Python 2514 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Four-card mode holds for the whole offer (PR #110)
+
+- Field (test match, code d2522e3): the offers at 13:27 and 13:44 were never read. The gap colour test passed on single frames only; the next tick fell back to the three-card path, which wiped the partial four-card reads (`_four_last`/`_four_offer`), and the fallback streak restarted at 0, so two agreeing reads never happened. `ScreenWatcher._four_sticky`: once an offer is seen as four cards it is read through the four bands (both reads of a tick) until the card cue says absent. Regression test fails without the change.
+- Offers at 13:31 and 13:36 were read (four titles, tiers attached), but the journal cannot say whether the overlay drew them: render acks are de-duplicated per feature across the match. `feature_diagnostics.forget` now resets the offer read/render features each time a scan window opens.
+- Tests: Python 2514 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Reference build slots 4-6 follow the core damage kind (PR #110)
+
+- Owner report "Rite of Ruin on Yasuo is an AP item": not a bug. It is the most bought Yasuo item in the AramHex data (16.24: 850,747 games, 63.7% held-item WR; Infinity Edge 566,459 games, 58.2%) and sits in the measured core. Augment rules did not add it.
+- The check found a real mix-up elsewhere: slots 4-6 come from the overall item ranks, which blend build styles (Nasus: Blackfire/Liandry/Rylai core, then Shojin/Endless Hunger/Trinity). `reference_build(damage_kind=...)` + `damage_kind_from_tags` (SpellDamage vs Damage tags): with 2+ core items of one kind, tier and stat slots skip items of the other kind; core items are kept. Local run 11: 10 references changed (akali, ashe, ezreal, nasus, sylas, trundle, udyr, vladimir, volibear, warwick); gold agreement unchanged at 158/179. Previous export kept as tierlist.before-style.json.
+- Tests: Python 2516 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — AD+AP hybrids may mix item kinds (PR #110)
+
+- Owner: "Ezreal can mix, AP on abilities and AD on autos and Q". `data/items/hybrid_champions.json` (catalogue axis HYBRID_AD_AP final >= 2: corki, ezreal, jax, kaisa, katarina, kayle, kogmaw, shyvana, udyr, varus, volibear, warwick, yone) skips the damage-kind filter. Local run 12: ezreal, udyr, volibear, warwick back to their earlier references; akali, ashe, nasus, sylas, trundle, vladimir keep the filter.
+
+## 2026-12-14 — Owner item exclusion: Rite of Ruin on Yasuo (PR #110)
+
+- Owner (with an OP.GG 16.24 all-regions screenshot): Rite of Ruin only fits AP Yasuo. AramHex (CN) 16.24: in 73% of Yasuo games (850,747 of 1,160,766), 52% of Yone, 16% Sylas, 4% Tryndamere, <=2% everywhere else including AP mages; the three most played Yasuo cores pair it with Yun Tal Wildarrows and Death's Dance. Not an id mapping error (item_info tags match, the pattern is champion specific). Kept as an owner exception: `data/items/owner_item_exclusions.json` removes it from Yasuo's item tiers, cores and reference build (`_owner_item_exclusions`). Yone keeps it (not asked).
+- Local run 14: Yasuo reference Phantom Dancer, Yun Tal, Death's Dance, Infinity Edge, Spirit Visage, Endless Hunger. Tests: Python 2518 passed, the same 7 local failures.
+
+## 2026-12-14 — 30/11 style builds ported to this branch (PR #110)
+
+- The coordinator's OP.GG check (14/12) found only 45% of our build items in the OP.GG top 6 (66% on 30/11). Cause confirmed: 5bb4ab2 (owner-approved changes 2-6 of 30/11: style by purchase share, slots 4-6 by share, Tear by cores, quest cap) lived only on feat/tierdb-items-builds-anvils and never reached this branch. Cherry-picked (8b6b912), conflicts resolved with the damage-kind filter, owner exclusions, popularity term and augment pulls; BUILD_VERSION 6.
+- Local run 15, measured against the OP.GG 16.24 top 6 for the 50 most played champions (measure only, no OP.GG data in the product): 141/300 (47%) -> 181/300 (60%); first-choice boots 36/50 unchanged. Endless Hunger in references 20 -> 5, Rite of Ruin 3 -> 1 (Yone). Remaining gap is mostly CN purchase majorities: AP Ashe (Malignance 71% of CN games), AP Miss Fortune (Blackfire 76%), AP Kai'Sa, AP Ezreal, AP Maokai/Trundle.
+- Tests: Python 2526 passed, the same 7 local failures; JS 112/112.
+
+## 2026-12-14 — Mage boots, Endless Hunger in the match, Tear check
+
+- Boots (`item_tiers.default_boots`): an AP build on a non-support defaults to Sorcerer's Shoes when it is played on the champion; Gluttonous Greaves is never the default (CN favourite). Enemy CC / physical rules still swap live. OP.GG first-boots match 36 -> 38 of 50 (Ryze, Lillia now Sorcerer's; Lucian Berserker's, Graves/Hecarim Mercury's, Zed Ionian).
+- In-match choices follow purchase share: the export carries `by_share` (order only, no counts); adaptation strength, the follow-owned ranking and the first "next item" option use it ("most bought option left"). The tier rank's win-rate term lifted late items such as Endless Hunger.
+- The "more vamp for your sustain" swap only uses vamp items in the champion's top 10 by share: Endless Hunger no longer replaces Collector on Darius or Hollow Radiance on Dr. Mundo before the match.
+- Endless Hunger over the 50 OP.GG champions: references 5 (Yi, Corki, Hecarim, Zed, Lee Sin: 13-70% of CN games), adapted +Sett (17%), first "next item" option 4 (Graves, Gangplank, Jayce, Jarvan). Was 20 references on 13/12.
+- Tear: the CN data barely buys it (Manamune on Smolder 1%, Corki 2%, Ezreal 7%); references keep Manamune on Varus, Jayce, Hecarim and Archangel's on Ryze. No change; owner decision pending.
+- BUILD_VERSION 7. Tests: Python 2530 passed, same 7 local failures; JS 116/116.
+
+## 2026-12-14 — AramMeta blended into the item data (owner approval 14/12)
+
+- New `backend/tierdb/arammeta_blend.py`: each champion with a local AramMeta 16.24 snapshot gets its finals, boots and cores mixed as populations, AramMeta put on the AramHex scale of the champion and weighing 0.5 (global >= CN). Unlisted items count as zero in AramMeta; an unreadable file leaves the champion on AramHex. Off with `ARAM_ORACLE_ARAMMETA_BLEND=0`. Augments unchanged (AramHex only). "Data: AramMeta" already shows with the build and tiers.
+- Snapshot: 50 champion files fetched once for patch 16.24 (2 s apart, the measured champions) plus the ones already played; 56 champions blended. Others still fetch when played (one file per champion per patch).
+- OP.GG top-6 match (measure only), run 17: 181/300 (60%) -> 202/300 (67%); first-choice boots 38 -> 39 of 50. Tear family now in Ezreal (AD, Manamune), Corki (Manamune), Maokai (Winter's Approach) besides Varus, Jayce, Hecarim, Ryze. Ashe and Miss Fortune stay AP: AramMeta also has Malignance 60% / Imperial Mandate 54% on Ashe.
+- BUILD_VERSION 8. Tests: Python 2532 passed, same 7 local failures; JS all pass.
+
+## 2026-12-14 — Full inventory of components; boots slot late game
+
+- Owner field report: with six slots of components the overlay said "Inventory full" although no item was finished. `slot_blocked` came from the legacy engine's next item; now `_align_next_with_mayhem_build` first looks for the first planned item (tier list build) that uses an owned component and makes it Next ("builds from your components", remaining cost after the components).
+- Late game the boots slot takes a 6th finished item: with five finished items plus boots, `mayhem_build.boots_swap` names the most bought item on the champion (AramHex + AramMeta order) of the build's damage kind, preferring move speed; Next becomes "sell <boots>: move speed and more power". Ryze: Cosmic Drive; Lucian: Navori Flickerblade.
+- Tests: tests/test_full_inventory_1412.py.
+
+## 2026-12-14 — Poke and ultimate affinities; style switch and upgrade augments checked
+
+- Owner field notes: `data/augments/affinities.json` gains `long_range_poke` (Skilled Sniper; LONG_RANGE_POKE >= 2 in research/CATALOGO_STATS_CAMPEOES_2026-12-14 plus Jayce, Ezreal: 21 champions) and `ultimate_key` (Can't Touch This, Ultimate Revolution, Ultimate Unstoppable, Fey Magic, It's Killing Time, Ultimate Recursion, Ultimate Awakening; ULT_FOCUS >= 2 or key ability R: 49 champions incl. Katarina). Runtime +1 tier (Skilled Sniper on Nidalee C -> B, Jayce D -> C).
+- Checked: buying AP or tank first switches Maokai and Malphite between their AP and tank builds (both ways).
+- Item-upgrade augments: with the item in the champion's build they sit mostly A/B (Upgrade IE A 12, B 11, C 11; Stormsurge S 7, A 15); low where the item is not built (borrowed, cap C). Time Warp: Heartsteel, Upgrade Hubris and Upgrade Thornmail have no AramHex 16.24 data, so no tier shows.
+- Owner 14/12 ("Heartsteel quest on a Heartsteel champion is OP"): `owner_overrides.json` gains `item_rules`; `runtime._apply_item_rules` shows Steel Your Heart (1152) as the owner's OP pick on the 62 champions whose reference or style build has Heartsteel (data disagrees on Soraka, Hecarim). Time Warp: Heartsteel has no data, so no tier yet.
+- Owner 14/12 ("mantém sim, pelo menos em A"): Soraka and Hecarim keep Steel Your Heart at OP; item-upgrade augments are at least A (owner's pick) where the item is in the champion's build: `item_rules` with `floor` for Upgrade Collector, Death's Dance, Infinity Edge, Ravenous Hydra, Sundered Sky, Stormsurge, Zhonya's, Hubris, Mikael's and Time Warp: Heartsteel. Upgrades without data get an owner entry at A where the item is built (Hubris 31 champions, Time Warp: Heartsteel 62). Better data tiers are kept.
+- Owner 14/12 ("max HP damage is good for tanks, e.g. BotRK, Liandry's"): with >= 2 enemy tanks, Blade of The Ruined King and Liandry's Torment get a +1.5 match bonus in the adaptation and "next item" options ("max-health damage vs enemy tanks"; they already lead the anti-tank list), and the augments Magic Missile and Holy Fire (percent max-health damage) get the enemy vote +1 in the situational score.
+
+## 2026-12-14 — Rerolls: the new card is read; a reroll hint now reaches the HUD
+
+- Owner report "rerolls do not work / it does not appear". Last match log (19:27-19:47): 5 rerolls, each new card read 2-6 s after the reroll animation and the offer re-rendered with the ledger in agreement (`ocr_mismatch` then `rendered` in the same tick). During those seconds the old card stays hidden on purpose (no tier for a card that is gone).
+- New JS test: a reroll (transition, verified read, ledger update) replaces the card name in the HUD model, not only in the side panel.
+- Gap found: the only reroll hint (`ranker.should_reroll`) needs a legacy fit score on all three cards, which tier-list offers rarely have, and the HUD model never carried it. Now each HUD card with a shown tier C or worse gets a "Reroll" chip once every card on screen has a tier; the best card is never flagged (fallback). Four-card offers too; Stat Anvils excluded.
+
+## 2026-12-15 — BONK! on Nasus: OCR misread of "!" (owner report)
+
+- Owner: BONK! was not recommended on Nasus. The data is right: Nasus BONK! is OP, #2 of 164 (gold), and the in-match adjustment keeps it OP. The strict title matcher needed ratio >= 90; OCR often reads "!" as I, 1, l or |, and "bonki" vs "bonk" is 89, so the card was never identified and got no tier. Probable cause (the logs do not keep OCR text).
+- `slot_title_ocr.strict_match_title`: a run of 1/l/| glued to an all-caps word is read as "!" letters, catalog titles with "!" get an "i" alias of the same augment, and the margin compares against the best other augment. Covers BONK!, BEES!!!, Stats!.
+- Tests `tests/test_bang_titles_1512.py` (10). Python 2549 passed, same 7 local failures.
+
+## 2026-12-15 — Augment packages (owner P1 after the YOUR.GG comparison)
+
+- Comparison with YOUR.GG (50 champions, EUW, read on its public pages; nothing copied): augment top 10 overlap 6.8/10, owner gold list ties (ours 86/167 good pairs in the top 10, theirs 82). Their "best augment synergies" are global co-occurrence lists; only 2 of their 583 pairs existed as our chosen-augment rules.
+- Owner chose P1: `synergies.json` gains `packages` (tank/HP, on-hit, crit, haste, mana, heal/shield, burn, AP scaling). Members come from the augment descriptions. `SynergyTable` expands each package into a situational rule: once one member is chosen, the others move +1 step (same cap; blocks still win; `settings.packages_enabled` switch).
+- Tests: 2 new in `tests/test_augment_synergies.py`. Full suite: same 104 local failures/errors as before the change (network to ddragon/CDragon blocked here, missing local files), no new ones.
+- Not validated on data: AramHex has no augment-pair counts, so the +1 cannot be measured on a holdout; it needs the owner's local history or a pair dataset. Native match NOT TESTED.
+## 2026-12-15 — Ideas ported from Yhprum/mayhem-tracker (MIT): game by id, soak, queue 2400
+
+- Owner approved P1–P3 after a comparison with Yhprum/mayhem-tracker (commit 06b7f71). Credit and MIT notice in `THIRD_PARTY_NOTICES.md`.
+- P1: the LCU match list is cached for the whole client session, so the post-game reconcile could miss the game that just ended. `_finish_match` now passes the gameflow game id; `_postgame_reconcile` calls `history_import.import_game_by_id` (`/lol-match-history/v1/games/{id}`, stores all 10 players and our game) and only falls back to the list without an id. Retries 2/5/15/60/120/120 s (~5.5 min, was 20/40/60 s). A game without augment offers is still imported by id.
+- P2: `participants` gains `damage_taken` (`totalDamageTaken`) and `damage_mitigated` (`damageSelfMitigated`); older databases get the columns on open. `impact.py` adds the owner's 14/12 third term z((taken + mitigated)/min), only for rows with both fields (older rows add 0). Metric id `z_damage_plus_heal_shield_plus_soak`. `damageSelfMitigated` in the LCU payload is not yet confirmed on a real game.
+- P3: `history_import.is_mayhem` accepts queue 2400 only; the gameMode fallback applies only when the queue id is missing, so 2450 ("Mayhem Classic") stays out of the tiers.
+- Tests: history import, participants (incl. old-database migration), post-game reconcile by id, impact soak term. Python 2534 passed, 48 skipped; 10 local errors in `test_bang_titles_1512.py` need the `augments_v8_16.24.1.json` cache (not in this checkout), unrelated.
+- Next: one real game to confirm the by-id capture and that `damage_mitigated` is filled.
+
+## 2026-12-15 — augment packages from the 12 categories (owner "sim")
+- New packages from our own hand classification of the 245 Mayhem augments (research/categorias/): ally support (PK_HEAL_SHIELD, 20), AP (16), crit (13), AD (8), mana (6), immobilize trigger (6), burn (3). Broad categories (mechanic, damage amp, economy, wide on-hit/tank/haste/self-sustain) stay filters only.
+- Fixed: 7 Arena-only names in packages (Slow Cooker, Twice Thrice, Lightning Strikes, Critical Missile, Holy Fire, Tormentor, Feel the Burn) and "Steel Your Heart" → "Quest: Steel Your Heart" (never matched). New test checks every package member against the Mayhem catalog.
+
+## 2026-12-15 — Builds: hybrid / bruiser styles, core items, final forms (owner B1-B5, playaram.gg comparison)
+
+- B4: AD / AP / tank split hybrid builds in three (Trundle, Xin Zhao, Sylas). Two archetypes are read from the most played cores: `hybrid` (a core item with AP plus attack speed, AD or crit, never mana regen) and `bruiser` (tank item without mana regen plus AD or AP). Each archetype with enough share gets a build: its top core, then finals of the core's own damage kind, never reactive items. The default style becomes the archetype when it is the most played kind of core. ap / ad / tank stay for in-match switching. Switch: `ItemTierConfig.archetypes`. style_build CHECK widened with a table migration.
+- Measured on the 16.24 snapshot (playaram main builds for 50 champions are only a comparison, nothing copied): items equal 217 → 220/250; OP.GG top-6 195 → 200/300. 24/173 champions change default style (12 hybrid, 12 bruiser).
+- B2: the export marks up to 2 core items per style. B3: Manamune, Archangel's Staff and Winter's Approach show "→ final form" (backend/tierdb/item_forms.py). B1: the Tier list tab shows up to 3 builds per champion with share rounded to 5 % (no win rate or game counts, decision 23/11).
+- B5: no change. Thornmail is reactive by the 30/11 decision (situational against AD/healing), so Jak'Sho fills that slot in base builds.
+
+## 2026-12-15 — DeepARAM knowledge behind a flag (owner "aprovo")
+
+- New `scripts/import_deeparam.py` imports only DeepARAM's own MIT files (commit 2ffb6c3): 614 augment pairs (`augment_synergy_rules.json`, points in win-rate points), 99 hand-checked champion x augment kit interactions (57 confirmed), item slot counts per champion from the author's own 1,318-game archive. Nothing derived from AramHex or Tencent. Output `data/augments/deeparam.json`, `settings.enabled = false`.
+- `backend/engine/deeparam_knowledge.py`: `pair_vote` (chosen augments, shares the synergy channel, stronger vote wins), `kit_step` (+1 tier like a stat affinity, confirmed only by default), `slot_share` (not wired into build order yet). Hooked in `server.py`; diagnostics `tierdb.deeparam_pair`, `tierdb.deeparam_kit`.
+- Measured with `scripts/evaluate_deeparam_gold.py` on the owner's 16.24 export: owner gold 163/179 before and after (kit fires on 9, 13 with unverified; no tier crosses a label line); arammayhem.com tags 115/180 before and after. Of the 26 labelled kit interactions, 25 are labelled good. Pairs cannot be checked: no pair labels exist.
+- Tests: `tests/test_deeparam_knowledge.py` 8 passed (incl. server with flag on and off); full suite 104 failures/errors identical before and after (network/env, ddragon/cdragon blocked in the container).
+- Next: author's confirmation (issue text in the thread), owner switches the flag on, one match.
+- 15/12 later: owner "é MIT license" → `settings.enabled = true` (pairs + kit interactions live; slots still not wired). README credit added; courtesy issue nicothomas02/DeepARAM#1403.
+
+## 2026-12-15 — DeepARAM simulator prior (D2) on the augment list; D1 and D3 measured and left off
+
+- `scripts/build_sim_prior.py` runs DeepARAM's MIT simulator on our reference builds with a neutral enemy pool (no Tencent statistics) and writes `data/augments/sim_prior.json` (172 champions, 19,438 champion x augment scores; 2 z(damage) + z(heal+shield) + z(taken+mitigated) within the champion, the 14/12 performance metric).
+- `AugmentTierConfig.sim_pp_per_z = 0.25` (cap ±2 pp) adds it to the list effect of augments with games. Real rebuild from the owner's tierdb (16.24): owner gold 163/179 → 163/179, arammayhem tags 115/180 → 116/180. Holdout 16.23 → 16.24 (production-like effect): tau 0.619 → 0.621, top-5 next-patch lead 4.66 → 4.48 pp. Weights 0.5+ lower the gold (157, 153), so 0.25 it is.
+- D1 (simulator for augments with no games on the champion): tau −0.12 against their 16.24 lead (169 pairs) → not used; the 14/12 cap C stays.
+- D3 (DeepARAM slot counts to order slots 4-6): order agreement with playaram's main builds 23/29 → 19/29 pairs → not used.
+- BUILD_VERSION 10 so the desktop rebuilds the list.
+
+## 2026-12-15 — DeepARAM rest of the inventory, everything-together check, Anvils on 16.24
+
+Branch `feat/overlay-redesign-v1` (draft PR #110). 91aa66c D4 stat-jump shard reader (port of anvil.rs, MIT). 18441cd Stat Anvil catalogue 16.24: owner PC log showed `anvil.catalog_source skipped catalog_patch_mismatch` in every 16.24 session; public 16.24 bin byte-identical to 16.23 (sha256 494f603d) and the 60 strings equal, checked from the owner's browser. e45863e `scripts/evaluate_all_together.py` (real tier path, planned build, leave-one-out). 3a81878 D11 augment-to-item rules. 194ca3b D9 skill order. ec1204a D7 shop extras. fd99152 D5 headliner (internal). Wiki modifiers and ability tags measured (heal/shield nerfs do not lower heal augments in AramHex; wiki lists cost 1-3 gold labels) and left out. Tests: new files pass; full suite 104 pre-existing offline failures, identical set before and after. Next: owner's one match (checklist rows added).
+
+
+## 2026-12-15 — Brake on losing augments (owner Lux test)
+
+Owner card "Sim, aplica o travão": an augment whose measured effect on the champion (blended ΔWR, before popularity) is <= -3 pp never ranks above B (`AugmentTierConfig.brake_pp`, export column `brake`). List only: holding it at B in the overlay too (after kit/affinity lifts) cost 3 owner-gold labels (Jayce/Katarina/Ezreal), so the overlay does not clamp. Measured with `scripts/evaluate_all_together.py`, 16.24 export: owner gold 164/179 -> 164, arammayhem 123/180 -> 123, holdout 16.23 -> 16.24 tau 0.609 -> 0.609, top-5 4.46 -> 4.46. Moves 10 list entries on 5 champions (Ryze Eureka 25 -> 41, Tahm Kench Apex Inventor 36 -> 47, ...); none on Lux.
+
+## 2026-12-15 — Stat Anvil fixes from the owner's Lux match
+
+Owner PC log (15:00-15:07 UTC): Silver offer read at 15:00:40, pick inferred from the cursor at 15:02:03 and confirmed by the stat jump; from 15:03 the same three titles were read again every ~6 s and reopened the closed offer (shown until level 12). Now the same shard set read after a recorded pick is skipped (`anvil.offer_detected skipped same_offer_after_pick`) until a different set shows. Scoring: Crit / Attack Speed / Magic Resist on Lux all scored ~0.2 and the shard id broke the tie (Attack Speed "best"); now sorted by the unrounded score, defensive stats keep a survival floor (0.3 of the top stat), off-build stats say so, and each shard of a stat already taken weighs 0.75x (diminishing returns). The verdict is drawn on the cards in the HUD with "Stat order for <champion>: ..." under them.
+
+## 2026-12-15 — Lux build swaps and Jeweled Gauntlet crit shard
+
+Owner Lux match: every swap took out Void Staff (the plan's only penetration item); Spirit Visage ("amplifies your healing and shields", her W shield as own sustain) and Kaenic Rookern ("allies lack frontline") were offered to an AP mage. Now a swap keeps the only pen item unless the alternative brings pen, and mages/marksmen/assassins get the heal-amp and frontline reasons only from items with their damage stat. In a custom game no enemy is known, so the "enemies stack resistances" pen rule cannot fire. Stat Anvils: Jeweled Gauntlet makes the Crit shard worth taking (owner: "a não ser que tenha Jeweled Gauntlet"), also in the stat order.
+
+## 2026-12-15 — Augment fit uses items bought (owner Lux match)
+
+Apex Inventor on Lux showed "your build does not use these stats" (cosine of a one-stat augment is just that stat's share; haste is 40 % of the top stat on Lux): a stat the build buys (>= 10 % of the top stat) is never called unused. Marksmage had no curated vector (AP parsed from its text, so "fits your build" on Lux): now attack speed 0.5 + AP 0.3. The fit demand adds the items bought, and Spellblade / on-hit items bought (Lich Bane, Nashor's...) make attack speed count, for augments and Stat Anvils. Full suite: no new failures.
+
+## 2026-12-15 — Ominous Pact gains less from the AP package
+
+Owner 15/12 (Lux): the AP package lifted Ominous Pact from C to B and "Best"; "reduz o impacto nele, só dá pouco". Packages accept `weights` (0-1 per member); Ominous Pact votes 0.4 of a step. Not measurable on the gold sets (no chosen augments there).
+
+## 2026-12-15 — Scaling augments and flat AP (owner)
+
+Owner 15/12: augments that keep growing (permanent stacks, % amps, quests) end up broken; flat static AP gains less. Rules SCALE_AP (Phenomenal Evil, ADAPt, No Mana No Problem, Wooglet's Witchcap; build with 3+ AP items), SCALE_HP (Tank Engine, Stay Resolute, Steel Your Heart; 2+ health items), SCALE_MANA (Double Time; a mana item), +1 situational step inside the cap. AP package: Witchful Thinking, Lich Brain and Heavy Is The Crown vote 0.5. Gold sets unchanged (owner 164/179, arammayhem 123/180, holdout tau 0.609, top-5 4.46): the 8 labelled pairs with these augments were already right.
+
+## 2026-12-15 — Champion AP ratios, Back to Basics blocks every ultimate augment
+
+`scripts/import_champion_ratios.py` -> `data/champions/scaling_ratios.json` (ability/passive scaling coefficients from DeepARAM's parse of Riot game data, MIT; China block dropped). AP_RATIO_HIGH list (AP share >= 0.8, per-cast AP ratio >= 2.0, 49 champions): SCALE_AP_HIGH gives the full step, other champions half (SCALE_AP vote 0.5). Stat Anvils: ratios add 0.25 of the top stat by scaling share, only to stats the build already uses. Back to Basics: M9/S44b now cover every augment whose wiki text names the ultimate (+ Ultimate Recursion, Arcane Axiom, Jeweled Bracelet, Mosh Monster, Pentakill: DOOM, RISE, Stuck in Here With Me). Gold sets and holdout unchanged (164/179, 123/180, 0.609, 4.46); full suite no new failures.
+
+## 2026-12-15 — Key abilities and hybrids (owner examples Katarina, Teemo)
+
+`data/champions/key_abilities.json` (per-cast damage share per slot from the same ratios; reference only: widening the "ultimate decides its fights" list with it cost holdout tau 0.609 -> 0.604/0.606 for +1 arammayhem label, so the owner's curated list stays). Ultimate affinity now also covers Arcane Axiom, Jeweled Bracelet, Mosh Monster, Pentakill: DOOM, RISE, Stuck in Here With Me. RESET_HASTE: basic-ability haste augments -1 on Katarina and Master Yi (takedown resets). Quest: Urf's Champion (Golden Spatula) joins the hybrid AD+AP affinity. Owner gold 164/179 -> 164, arammayhem 123 -> 123, holdout tau 0.609 -> 0.608, top-5 4.46 -> 4.46.
+
+## 2026-12-17 — Weapon of Destiny picks the first legendary
+
+Owner 17/12 ("avança"): Weapon of Destiny (3081) upgrades the first completed legendary on every takedown, so with the augment chosen and no legendary owned, Next becomes the best first legendary for the champion. `backend/tierdb/destiny_item.py`: AramMeta `destinyItem` (best + alt, positive win-rate gain only) from the local tier-list snapshot; AramHex first-legendary-with-augment list (`fate`) as fallback. Wired after augment pulls in `_mayhem_build_payload`; diagnostic `items.destiny_first`. Tests `tests/test_destiny_item.py` (8). Full suite: same 94 environment failures before and after (no fastapi/network/Windows in the container), no new ones. Not tested in game.

@@ -180,6 +180,12 @@ if PYQT_AVAILABLE:
             if enable_tray:
                 self._setup_tray()
             QTimer.singleShot(100, self._set_click_through)
+            # Redesign 03/12: card tags, Buy next capsule and shop drawer live
+            # in a separate client-sized, click-through, capture-excluded layer.
+            from backend.overlay.hud_window import create_hud
+            self._hud = create_hud(url)
+            if self._hud is not None:
+                self._hud.set_wanted_visible(False)  # follows show/hide events
             self._hotkey_timer = QTimer(self)
             self._hotkey_timer.timeout.connect(self._poll_interaction_hotkey)
             self._hotkey_timer.start(60)
@@ -207,6 +213,14 @@ if PYQT_AVAILABLE:
             self._apply_overlay_layout()
             # The native HWND may be recreated when Qt window flags change.
             self._apply_capture_exclusion()
+            if getattr(self, "_hud", None) is not None:
+                self._hud.set_wanted_visible(True)
+
+        def hideEvent(self, event):
+            super().hideEvent(event)
+            # Alt+H / tray hide the whole overlay, HUD layer included.
+            if getattr(self, "_hud", None) is not None:
+                self._hud.set_wanted_visible(False)
 
         def resizeEvent(self, event):
             super().resizeEvent(event)
@@ -542,6 +556,8 @@ if PYQT_AVAILABLE:
                 )
                 # Qt may recreate its HWND during the flag change.
                 QTimer.singleShot(0, self._set_click_through)
+            if getattr(self, "_hud", None) is not None:
+                self._hud.set_interactive(not self._is_click_through)
             logger.info(
                 "Qt click-through %s", "ON" if self._is_click_through else "OFF"
             )

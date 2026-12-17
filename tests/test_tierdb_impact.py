@@ -37,7 +37,7 @@ def test_no_role_labels_full_ap_sona_counts_by_damage_and_healer_by_heal():
     assert out[("sona", "ap")]["impact"] > 0
     assert out[("sona", "heal")]["impact"] > 0
     assert out[("sona", "weak")]["impact"] < 0
-    assert out[("sona", "ap")]["metric"] == "z_damage_plus_heal_shield"
+    assert out[("sona", "ap")]["metric"] == "z_damage_plus_heal_shield_plus_soak"
 
 
 def test_heal_shield_falls_back_to_total_heal_when_missing():
@@ -58,3 +58,21 @@ def test_impact_is_bounded_needs_minimum_games_and_skips_remakes():
     out = augment_impact(rows)
     assert ("lux", "c") not in out
     assert all(-1.0 <= v["impact"] <= 1.0 for v in out.values())
+
+
+def test_soak_term_rewards_augments_that_make_a_tank_absorb_more():
+    """Owner 14/12: third term z((damage taken + self-mitigated)/min)."""
+    def soak(aug, taken, i):
+        return dict(_row("ornn", aug, 15000 + 10 * i), damage_taken=taken + 10 * i,
+                    damage_mitigated=taken // 2)
+    rows = [soak("tanky", 60000, i) for i in range(30)] + \
+           [soak("paper", 30000, i) for i in range(30)]
+    out = augment_impact(rows)
+    assert out[("ornn", "tanky")]["impact"] > 0 > out[("ornn", "paper")]["impact"]
+
+
+def test_rows_without_soak_fields_add_nothing():
+    rows = [_row("garen", "a", 20000 + 50 * i) for i in range(40)] + \
+           [_row("garen", "b", 30000 + 50 * i) for i in range(40)]
+    with_none = [dict(r, damage_taken=None, damage_mitigated=None) for r in rows]
+    assert augment_impact(rows) == augment_impact(with_none)

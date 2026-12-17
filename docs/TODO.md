@@ -1,5 +1,8 @@
 # ARAM Oracle — Product and UX TODO
 
+- [x] **SITES-R1-R14/B1** Site matrix 15/12: Arena names out, mechanic pairs, arammayhem.com CC BY combos (trap -1 / god+strong +1 few data), second gold set, alternatives name the swapped slot.
+- [ ] **SITES-T1** Real-game check: Combo/Trap marks and swap labels; decide whether god/strong may lift a borrowed augment two steps (C → A).
+- [ ] **SITES-F0** Ask arammayhem.com for permission to use page win rates / tiers / builds (owner sends).
 - [x] **TDB-OWN** Leverage decided 23/11: absolute leverage in strength; relative gain = tie-breaker + 5-level potential field.
 - [x] **TDB-I1** AramHex item import: finals, boots, ordered 3-item cores, Weapon of Fate (design `DESENHO_ITENS_BUILDS_ANVILS_2026-11-23.md`, approved 23/11: max 3 in-match swaps, threshold 0.5).
 - [x] **TDB-I2** Item tiers per champion (finals + boots; 50 ΔWR / 30 core presence / 20 fit; measured ≥2 % and ≥200 games, else heuristic capped at A), on the GPT-verified item pool (#107).

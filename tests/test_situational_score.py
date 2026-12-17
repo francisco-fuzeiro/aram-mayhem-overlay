@@ -94,9 +94,98 @@ def test_offer_moves_by_position_and_never_leaks_the_effect(tiers):
     assert "effect_pp" not in t
 
 
-def test_borrowed_stays_e_and_block_is_e(tiers):
+def test_borrowed_tier_follows_its_effect_in_the_champion_list():
+    from backend.tierdb.runtime import _place_borrowed
+    effects = [10.0 - i * 0.2 for i in range(40)]
+    rows = [{"level": "borrowed", "tier": "E", "effect_pp": 1.0},
+            {"level": "borrowed", "tier": "E", "effect_pp": None},
+            {"level": "champion", "tier": "S", "effect_pp": 9.0}]
+    _place_borrowed(rows, effects)
+    assert rows[0]["tier"] == "E"          # below every measured augment
+    assert rows[1]["tier"] == "E"          # no effect -> unchanged
+    assert rows[2]["tier"] == "S"          # champion rows untouched
+    rows = [{"level": "borrowed", "tier": "E", "effect_pp": 7.1}]
+    _place_borrowed(rows, effects)
+    assert rows[0]["estimated_rank"] == 16 and rows[0]["tier"] == "C"   # B capped at C
+
+
+def test_borrowed_is_capped_at_c_and_block_is_e(tiers):
+    # Owner 14/12: no games on the champion -> class/global effect placed in
+    # the champion's list, never above C (owner 14/12, second pass).
     out = server._augment_tier_payload("ahri", ["900"], adjust=_adjuster({"build": (1.0, "x")}))
-    assert out["augment_tiers"]["900"]["adjusted_tier"] == "E"
+    t = out["augment_tiers"]["900"]
+    assert t["tier"] == "C" and t["adjusted_tier"] == "C" and t["level"] == "borrowed"
     out = server._augment_tier_payload("ahri", ["101"], adjust=_adjuster({}, block="needs mana"))
     t = out["augment_tiers"]["101"]
     assert t["adjusted_tier"] == "E" and t["adjust_reason"] == "needs mana"
+
+
+def test_affinity_raises_one_tier_and_never_beats_a_block(tiers):
+    # Owner 14/12 (proposal 2): Thread the Needle on Katarina-like champions.
+    adjust = _adjuster({})
+    adjust.affinity = lambda aid: (1, "uses both AD and AP") if aid == "130" else (0, None)
+    t = server._augment_tier_payload("ahri", ["130"], adjust=adjust)["augment_tiers"]["130"]
+    assert t["tier"] == "D" and t["adjusted_tier"] == "C"
+    assert t["adjust"] == 1 and t["adjust_reason"] == "uses both AD and AP"
+    blocked = _adjuster({}, block="needs mana")
+    blocked.affinity = adjust.affinity
+    t = server._augment_tier_payload("ahri", ["130"], adjust=blocked)["augment_tiers"]["130"]
+    assert t["adjusted_tier"] == "E"
+
+
+def test_affinity_table_reads_lists_and_names():
+    from backend.engine.augment_affinity import load_affinities
+    table = load_affinities()
+    assert table.evaluate("Thread the Needle", "katarina")[0] == 1
+    assert table.evaluate("Master of Duality", "ezreal")[0] == 1
+    assert table.evaluate("Overflow", "ryze")[0] == 1
+    assert table.evaluate("Thread the Needle", "garen") == (0, None)
+
+
+def test_owner_override_sets_the_tier_and_survives_the_context(tmp_path, monkeypatch, tiers):
+    # Owner 14/12 (option 3): Miss Fortune + Vulnerability is OP whatever the data says.
+    from backend.tierdb import runtime
+    path = tmp_path / "owner.json"
+    path.write_text(json.dumps({"overrides": [
+        {"champion": "Ahri", "augment": "x", "augment_id": "130", "tier": "OP"}]}))
+    monkeypatch.setattr(runtime, "OWNER_OVERRIDES_FILE", path)
+    server.tier_service.provider._mtime = None
+    out = server._augment_tier_payload("ahri", ["130", "131"], adjust=_adjuster({}))
+    t = out["augment_tiers"]["130"]
+    assert t["tier"] == "OP" and t["adjusted_tier"] == "OP" and t["owner_pick"] is True
+    assert out["augment_tiers"]["131"]["owner_pick"] is None
+    server.tier_service.provider._mtime = None
+    out = server._augment_tier_payload("ahri", ["130"], adjust=_adjuster({}, block="needs mana"))
+    assert out["augment_tiers"]["130"]["adjusted_tier"] == "E"
+
+
+def test_shipped_owner_overrides_cover_the_owner_cases():
+    from backend.tierdb.runtime import load_owner_overrides
+    table = load_owner_overrides()
+    assert table[("missfortune", "1092")]["tier"] == "OP"
+    assert table[("nidalee", "1113")]["tier"] == "S"
+
+
+def test_affinity_lifts_a_few_data_augment_past_its_cap(tiers):
+    # Owner 14/12: few-data capped at C, a kit affinity may still add one step.
+    adjust = _adjuster({})
+    adjust.affinity = lambda aid: (1, "scales with mana")
+    t = server._augment_tier_payload("ahri", ["900"], adjust=adjust)["augment_tiers"]["900"]
+    assert t["tier"] == "C" and t["adjusted_tier"] == "B"
+
+
+def test_arammayhem_trap_lowers_one_tier_and_never_beats_a_block(tiers):
+    # Owner 15/12 (R3): a "trap" combo tag moves the shown tier down one step,
+    # never into E, and always shows the conflict arrow with the credit.
+    adjust = _adjuster({})
+    adjust.affinity = lambda aid: (0, None)
+    adjust.combo = lambda aid, level=None: ((-1, "known trap combo (Data: arammayhem.com)")
+                                            if aid == "130" else (0, None))
+    t = server._augment_tier_payload("ahri", ["130"], adjust=adjust)["augment_tiers"]["130"]
+    assert t["tier"] == "D" and t["adjusted_tier"] == "D"   # E is for blocks only
+    assert t["signal"] == -1 and "arammayhem" in t["signal_reason"]
+    blocked = _adjuster({}, block="needs mana")
+    blocked.affinity = adjust.affinity
+    blocked.combo = lambda aid, level=None: (1, "known strong combo (Data: arammayhem.com)")
+    t = server._augment_tier_payload("ahri", ["130"], adjust=blocked)["augment_tiers"]["130"]
+    assert t["adjusted_tier"] == "E"

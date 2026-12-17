@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARAM Oracle HUD</title>
+    <link rel="stylesheet" href="/static/hud.css">
+</head>
+<body>
+    <!-- Redesign 03/12: a transparent layer the size of the League client.
+         Card tags sit inside each augment card, the Buy next capsule at the
+         top centre, the build drawer docks to the (draggable) shop. -->
+    <div id="hud" aria-live="polite">
+        <div id="hud-tags"></div>
+        <div id="hud-attr" class="hud-attr hidden"></div>
+        <div id="hud-pill" class="hud-pill hidden"></div>
+        <aside id="hud-drawer" class="hud-drawer hidden" aria-label="Build"></aside>
+    </div>
+    <script src="/static/hud.js"></script>
+</body>
+</html>

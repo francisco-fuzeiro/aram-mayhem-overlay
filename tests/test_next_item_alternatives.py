@@ -76,3 +76,31 @@ def test_own_sustain_rewards_heal_and_shield_power():
     assert server._item_context(amp, None, {}, {}, set(), own_sustain=0.5) == (
         1.5, "amplifies your healing and shields")
     assert server._item_context(amp, None, {}, {}, set(), own_sustain=0.1) == (0.0, None)
+
+
+def test_alternatives_name_the_late_slot_they_replace():
+    # Owner 15/12 (site matrix B1): "4th item: swap X".
+    ITEMS["ap4"] = _item("ap4", ap=50)
+    try:
+        plan = ("ap1", "ap2", "ap3", "gw_ap", "mr")
+        out = _alts({}, ["ap4"], plan=plan, owned=("ap1",))
+        alt = next(o for o in out if o["id"] == "ap4")
+        assert (alt["replaces"], alt["replaces_name"], alt["replaces_slot"]) == ("gw_ap", "GW_AP", 4)
+    finally:
+        ITEMS.pop("ap4")
+
+
+def test_defensive_alternative_takes_the_defensive_slot():
+    ITEMS["armor"] = _item("armor", {"armor"})
+    try:
+        plan = ("ap1", "ap2", "ap3", "mr", "gw_ap")
+        out = _alts({}, ["armor"], plan=plan)
+        armor = next(o for o in out if o["id"] == "armor")
+        assert armor["replaces"] == "mr" and armor["replaces_slot"] == 4
+    finally:
+        ITEMS.pop("armor")
+
+
+def test_no_replacement_while_the_build_has_no_open_late_slot():
+    out = _alts({}, ["ap2", "mr"], plan=("ap1", "ap3"))
+    assert all("replaces" not in o for o in out)

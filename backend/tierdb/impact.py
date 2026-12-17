@@ -1,7 +1,9 @@
 """Per-augment impact from local 10-player Mayhem history (owner decisions 23/11).
 
-Per game: z(damage to champions per minute) + z(heal+shield per minute), each
-against that champion's own baseline in the local history, summed. There are no
+Per game: z(damage to champions per minute) + z(heal+shield per minute) +
+z(damage taken + self-mitigated per minute) (owner decision 14/12), each
+against that champion's own baseline in the local history, summed. The third
+term only counts for games that stored both fields; older rows add 0. There are no
 role labels: a full-AP Sona counts by damage, a healing Sona by heal+shield, a
 tank by the damage it really deals. Per (champion, augment) the mean game score
 is shrunk by n and squashed to [-1, 1]. Win rates are never shown; this value
@@ -13,7 +15,7 @@ import math
 from collections import defaultdict
 from dataclasses import dataclass
 
-METRIC = "z_damage_plus_heal_shield"
+METRIC = "z_damage_plus_heal_shield_plus_soak"
 
 
 @dataclass(frozen=True)
@@ -35,6 +37,13 @@ def _per_min(value, minutes: float) -> float | None:
 def _healing(row: dict):
     hs = row.get("heal_shield")
     return hs if hs is not None else row.get("heal_total")
+
+
+def _soak(row: dict, minutes: float) -> float | None:
+    taken, mitigated = row.get("damage_taken"), row.get("damage_mitigated")
+    if taken is None or mitigated is None:
+        return None
+    return _per_min(taken + mitigated, minutes)
 
 
 def _moments(values: list[float]) -> tuple[int, float, float]:
@@ -86,7 +95,7 @@ def game_scores(rows: list[dict], config: ImpactConfig = ImpactConfig(),
     `prior` = backend.tierdb.riot_prior.load_prior(): per-champion normal-ARAM
     stats, rescaled to Mayhem levels and blended as `prior_games` pseudo-games.
     """
-    by_champ: dict[str, list[tuple[dict, float, float]]] = defaultdict(list)
+    by_champ: dict[str, list[tuple[dict, float, float, float | None]]] = defaultdict(list)
     for row in rows:
         secs = row.get("duration") or 0
         champ = row.get("champion_id")
@@ -97,7 +106,7 @@ def game_scores(rows: list[dict], config: ImpactConfig = ImpactConfig(),
         if dmg is None:
             continue
         heal = _per_min(_healing(row), minutes) or 0.0
-        by_champ[champ].append((row, dmg, heal))
+        by_champ[champ].append((row, dmg, heal, _soak(row, minutes)))
     prior = prior or {}
     fd, fh = _prior_scale(by_champ, prior, config) if prior else (1.0, 1.0)
     out = []
@@ -111,7 +120,9 @@ def game_scores(rows: list[dict], config: ImpactConfig = ImpactConfig(),
         zh = _zscorer([g[2] for g in games],
                       (p["heal_shield_per_min_mean"] * fh,
                        p["heal_shield_per_min_sd"] * fh) if p else None, k)
-        out.extend((row, zd(d) + zh(h)) for row, d, h in games)
+        zs = _zscorer([g[3] for g in games if g[3] is not None])
+        out.extend((row, zd(d) + zh(h) + (zs(t) if t is not None else 0.0))
+                   for row, d, h, t in games)
     return out
 
 

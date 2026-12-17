@@ -67,18 +67,64 @@ def _builtin_lists() -> dict[str, frozenset[str]]:
 
 class SynergyTable:
     def __init__(self, data: dict):
-        self.settings = {"enabled": True, "certo_enabled": True,
+        self.settings = {"enabled": True, "certo_enabled": True, "packages_enabled": True,
                          "provavel_needs_history": True, "history_min_games": 30,
                          **(data.get("settings") or {})}
         self.lists = dict(_builtin_lists())
         for name, champs in (data.get("lists") or {}).items():
             self.lists[name] = frozenset(_norm(c) for c in champs)
+        # Owner 17/12: "@PK_..." inside chosen_any / chosen_none names a whole
+        # package (a stat category), so a converter rises with any member.
+        self.package_members = {
+            str(p.get("id")): frozenset(_norm(a) for a in p.get("augments") or ())
+            for p in data.get("packages") or [] if isinstance(p, dict)}
         self.by_augment: dict[str, list[dict]] = {}
         for rule in data.get("rules") or []:
             if not isinstance(rule, dict):
                 continue
             for aug in rule.get("augments") or []:
                 self.by_augment.setdefault(_norm(aug), []).append(rule)
+        if self.settings.get("packages_enabled", True):
+            for rule in self._package_rules(data.get("packages") or []):
+                for aug in rule["augments"]:
+                    self.by_augment.setdefault(_norm(aug), []).append(rule)
+
+    @staticmethod
+    def _package_rules(packages) -> list[dict]:
+        """Owner 15/12 (P1): a package is a set of augments built on the same
+        mechanic. Once one member is chosen, every other member moves one
+        step (situational, inside the usual cap). Members are defined from
+        the augment descriptions, never from third-party pair lists."""
+        rules = []
+        for pack in packages:
+            if not isinstance(pack, dict) or len(pack.get("augments") or ()) < 2:
+                continue
+            members = list(pack["augments"])
+            # Owner 15/12 (Ominous Pact on Lux): some members gain only a
+            # little from the package; "weights" scales their vote (0-1).
+            weights = {k: float(v) for k, v in (pack.get("weights") or {}).items()}
+            full = [m for m in members if m not in weights]
+            rules.append({"id": pack.get("id"), "augments": full,
+                          "effect": int(pack.get("effect", 1)),
+                          "reason": pack.get("reason"),
+                          "confidence": pack.get("confidence", "certo"),
+                          "when": {"chosen_any": members}, "package": True})
+            for name, w in sorted(weights.items()):
+                rules.append({"id": f"{pack.get('id')}:{name}", "augments": [name],
+                              "effect": int(pack.get("effect", 1)),
+                              "reason": pack.get("reason"),
+                              "confidence": pack.get("confidence", "certo"),
+                              "when": {"chosen_any": members}, "package": True,
+                              "vote_scale": max(0.0, min(w, 1.0))})
+        return rules
+
+    def vote_scale(self, rule_id) -> float:
+        """Share of a full step this rule's vote carries (packages, owner 15/12)."""
+        for rules in self.by_augment.values():
+            for rule in rules:
+                if rule.get("id") == rule_id:
+                    return float(rule.get("vote_scale", 1.0))
+        return 1.0
 
     def uses_allies(self, rule_id) -> bool:
         """True when the rule depends on the allied team (allies signal)."""
@@ -93,6 +139,16 @@ class SynergyTable:
         if isinstance(ref, str) and ref.startswith("@"):
             return self.lists.get(ref[1:], frozenset())
         return frozenset(_norm(c) for c in (ref or ()))
+
+    def _augs(self, names) -> set[str]:
+        """Augment names, with "@PK_..." expanded to that package's members."""
+        out: set[str] = set()
+        for name in names or ():
+            if isinstance(name, str) and name.startswith("@"):
+                out |= self.package_members.get(name[1:], frozenset())
+            else:
+                out.add(_norm(name))
+        return out
 
     def _cond(self, key, value, ctx: SynergyContext) -> bool | None:
         """True / False, or None when the data needed is unknown."""
@@ -111,6 +167,11 @@ class SynergyTable:
                 return None
             return ctx.hard_cc >= value if key == "hard_cc_min" else ctx.hard_cc <= value
         if key in ("range_lt", "range_gte"):
+            # Owner 15/12: champions with a melee and a ranged form (Nidalee,
+            # Elise, Jayce, Gnar, Kayle before 6) are neither melee-only nor
+            # ranged-only, whatever form the live attack range shows now.
+            if champ in self._champs("@MIXED_RANGE"):
+                return False
             if ctx.attack_range is None:
                 return None
             return ctx.attack_range < value if key == "range_lt" else ctx.attack_range >= value
@@ -129,9 +190,9 @@ class SynergyTable:
         if key == "build_tag_max":
             return all(ctx.build_tags.get(t, 0) <= n for t, n in value.items())
         if key == "chosen_any":
-            return bool(ctx.chosen & {_norm(a) for a in value})
+            return bool(ctx.chosen & self._augs(value))
         if key == "chosen_none":
-            return not (ctx.chosen & {_norm(a) for a in value})
+            return not (ctx.chosen & self._augs(value))
         if key == "chosen_min":
             return len(ctx.chosen & {_norm(a) for a in value["names"]}) >= value["n"]
         if key == "allies_any":

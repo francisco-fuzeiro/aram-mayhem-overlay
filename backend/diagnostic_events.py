@@ -30,6 +30,10 @@ SCHEMA: dict[str, dict[str, object]] = {
         "status": frozenset(("available", "unavailable", "error")),
         "error_class": frozenset(("none", "http", "connection", "timeout", "request", "parse", "http_404", "refused", "bad_json")),
     },
+    "champion_form_probe": {
+        "slot": frozenset(("passive", "q", "w", "e", "r")),
+        "state": frozenset(("baseline", "changed")),
+    },
     "game_status": {
         "state": frozenset((
             "client_idle", "champ_select", "loading", "live_data_unavailable",
@@ -38,7 +42,7 @@ SCHEMA: dict[str, dict[str, object]] = {
     },
     "ocr_window": {
         "state": frozenset(("opened", "closed")),
-        "reason": frozenset(("level_due", "cards_seen", "damage", "manual_choice", "confirmed", "offer_disappeared", "anvil_cards_gone", "anvil_instead", "cursor_pick", "reset", "unknown")),
+        "reason": frozenset(("level_due", "cards_seen", "damage", "manual_choice", "confirmed", "offer_disappeared", "anvil_cards_gone", "anvil_instead", "cards_gone_unread", "cursor_pick", "reset", "unknown")),
         "level": "int",
     },
     "ocr_scan_stage": {

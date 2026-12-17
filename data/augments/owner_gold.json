@@ -1,0 +1,1350 @@
+{
+ "version": "owner_gold_2026-12-14b",
+ "status": "Approved 14/12 (owner): the owner's own good/bad labels for champion + augment pairs. The tier weighting is judged against this set (scripts/evaluate_owner_gold.py) as well as the next-patch holdout. label: good = should be A or better, bad = should be C or worse, null = waiting for the owner.",
+ "pairs": [
+  {
+   "champion": "missfortune",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "good",
+   "source": "owner 14/12"
+  },
+  {
+   "champion": "nidalee",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "owner 14/12"
+  },
+  {
+   "champion": "katarina",
+   "augment": "Thread the Needle",
+   "augment_id": "1084",
+   "label": "good",
+   "source": "owner 14/12"
+  },
+  {
+   "champion": "ezreal",
+   "augment": "Master of Duality",
+   "augment_id": "1054",
+   "label": "good",
+   "source": "owner 14/12"
+  },
+  {
+   "champion": "ryze",
+   "augment": "Overflow",
+   "augment_id": "1311",
+   "label": "good",
+   "source": "owner 14/12"
+  },
+  {
+   "champion": "ryze",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "bad",
+   "source": "owner 14/12"
+  },
+  {
+   "champion": "hecarim",
+   "augment": "Leg Day",
+   "augment_id": "1305",
+   "label": null,
+   "source": "catalogue list 14/12 #14"
+  },
+  {
+   "champion": "ashe",
+   "augment": "Archmage",
+   "augment_id": "2087",
+   "label": null,
+   "source": "catalogue list 14/12 #1"
+  },
+  {
+   "champion": "qiyana",
+   "augment": "Overloaded",
+   "augment_id": "2123",
+   "label": null,
+   "source": "catalogue list 14/12 #2"
+  },
+  {
+   "champion": "katarina",
+   "augment": "Third Times the Harm",
+   "augment_id": "3016",
+   "label": null,
+   "source": "catalogue list 14/12 #3"
+  },
+  {
+   "champion": "draven",
+   "augment": "Bouncing Bees",
+   "augment_id": "3048",
+   "label": null,
+   "source": "catalogue list 14/12 #4"
+  },
+  {
+   "champion": "fiora",
+   "augment": "Mystic Punch",
+   "augment_id": "1058",
+   "label": null,
+   "source": "catalogue list 14/12 #5"
+  },
+  {
+   "champion": "xinzhao",
+   "augment": "Master of Duality",
+   "augment_id": "1054",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "hecarim",
+   "augment": "The Boom and the Bass",
+   "augment_id": "3078",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "hecarim",
+   "augment": "Take'em Down Down Down",
+   "augment_id": "3116",
+   "label": null,
+   "source": "catalogue list 14/12 #7"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "lucian",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": null,
+   "source": "catalogue list 14/12 #8"
+  },
+  {
+   "champion": "tryndamere",
+   "augment": "Scopiest Weapons",
+   "augment_id": "1115",
+   "label": null,
+   "source": "catalogue list 14/12 #9"
+  },
+  {
+   "champion": "yasuo",
+   "augment": "Tickle Monster",
+   "augment_id": "3058",
+   "label": null,
+   "source": "catalogue list 14/12 #10"
+  },
+  {
+   "champion": "tahmkench",
+   "augment": "Courage of the Colossus",
+   "augment_id": "1018",
+   "label": null,
+   "source": "catalogue list 14/12 #11"
+  },
+  {
+   "champion": "ambessa",
+   "augment": "Dashing",
+   "augment_id": "1019",
+   "label": null,
+   "source": "catalogue list 14/12 #12"
+  },
+  {
+   "champion": "corki",
+   "augment": "From Downtown",
+   "augment_id": "2103",
+   "label": null,
+   "source": "catalogue list 14/12 #13"
+  },
+  {
+   "champion": "ashe",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ashe",
+   "augment": "Critical Rhythm",
+   "augment_id": "1328",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ashe",
+   "augment": "Lil' Extra Help",
+   "augment_id": "2096",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ashe",
+   "augment": "DOOM",
+   "augment_id": "3173",
+   "label": "bad",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "aurelionsol",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "aurelionsol",
+   "augment": "Don't Change the Channel",
+   "augment_id": "2131",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "aurelionsol",
+   "augment": "Warlock Juicebox",
+   "augment_id": "2132",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "brand",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "brand",
+   "augment": "Recursion",
+   "augment_id": "1068",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "brand",
+   "augment": "Magic Missile",
+   "augment_id": "1133",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "caitlyn",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "caitlyn",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "caitlyn",
+   "augment": "Jeweled Bracelet",
+   "augment_id": "3123",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "caitlyn",
+   "augment": "Draw Your Sword",
+   "augment_id": "1134",
+   "label": "bad",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "chogath",
+   "augment": "Goliath",
+   "augment_id": "1041",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "chogath",
+   "augment": "Tank Engine",
+   "augment_id": "1353",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "chogath",
+   "augment": "Steadfaster Presence",
+   "augment_id": "3263",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "corki",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "corki",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "corki",
+   "augment": "Jeweled Bracelet",
+   "augment_id": "3123",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "darius",
+   "augment": "Spin To Win",
+   "augment_id": "1214",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "darius",
+   "augment": "Icathia's Fall",
+   "augment_id": "1361",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "darius",
+   "augment": "Endless Decimation",
+   "augment_id": "2091",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "darius",
+   "augment": "BONK!",
+   "augment_id": "2111",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "darius",
+   "augment": "Armored Impact",
+   "augment_id": "3049",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "draven",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "draven",
+   "augment": "Big Shot",
+   "augment_id": "3018",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "draven",
+   "augment": "Jeweled Bracelet",
+   "augment_id": "3123",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "drmundo",
+   "augment": "Goliath",
+   "augment_id": "1041",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "drmundo",
+   "augment": "Heavy Hitter",
+   "augment_id": "1181",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "drmundo",
+   "augment": "Tank Engine",
+   "augment_id": "1353",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ekko",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ekko",
+   "augment": "Marksmage",
+   "augment_id": "1129",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ekko",
+   "augment": "The Boom and the Bass",
+   "augment_id": "3078",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ezreal",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ezreal",
+   "augment": "The Boom and the Bass",
+   "augment_id": "3078",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ezreal",
+   "augment": "Jeweled Bracelet",
+   "augment_id": "3123",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ezreal",
+   "augment": "Draw Your Sword",
+   "augment_id": "1134",
+   "label": "bad",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ezreal",
+   "augment": "DOOM",
+   "augment_id": "3173",
+   "label": "bad",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "fizz",
+   "augment": "Recursion",
+   "augment_id": "1068",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "fizz",
+   "augment": "Marksmage",
+   "augment_id": "1129",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "fizz",
+   "augment": "Wooglet's Witchcap",
+   "augment_id": "1156",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "fizz",
+   "augment": "The Boom and the Bass",
+   "augment_id": "3078",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "gangplank",
+   "augment": "Back To Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "gangplank",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "gangplank",
+   "augment": "Big Shot",
+   "augment_id": "3018",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "gangplank",
+   "augment": "Jeweled Bracelet",
+   "augment_id": "3123",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "gangplank",
+   "augment": "Hand of Baron",
+   "augment_id": "1389",
+   "label": "bad",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "graves",
+   "augment": "Soul Siphon",
+   "augment_id": "1077",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "graves",
+   "augment": "Draw Your Sword",
+   "augment_id": "1134",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "graves",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "graves",
+   "augment": "Weapon of Destiny",
+   "augment_id": "3081",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "hecarim",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "hecarim",
+   "augment": "Mystic Punch",
+   "augment_id": "1058",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jarvaniv",
+   "augment": "Blunt Force",
+   "augment_id": "1007",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jarvaniv",
+   "augment": "Terrain'd",
+   "augment_id": "2129",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jarvaniv",
+   "augment": "Jeweled Bracelet",
+   "augment_id": "3123",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jayce",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jayce",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jayce",
+   "augment": "One Hit Wonder",
+   "augment_id": "3060",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jhin",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jhin",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jhin",
+   "augment": "Big Shot",
+   "augment_id": "3018",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jhin",
+   "augment": "Salvation",
+   "augment_id": "3039",
+   "label": "bad",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jinx",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jinx",
+   "augment": "Critical Rhythm",
+   "augment_id": "1328",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "jinx",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "kaisa",
+   "augment": "Back To Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "kaisa",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "kaisa",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "kaisa",
+   "augment": "BEES!!!",
+   "augment_id": "3086",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "karthus",
+   "augment": "Eureka",
+   "augment_id": "1030",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "karthus",
+   "augment": "It's Killing Time",
+   "augment_id": "1211",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "karthus",
+   "augment": "Phenomenal Evil",
+   "augment_id": "1390",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "karthus",
+   "augment": "Arcane Axiom",
+   "augment_id": "3118",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "karthus",
+   "augment": "Spirit Bomb",
+   "augment_id": "2104",
+   "label": "bad",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "karthus",
+   "augment": "Enchanting Butterflies",
+   "augment_id": "3163",
+   "label": "bad",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "katarina",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "katarina",
+   "augment": "Ultimate Unstoppable",
+   "augment_id": "1112",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "katarina",
+   "augment": "Spin To Win",
+   "augment_id": "1214",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "leesin",
+   "augment": "Blunt Force",
+   "augment_id": "1007",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "leesin",
+   "augment": "Chain Reaction",
+   "augment_id": "2078",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "leesin",
+   "augment": "The Boom and the Bass",
+   "augment_id": "3078",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "lillia",
+   "augment": "Back To Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "lillia",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "lillia",
+   "augment": "Shrink Engine",
+   "augment_id": "1373",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "lillia",
+   "augment": "Phenomenal Evil",
+   "augment_id": "1390",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "lillia",
+   "augment": "Warlock Juicebox",
+   "augment_id": "2132",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "lucian",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "lucian",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "lucian",
+   "augment": "Jeweled Bracelet",
+   "augment_id": "3123",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "malphite",
+   "augment": "Ultimate Revolution",
+   "augment_id": "1088",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "malphite",
+   "augment": "Armored Impact",
+   "augment_id": "3049",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "malphite",
+   "augment": "Ultimate Recursion",
+   "augment_id": "3055",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "malphite",
+   "augment": "Upgrade Stormsurge",
+   "augment_id": "3150",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "maokai",
+   "augment": "Tank Engine",
+   "augment_id": "1353",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "maokai",
+   "augment": "Ravenous Bind",
+   "augment_id": "2077",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "maokai",
+   "augment": "Armored Impact",
+   "augment_id": "3049",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "masteryi",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "masteryi",
+   "augment": "Mystic Punch",
+   "augment_id": "1058",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "masteryi",
+   "augment": "Still Here",
+   "augment_id": "3131",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "missfortune",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "missfortune",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "morgana",
+   "augment": "Infernal Conduit",
+   "augment_id": "1045",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "morgana",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "morgana",
+   "augment": "Magic Missile",
+   "augment_id": "1133",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "nidalee",
+   "augment": "Spell Split",
+   "augment_id": "2072",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "nidalee",
+   "augment": "Upgrade Stormsurge",
+   "augment_id": "3150",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ryze",
+   "augment": "Back To Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ryze",
+   "augment": "Mind to Matter",
+   "augment_id": "1056",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "ryze",
+   "augment": "Warlock Juicebox",
+   "augment_id": "2132",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "senna",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "senna",
+   "augment": "Scopiest Weapons",
+   "augment_id": "1115",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "senna",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "sett",
+   "augment": "Goliath",
+   "augment_id": "1041",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "sett",
+   "augment": "Steel Your Heart",
+   "augment_id": "1152",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "sett",
+   "augment": "Heavy Hitter",
+   "augment_id": "1181",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "shaco",
+   "augment": "Shadow Runner",
+   "augment_id": "1073",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "shaco",
+   "augment": "Nightstalking",
+   "augment_id": "1326",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "shaco",
+   "augment": "The Boom and the Bass",
+   "augment_id": "3078",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Vulnerability",
+   "augment_id": "1092",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Stackosaurus Rex",
+   "augment_id": "1204",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "smolder",
+   "augment": "Big Shot",
+   "augment_id": "3018",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "swain",
+   "augment": "Tank Engine",
+   "augment_id": "1353",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "swain",
+   "augment": "Ravenous Bind",
+   "augment_id": "2077",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "swain",
+   "augment": "Warlock Juicebox",
+   "augment_id": "2132",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "sylas",
+   "augment": "Back To Basics",
+   "augment_id": "1004",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "sylas",
+   "augment": "Marksmage",
+   "augment_id": "1129",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "sylas",
+   "augment": "Icathia's Fall",
+   "augment_id": "1361",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "sylas",
+   "augment": "Warlock Juicebox",
+   "augment_id": "2132",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "sylas",
+   "augment": "The Boom and the Bass",
+   "augment_id": "3078",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "tahmkench",
+   "augment": "Goliath",
+   "augment_id": "1041",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "tahmkench",
+   "augment": "Heavy Hitter",
+   "augment_id": "1181",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "tahmkench",
+   "augment": "Tank Engine",
+   "augment_id": "1353",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "teemo",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "teemo",
+   "augment": "Recursion",
+   "augment_id": "1068",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "teemo",
+   "augment": "Ultimate Recursion",
+   "augment_id": "3055",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "teemo",
+   "augment": "BEES!!!",
+   "augment_id": "3086",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "trundle",
+   "augment": "Ravenous Bind",
+   "augment_id": "2077",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "trundle",
+   "augment": "Terrain'd",
+   "augment_id": "2129",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "trundle",
+   "augment": "Still Here",
+   "augment_id": "3131",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "twistedfate",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "twistedfate",
+   "augment": "Echo Cast",
+   "augment_id": "2062",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "twistedfate",
+   "augment": "Recoil",
+   "augment_id": "3075",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "twistedfate",
+   "augment": "DOOM",
+   "augment_id": "3173",
+   "label": "bad",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "twitch",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "twitch",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "twitch",
+   "augment": "Lil' Extra Help",
+   "augment_id": "2096",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "varus",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "varus",
+   "augment": "Skilled Sniper",
+   "augment_id": "1113",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "varus",
+   "augment": "One Hit Wonder",
+   "augment_id": "3060",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "vayne",
+   "augment": "Scopier Weapons",
+   "augment_id": "1071",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "vayne",
+   "augment": "Dual Wield",
+   "augment_id": "1225",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "volibear",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "volibear",
+   "augment": "Warlock Juicebox",
+   "augment_id": "2132",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "volibear",
+   "augment": "Still Here",
+   "augment_id": "3131",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "xinzhao",
+   "augment": "Titan's Resolve",
+   "augment_id": "1001",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "xinzhao",
+   "augment": "Ethereal Weapon",
+   "augment_id": "1029",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "xinzhao",
+   "augment": "The Boom and the Bass",
+   "augment_id": "3078",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "xinzhao",
+   "augment": "Still Here",
+   "augment_id": "3131",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "yasuo",
+   "augment": "Soul Siphon",
+   "augment_id": "1077",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "yasuo",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "yasuo",
+   "augment": "Still Here",
+   "augment_id": "3131",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "yone",
+   "augment": "Soul Siphon",
+   "augment_id": "1077",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "yone",
+   "augment": "Upgrade Infinity Edge",
+   "augment_id": "1336",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "yone",
+   "augment": "Still Here",
+   "augment_id": "3131",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "zed",
+   "augment": "Blunt Force",
+   "augment_id": "1007",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "zed",
+   "augment": "Jeweled Gauntlet",
+   "augment_id": "1048",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  },
+  {
+   "champion": "zed",
+   "augment": "Jeweled Bracelet",
+   "augment_id": "3123",
+   "label": "good",
+   "source": "owner top-3 review 14/12 (vs OP.GG)"
+  }
+ ]
+}
