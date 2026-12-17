@@ -1,5 +1,5 @@
 {
- "version": "augment_items_2026-12-14",
+ "version": "augment_items_2026-12-17",
  "source": "Owner-approved proposal 4 (14/12); rules AI1-AI20 of the 14/12 champion stats catalogue. Items are matched by name against static data. A rule item is pulled only when it ranks in the top half of the champion's measured item list (stands in for the catalogue's per-champion conditions); 'force' rules (the augment upgrades that item) skip that gate.",
  "rules": [
   {"id": "AI1", "augments": ["Ethereal Weapon"], "items": ["Nashor's Tooth", "Blade of The Ruined King", "Wit's End", "Guinsoo's Rageblade", "Terminus", "Kraken Slayer"], "reason": "abilities apply on-hit"},
@@ -9,7 +9,7 @@
   {"id": "AI6", "augments": ["Upgrade Sheen", "The Boom and the Bass", "Bouncing Bees", "CRIMSON COBALT", "Sap Magic", "Armored Impact"], "items": ["Trinity Force", "Lich Bane", "Iceborn Gauntlet", "Essence Reaver", "Dusk and Dawn"], "reason": "empowered attack after an ability"},
   {"id": "AI7", "augments": ["Armored Impact", "Fortified", "Lonely Warrior", "Steadfaster Presence"], "items": ["Thornmail", "Frozen Heart", "Randuin's Omen", "Iceborn Gauntlet", "Jak'Sho, The Protean"], "reason": "scales with bonus armor"},
   {"id": "AI8", "augments": ["Mystic Guard"], "items": ["Force of Nature", "Kaenic Rookern", "Abyssal Mask", "Spirit Visage"], "reason": "scales with bonus magic resist"},
-  {"id": "AI9", "augments": ["Goliath", "Celestial Body", "Heavy Hitter", "Tank Engine", "Soul Eater", "Steel Your Heart", "Titan's Resolve"], "items": ["Heartsteel", "Warmog's Armor", "Overlord's Bloodmail", "Sterak's Gage"], "reason": "scales with max health"},
+  {"id": "AI9", "augments": ["Goliath", "Celestial Body", "Heavy Hitter", "Tank Engine", "Soul Eater", "Steel Your Heart", "Titan's Resolve", "Pressure Cooker"], "items": ["Heartsteel", "Warmog's Armor", "Overlord's Bloodmail", "Sterak's Gage"], "reason": "scales with max health"},
   {"id": "AI10", "augments": ["Lich Brain"], "items": ["Rod of Ages", "Riftmaker", "Liandry's Torment", "Heartsteel"], "reason": "health turns into ability power"},
   {"id": "AI11", "augments": ["Gift of the Drowned"], "items": ["Sterak's Gage", "Black Cleaver", "Hullbreaker", "Overlord's Bloodmail"], "reason": "fits a durable AD build"},
   {"id": "AI12", "augments": ["Protein Shake", "Windspeaker's Blessing"], "items": ["Spirit Visage", "Kaenic Rookern", "Force of Nature", "Jak'Sho, The Protean"], "reason": "heal and shield power"},

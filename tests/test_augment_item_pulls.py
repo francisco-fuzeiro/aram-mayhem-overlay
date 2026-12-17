@@ -36,3 +36,11 @@ def test_already_built_for_the_augment_changes_nothing():
 def test_rules_file_loads():
     rules = load_rules()
     assert len(rules) >= 20 and rules[0]["force"]
+
+
+def test_pressure_cooker_pulls_max_health_items():
+    """Owner 17/12 (Leona): Pressure Cooker burns for 0.5% of max health per second."""
+    ids = {_norm("Heartsteel"): "hs"}
+    finals = {i: {"rank": r} for r, i in enumerate(["a", "b", "hs", "c", "d", "e"], start=1)}
+    plan, pulls = pull_augment_items(["a", "b", "c", "d"], set(), ["Pressure Cooker"], finals, ids)
+    assert "hs" in plan[:2] and pulls[0]["rule"] == "AI9"
