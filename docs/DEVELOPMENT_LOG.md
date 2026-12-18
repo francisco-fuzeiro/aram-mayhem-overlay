@@ -1765,3 +1765,11 @@ Owner 17/12 ("avança"): Weapon of Destiny (3081) upgrades the first completed l
 - `backend/build_info.py`: baked commit feeds "Running code" without Git; `backend/desktop/updater.py` offers newer releases at start-up (silent install + relaunch).
 - `backend/storage/share.py` + Settings card: export/import of stored games between two installs (owner decision 15/12: file, no server). Cross-PC dedupe by duration+champions fingerprint; imported rows `source='shared'`, `is_self=0`.
 - Tests: tests/test_updater.py, tests/test_history_share.py; full Linux suite 2632 passed / 58 skipped. Windows build and in-game use NOT TESTED.
+
+
+## 2026-12-18 — Contextual UX planning and correction handoff
+
+- Main aligned to distributed v1.0.13 (`33783436af3ed8be1eb3db61a2324a2eb8e6b4d3`) with owner approval; backup `backup/main-before-release-sync-20261218`. Existing feature branch `fix/contextual-ux-next-item-20261218`, pre-plan head `a464c85c`; five commits ahead/zero behind, no open PR found for it.
+- Prior work: capsule decoupled from shop drawer, Ready color, strict numeric remaining-gold check, verified shop/manual pin detail gating. Current renderer still shows the capsule during shop/offers, which contradicts the owner's latest clarification on 18/12.
+- Owner instructed: hide Next Item whenever shop, augment or Anvil selection is open; only show during ordinary active play. Owner then requested recording all UX corrections in implementation phases for a later session. Recorded [UX1–UX6 plan](plans/UX_IMPLEMENTATION_PHASES_2026-12-18.md), updated audit/TODO/phase index and project state; no new renderer change in this checkpoint.
+- Tests: NOT RUN; exact-head Windows CI and owner native acceptance NOT TESTED. Next: same branch, UX1 tests-first context matrix and correction; do not merge/release before validation.
