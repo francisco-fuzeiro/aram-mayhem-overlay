@@ -4,7 +4,7 @@
 
 ## Owner-approved override — 2026-12-18
 
-Keep the existing compact Buy next capsule throughout an active match whenever a valid next purchase is available, including while the shop or an offer is visible. Preserve its icon and remaining-gold indicator; show Ready only for known zero remaining gold. Hide stale or inactive match data. Full build, alternatives and enemy details remain contextual to verified shop visibility or deliberate manual expansion. This supersedes historical combat-hide and shop-only next-purchase recommendations below. Native acceptance remains pending.
+**Latest owner clarification:** the compact Buy next capsule is visible only during active normal gameplay with a valid next purchase, when the shop, augment selection and anvil selection are ALL closed. Hide the capsule whenever any is open; preserve purchase guidance inside the shop drawer. Preserve its icon and remaining-gold indicator; Ready only for known zero remaining gold. Hide stale/inactive data. Full build, alternatives and enemy details remain contextual to verified shop or deliberate expansion; choice guidance takes priority. The earlier 18/12 exception permitting the capsule inside shop/offers is superseded. The working branch still contains that earlier behavior; correction and validation are pending. See the [authoritative phased UX plan](../plans/UX_IMPLEMENTATION_PHASES_2026-12-18.md).
 
 ## Core finding
 
@@ -19,10 +19,11 @@ The historic screenshot showed an overlay organized by available *features* rath
 | Verified purchased Stat Anvil popup (later product addition) | Actual stat choices, source-bound score and brief recommendation | Verified popup close/epoch/match change |
 | Verified shop open | Single next *eligible* purchase or optional confirmed boots/MS swap, details on demand | Verified shop close |
 | Verified scoreboard | Optional enemy context, no game-long panel | Leave scoreboard |
-| Combat/loading/death without proven relevant decision | Hide unnecessary guidance | — |
+| Active normal gameplay, no shop/augment/anvil open | Compact Next Item only if a current valid purchase exists | Any choice/shop opens, data stale, no valid purchase |
+| Loading/inactive or uncertain state | No stale or unrelated guidance | — |
 | Postgame | Desktop summary, not persistent combat HUD | — |
 
-**Priority:** a verified augment/Anvil choice before shop guidance, then optional scoreboard, then no panel. A dead character or gold amount does **not** establish that the shop is open. Contradictory/weak evidence should abstain rather than show unrelated/stale advice.
+**Priority:** a verified augment/Anvil choice before shop guidance, then optional scoreboard; during normal active play the compact Next Item may appear under the owner rule above. A dead character or gold amount does **not** establish that the shop is open. Contradictory/weak evidence should abstain rather than show unrelated/stale advice.
 
 ## UX issues to re-audit against current source
 
