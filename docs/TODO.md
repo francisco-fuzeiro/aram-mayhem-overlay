@@ -2,10 +2,15 @@
 
 ## 2026-12-18 — Contextual UX
 
-- [x] **UX-1812-DEC** Owner exception: keep compact Buy next throughout active matches.
-- [ ] **UX-1812-PILL** Preserve capsule in shop; distinguish unknown gold from Ready; verify native placement.
-- [ ] **UX-1812-SHOP** Gate automatic full build on verified shop visibility, retain manual expansion.
-- [ ] **UX-1812-CI** Regression tests and exact-head Windows CI; owner match acceptance.
+Authoritative [phased plan](plans/UX_IMPLEMENTATION_PHASES_2026-12-18.md). Owner requested implementation in a subsequent session.
+
+- [x] **UX-1812-DEC** Latest owner rule recorded: capsule ONLY during active normal gameplay with shop, augments and anvils all closed; earlier persistent-in-shop exception superseded.
+- [ ] **UX-1812-PILL / UX1** Correct currently unconditional HUD capsule; verify priority, context transitions, stale clearing, valid item/remaining gold, legacy fallback and regression tests.
+- [ ] **UX-1812-OFFERS / UX2** One contextual augment/anvil choice surface, 3/4 cards, rerolls, recovery, closure, no competing content.
+- [ ] **UX-1812-SHOP / UX3** Verified shop-only automatic build details, manual expansion precedence, eligible next buy, adaptive route and swaps, no duplicate pill.
+- [ ] **UX-1812-LIFECYCLE / UX4** Champion select, enemy context, postgame, Settings and click-through/focus/shortcuts.
+- [ ] **UX-1812-LAYOUT / UX5** HUD safety, responsive native geometry, concise copy, visual stability and performance.
+- [ ] **UX-1812-CI / UX6** Regression suite, exact-head Windows CI, one owner-controlled real-match acceptance, draft PR before merge.
 
 
 - [x] **SITES-R1-R14/B1** Site matrix 15/12: Arena names out, mechanic pairs, arammayhem.com CC BY combos (trap -1 / god+strong +1 few data), second gold set, alternatives name the swapped slot.
