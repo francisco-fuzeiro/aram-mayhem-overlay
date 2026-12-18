@@ -146,7 +146,7 @@ Evidence: server.py 5176 lines; app.js 1927 lines; lifecycle and presentation co
 Acceptance: record baseline and post-change measurements, exact commit and Actions run where applicable, unresolved limitations and independent verification. No feature marked verified solely from implementation.
 
 ## A14 — Repository
-Status: initial review; deep audit pending. Prior rating: 4/10.
+Status: report delivered; owner approval pending. Prior rating: 4/10. [Full A14 report](audits/A14-repository.md).
 
 Evidence: Prior audit found old main and at least 30 open PRs; release branch verified at 3378343.
 
