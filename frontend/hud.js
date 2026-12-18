@@ -242,12 +242,13 @@
             drawer.style.maxHeight = (height - pos.top - GAP * height / 1080) + "px";
             drawer.dataset.side = pos.side;
             drawer.classList.remove("hidden");
-        } else if (model.next) {
+        }
+        if (model.next) {
             pill.innerHTML = model.next.blocked
                 ? '<span class="pill-item">Inventory full: free a slot</span>'
                 : icon("item", model.next.id, "", model.next.name) +
                   '<span class="pill-lbl">Buy next</span><span class="pill-item">' + esc(model.next.name) + "</span>" +
-                  (model.next.gold === 0 ? '<span class="gold">Ready</span>'
+                  (model.next.gold === 0 ? '<span class="gold ready">Ready</span>'
                       : Number.isFinite(model.next.gold) ? '<span class="gold">' + model.next.gold + "g</span>" : "");
             pill.style.left = width / 2 + "px";
             pill.style.top = PILL_TOP * height + "px";
