@@ -133,3 +133,5 @@ img { display: block; }
 .drawer-attr { font-family: var(--font-text); font-size: calc(14 * var(--u)); color: var(--ov-dim); }
 .ph { display: inline-flex; align-items: center; justify-content: center; background: #1a1e28;
     color: var(--ov-dim); font-weight: 700; font-size: calc(12 * var(--u)); }
+
+.hud-pill .gold.ready { color: #86efac; }
