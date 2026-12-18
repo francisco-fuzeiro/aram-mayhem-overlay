@@ -1,5 +1,9 @@
 # ARAM Oracle — Small, Gated Implementation Phases
 
+## 2026-12-18 — Contextual UX correction batch (current plan)
+
+See the [authoritative UX implementation phases](plans/UX_IMPLEMENTATION_PHASES_2026-12-18.md). Continue `fix/contextual-ux-next-item-20261218` in UX1. Owner rule: show the compact Next Item only in active normal gameplay with shop, augment and Anvil selections all closed; the prior shop/offer exception is superseded. UX1 state and capsule → UX2 choices → UX3 shop/build → UX4 lifecycle/settings → UX5 placement/performance → UX6 validation. Partial working-branch changes are untested; implementation deferred at owner request.
+
 ## 2026-11-23 — P0 16.23 Stat Anvil public-hash verification failed (real 404)
 
 - **PROVEN via Windows Actions #45228414820:** `https://raw.communitydragon.org/16.23/game/unknown/507cdd64276919f5.bin.json` returned **HTTP 404**; same patch `/json/16.23/game/unknown/` directory index checked but exact filename/prefix absent. Historical 16.22 37 rows are not current patch proof; cannot coerce report to >0, and 404 alone does not mean no game Anvils.
