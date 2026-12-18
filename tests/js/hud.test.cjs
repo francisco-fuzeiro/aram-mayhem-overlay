@@ -87,3 +87,34 @@ test("Owner 15/12 (B1): an alternative names the planned item it swaps", () => {
             replaces: {id: "3065", name: "Spirit Visage", slot: 5}}]});
     assert.match(html, /swap Spirit Visage \(item 5\)/);
 });
+
+test("UX1: actual HUD rendering excludes purchase capsule during decisions", () => {
+    const nodes = new Map();
+    function node() {
+        const classes = new Set();
+        return {style: {setProperty() {}}, dataset: {}, children: [],
+            classList: {add: x => classes.add(x), remove: x => classes.delete(x), contains: x => classes.has(x)},
+            replaceChildren() { this.children = []; }, appendChild(x) { this.children.push(x); },
+            querySelectorAll() { return []; }};
+    }
+    const document = {documentElement: node(), createElement: node,
+        getElementById(id) { if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id); }};
+    const m = {exports: {}};
+    vm.runInNewContext(source, {module: m, document, console});
+    const base = {active: true, shop: {open: false}, next: {id: "1", name: "Item", gold: 0},
+        build: [], alternatives: [], anvils: [], enemies: [], threats: []};
+    const visible = id => !document.getElementById(id).classList.contains("hidden");
+    const check = (patch, pill, drawer) => {
+        m.exports.render({...base, ...patch}, 1920, 1080);
+        assert.equal(visible("hud-pill"), pill);
+        assert.equal(visible("hud-drawer"), drawer);
+    };
+    check({}, true, false);
+    check({shop: {open: true}}, false, true);
+    check({offer: {count: 3, slots: [{}]}}, false, false);
+    check({anvil: {count: 4, cards: [{slot: 0}]}}, false, false);
+    check({shop: {open: true}, offer: {count: 3, slots: [{}]}}, false, false);
+    check({active: false}, false, false);
+    check({next: null}, false, false);
+    check({}, true, false);
+});
