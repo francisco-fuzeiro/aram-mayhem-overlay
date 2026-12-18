@@ -1,5 +1,13 @@
 # ARAM Oracle — Product and UX TODO
 
+## 2026-12-18 — Contextual UX
+
+- [x] **UX-1812-DEC** Owner exception: keep compact Buy next throughout active matches.
+- [ ] **UX-1812-PILL** Preserve capsule in shop; distinguish unknown gold from Ready; verify native placement.
+- [ ] **UX-1812-SHOP** Gate automatic full build on verified shop visibility, retain manual expansion.
+- [ ] **UX-1812-CI** Regression tests and exact-head Windows CI; owner match acceptance.
+
+
 - [x] **SITES-R1-R14/B1** Site matrix 15/12: Arena names out, mechanic pairs, arammayhem.com CC BY combos (trap -1 / god+strong +1 few data), second gold set, alternatives name the swapped slot.
 - [ ] **SITES-T1** Real-game check: Combo/Trap marks and swap labels; decide whether god/strong may lift a borrowed augment two steps (C → A).
 - [ ] **SITES-F0** Ask arammayhem.com for permission to use page win rates / tiers / builds (owner sends).
