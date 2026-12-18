@@ -1220,7 +1220,7 @@
             anvil: hudAnvil(data),
             next: bs.slot_blocked ? {blocked: true} : nextName ? {
                 id: bs.next_item_id ? String(bs.next_item_id) : null, name: nextName,
-                gold: Number.isFinite(Number(bs.gold_to_next)) ? Math.max(0, Number(bs.gold_to_next)) : null,
+                gold: Number.isFinite(bs.gold_to_next) && bs.gold_to_next >= 0 ? bs.gold_to_next : null,
                 reason: bs.next_reason || null,
             } : null,
             shop: {open: data.shop_open === true, rect: validShopRect(data.shop_rect)},
@@ -1787,12 +1787,8 @@
         const interactive = Boolean(document.body && document.body.classList &&
             document.body.classList.contains("interactive-mode"));
         augmentRecover.classList.toggle("hidden", !interactive || !due);
-        // Field 23/11 (owner): the full build and Stat Anvil estimate only when
-        // the shop can be open (dead, game start) or pinned with Alt+B;
-        // otherwise just the next item.
-        const shopTime = typeof data.game_time === "number" && data.game_time < 60;
-        const details = data.shop_open === true || data.is_dead === true || shopTime ||
-            buildPinnedByHotkey;
+        // Owner 18/12: shop visibility must be proven; manual expansion remains available.
+        const details = data.shop_open === true || buildPinnedByHotkey;
         buildList.classList.toggle("hidden", !details);
         if (mayhemBuild) mayhemBuild.classList.toggle("hidden", !details);
         buildFooter.classList.toggle("hidden", !details);
