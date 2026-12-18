@@ -2,6 +2,10 @@
 
 **Source:** Project-supplied Portuguese text `Audita overlays de jogo.txt`, a screenshot-based UX audit originally discussing the state of the overlay at that time. **This is a faithful, condensed text-only record of its design recommendations, not a new code audit.** The source included render-only media widgets, third-party comparison references and screenshot descriptions; do **not** copy its private game screenshots or unsupported source-link placeholders into the PUBLIC repository. No player identities or private OCR data are included.
 
+## Owner-approved override — 2026-12-18
+
+Keep the existing compact Buy next capsule throughout an active match whenever a valid next purchase is available, including while the shop or an offer is visible. Preserve its icon and remaining-gold indicator; show Ready only for known zero remaining gold. Hide stale or inactive match data. Full build, alternatives and enemy details remain contextual to verified shop visibility or deliberate manual expansion. This supersedes historical combat-hide and shop-only next-purchase recommendations below. Native acceptance remains pending.
+
 ## Core finding
 
 The historic screenshot showed an overlay organized by available *features* rather than by the user's decision. A visible three-card augment selection was given less prominence than full build, configuration and enemy panels; the OCR panel said `NO OCR` despite cards being present. The audit's governing principle: **right information, right moment, right place, minimal duration**. These are historical observations; confirm which have been fixed in the live #103 branch.
