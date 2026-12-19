@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 import sys
 
 from backend.desktop.runtime import SETTINGS_URL, DesktopStartupError
@@ -10,7 +11,7 @@ logger = logging.getLogger("aram-oracle.desktop")
 
 try:
     from PyQt6.QtCore import QUrl, QTimer
-    from PyQt6.QtGui import QDesktopServices
+    from PyQt6.QtGui import QDesktopServices, QIcon
     from PyQt6.QtWebEngineCore import QWebEnginePage
     from PyQt6.QtWidgets import (
         QApplication, QMainWindow, QMessageBox, QMenu, QSystemTrayIcon, QStyle,
@@ -31,6 +32,13 @@ def is_external_url(url: str) -> bool:
 
 
 if PYQT_AVAILABLE:
+
+    def _set_application_icon(app) -> None:
+        root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
+        icon = QIcon(str(root / "frontend" / "brand" / "aram-oracle.ico"))
+        if not icon.isNull():
+            app.setWindowIcon(icon)
+
 
     class _ExternalLinkPage(QWebEnginePage):
         """Target for ``target=_blank`` links: hands the URL to the browser."""
@@ -181,9 +189,10 @@ if PYQT_AVAILABLE:
                 logger.warning("No system tray: closing Settings will quit ARAM Oracle")
                 return
             self.tray = QSystemTrayIcon(self.app)
-            self.tray.setIcon(
-                self.app.style().standardIcon(QStyle.StandardPixmap.SP_ComputerIcon)
-            )
+            icon = self.app.windowIcon()
+            if icon.isNull():
+                icon = self.app.style().standardIcon(QStyle.StandardPixmap.SP_ComputerIcon)
+            self.tray.setIcon(icon)
             self.tray.setToolTip("ARAM Oracle")
             menu = QMenu()
             menu.addAction("Open Settings").triggered.connect(self.show_settings)
@@ -282,6 +291,7 @@ def run_desktop(url: str = SETTINGS_URL) -> int:
         )
     app = QApplication.instance() or QApplication(sys.argv)
     app.setApplicationName("ARAM Oracle")
+    _set_application_icon(app)
     window = SettingsWindow(url)
     window.show()
     logger.info("Desktop Settings window opened at %s", url)
@@ -294,6 +304,7 @@ def run_managed_ui(gate, service, initial_view: str = "settings") -> int:
         raise DesktopStartupError("PyQt6 WebEngine is required for the managed Qt app")
     app = QApplication.instance() or QApplication(sys.argv)
     app.setApplicationName("ARAM Oracle")
+    _set_application_icon(app)
     app.setQuitOnLastWindowClosed(False)
     controller = DesktopController(app, gate, service, initial_view)
     logger.info("Managed ARAM Oracle Qt application opened (%s)", initial_view)
