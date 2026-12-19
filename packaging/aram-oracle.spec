@@ -39,6 +39,7 @@ exe = EXE(
     pyz, a.scripts, [],
     exclude_binaries=True,
     name="ARAM Oracle",
+    icon=str(ROOT / "frontend" / "brand" / "aram-oracle.ico"),
     console=False,
     upx=False,
 )

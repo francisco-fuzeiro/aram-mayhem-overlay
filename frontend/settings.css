@@ -33,8 +33,7 @@ button, select, textarea, input { font: inherit; }
     padding: 30px 0 22px;
     border-bottom: 1px solid var(--border);
 }
-.brand { font-size: 18px; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
-.brand span { color: var(--cyan); }
+.brand { display: block; width: clamp(130px, 30vw, 240px); height: auto; }
 .identity p { color: var(--faint); font-size: 12px; margin: 2px 0 0; }
 .runtime { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
 .status-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; box-shadow: 0 0 9px #7cdbac66; }

@@ -29,6 +29,7 @@ CloseApplications=force
 RestartApplications=no
 UninstallDisplayName=ARAM Oracle
 UninstallDisplayIcon={app}\ARAM Oracle.exe
+SetupIconFile=..\frontend\brand\aram-oracle.ico
 WizardStyle=modern
 
 [Tasks]

@@ -249,3 +249,29 @@ def test_native_window_reuses_existing_settings_frontend_without_overlay_flags()
     assert "VK_O = 0x4F" in overlay_source and "VK_H = 0x48" in overlay_source
     assert 'renderer == "qt"' in overlay_launcher
     assert "run_overlay(OVERLAY_URL)" in overlay_launcher
+
+
+def test_settings_serves_brand_assets():
+    from io import BytesIO
+
+    from fastapi.testclient import TestClient
+    from PIL import Image
+
+    from backend.api.server import app
+
+    client = TestClient(app)
+    settings = client.get("/settings")
+    assert settings.status_code == 200
+    for name in ("aram-oracle-logo.png", "aram-oracle-icon.png"):
+        url = f"/static/brand/{name}"
+        assert url in settings.text
+        response = client.get(url)
+        assert response.status_code == 200
+        assert response.headers["content-type"] == "image/png"
+        with Image.open(BytesIO(response.content)) as asset:
+            assert asset.getchannel("A").getextrema() == (0, 255)
+
+    icon = client.get("/static/brand/aram-oracle.ico")
+    assert icon.status_code == 200
+    with Image.open(BytesIO(icon.content)) as asset:
+        assert asset.ico.sizes() == {(n, n) for n in (16, 32, 48, 64, 256)}
